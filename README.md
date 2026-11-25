@@ -36,6 +36,8 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+The navbar's **Log in** opens the web app's sign-in page at `NEXT_PUBLIC_WEBAPP_URL` (see `.env.example`). Copy `.env.example` to `.env.local`. The web app also uses port 3000, so when both run, start this site on another port: `npm run dev -- -p 3001`. Without `NEXT_PUBLIC_WEBAPP_URL`, Log in opens the app download modal.
+
 ### Build
 
 ```bash
