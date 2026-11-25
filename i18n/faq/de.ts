@@ -46,14 +46,14 @@ const de: Faq = {
         {
           q: "Wie eröffne ich ein Konto?",
           a: [
-            "Laden Sie die Fundora-App herunter und schließen Sie das Onboarding ab. Dabei werden Sie möglicherweise nach persönlichen Identifikationsdaten, Kontaktdaten, Verifizierungsunterlagen und, falls erforderlich, nach Finanzinformationen gefragt.",
+            "Laden Sie die Fundora-App auf Ihr Smartphone oder nutzen Sie die Web-App im Browser, und schließen Sie das Onboarding ab. Dabei werden Sie möglicherweise nach persönlichen Identifikationsdaten, Kontaktdaten, Verifizierungsunterlagen und, falls erforderlich, nach Finanzinformationen gefragt.",
             "Fundora prüft diese Angaben über zugelassene Verifizierungsanbieter. Achten Sie daher bitte darauf, dass alle Angaben korrekt sind.",
           ],
         },
         {
-          q: "Gibt es die Fundora-App für das iPhone?",
+          q: "Kann ich Fundora auf dem iPhone oder am Computer nutzen?",
           a: [
-            "Die Android-App ist jetzt bei **Google Play** erhältlich. Die iPhone-App kommt demnächst in den App Store. Beide finden Sie auf unserer [Download-Seite](/download).",
+            "Die Android-App ist jetzt bei **Google Play** erhältlich, die iPhone-App kommt demnächst in den App Store. Fundora gibt es außerdem als Web-App, die im Browser auf jedem Computer und Smartphone läuft. Auf unserer [Download-Seite](/download) sehen Sie, was heute verfügbar ist.",
           ],
         },
         {
@@ -168,7 +168,7 @@ const de: Faq = {
         {
           q: "Wie lösche ich mein Konto?",
           a: [
-            "Sie können Ihr Konto in der Fundora-App unter **Settings → Delete Account** (Einstellungen → Konto löschen) löschen. Zahlen Sie bitte vorher Ihr Wallet-Guthaben aus und lösen Sie Ihre Investments auf, denn die Löschung erfolgt sofort und kann nicht rückgängig gemacht werden.",
+            "Sie können Ihr Konto in der Fundora-App oder der Web-App unter **Settings → Delete Account** (Einstellungen → Konto löschen) löschen. Zahlen Sie bitte vorher Ihr Wallet-Guthaben aus und lösen Sie Ihre Investments auf, denn die Löschung erfolgt sofort und kann nicht rückgängig gemacht werden.",
             "Unsere Datenschutzerklärung beschreibt [jeden Schritt und was mit Ihren Daten geschieht](/privacy#account-deletion).",
           ],
         },

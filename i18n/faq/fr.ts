@@ -47,14 +47,14 @@ const fr: Faq = {
         {
           q: "Comment ouvrir un compte ?",
           a: [
-            "Téléchargez l’application Fundora et suivez le processus d’intégration. Il pourra vous être demandé des informations d’identification personnelle, vos coordonnées, des documents justificatifs et, si nécessaire, des informations financières.",
+            "Téléchargez l’application Fundora sur votre téléphone, ou utilisez l’application web dans votre navigateur, et suivez le processus d’intégration. Il pourra vous être demandé des informations d’identification personnelle, vos coordonnées, des documents justificatifs et, si nécessaire, des informations financières.",
             "Fundora vérifie ces informations par l’intermédiaire de prestataires de vérification agréés. Veillez donc à ce que tout ce que vous fournissez soit exact.",
           ],
         },
         {
-          q: "L’application Fundora est-elle disponible sur iPhone ?",
+          q: "Puis-je utiliser Fundora sur iPhone ou sur ordinateur ?",
           a: [
-            "L’application Android est disponible dès maintenant sur **Google Play**. L’application iPhone arrivera bientôt sur l’App Store. Vous les trouverez toutes les deux sur notre [page de téléchargement](/download).",
+            "L’application Android est disponible dès maintenant sur **Google Play**, et l’application iPhone arrivera bientôt sur l’App Store. Fundora existe aussi en application web, qui fonctionne dans le navigateur de n’importe quel ordinateur ou téléphone. Notre [page de téléchargement](/download) indique ce qui est disponible aujourd’hui.",
           ],
         },
         {
@@ -169,7 +169,7 @@ const fr: Faq = {
         {
           q: "Comment supprimer mon compte ?",
           a: [
-            "Vous pouvez supprimer votre compte dans l’application Fundora, dans **Settings → Delete Account** (Paramètres → Supprimer le compte). Retirez d’abord le solde de votre portefeuille et sortez de vos investissements, car la suppression est immédiate et définitive.",
+            "Vous pouvez supprimer votre compte dans l’application Fundora ou l’application web, dans **Settings → Delete Account** (Paramètres → Supprimer le compte). Retirez d’abord le solde de votre portefeuille et sortez de vos investissements, car la suppression est immédiate et définitive.",
             "Notre Politique de confidentialité détaille [chaque étape et ce qu’il advient de vos données](/privacy#account-deletion).",
           ],
         },

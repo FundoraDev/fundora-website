@@ -17,8 +17,8 @@ const en = {
     insurance: { title: "Insurance | Fundora", description: "Elevated protection, delivered with confidence." },
     programs: { title: "Programs | Fundora", description: "Explore our programs and find the right one for you." },
     download: {
-      title: "Download the App | Fundora",
-      description: "Get the Fundora app to open your account, invest and manage your insurance from your phone.",
+      title: "Get the App | Fundora",
+      description: "Use Fundora on Android, iPhone or the web to open your account, invest and manage your insurance.",
     },
     contact: { title: "Contact Us | Fundora", description: "Contact us for more information." },
     faq: { title: "FAQ | Fundora", description: "Answers to common questions about Fundora, the app, investing, insurance, our programs and account security." },
@@ -91,11 +91,12 @@ const en = {
 
   appDownload: {
     title: "Get the Fundora app",
-    description: "Open your account, invest and manage your insurance, all from your phone.",
+    description: "Open your account, invest and manage your insurance on your phone or in your browser.",
     close: "Close",
     qrAlt: "QR code linking to the Fundora app on Google Play",
     qrTitle: "On your computer?",
     qrBody: "Scan with your Android phone's camera to get the app on Google Play.",
+    qrBodyWeb: "Use the web app right here, or scan with your Android phone's camera to get the app on Google Play.",
     googlePlayEyebrow: "Get it on",
     appStoreEyebrow: "Download on the",
     available: "Available",
@@ -104,10 +105,18 @@ const en = {
     unavailable: "The {platform} app isn't available to download yet.",
     unavailableSr: "the {platform} app isn't available to download yet",
     linkSr: "{platform} app, opens in a new tab",
+    webEyebrow: "Use it in your",
+    webName: "Web browser",
+    webApp: "Web app",
+    webUnavailable: "The web app isn't available yet.",
+    webUnavailableSr: "the web app isn't available yet",
+    webLinkSr: "Fundora web app",
     bannerLabel: "Get the Fundora app",
     bannerSubtitle: "Invest and insure from your phone",
     bannerCta: "Get the app",
     bannerCtaSr: "on {store}, opens in a new tab",
+    bannerWebCta: "Open",
+    bannerWebCtaSr: "the Fundora web app",
     bannerDismiss: "Dismiss app banner",
   },
 
@@ -332,14 +341,14 @@ const en = {
   },
 
   download: {
-    title: "Your wealth, in your pocket.",
-    body: "Get the Fundora app to open your account, invest and manage your insurance from your phone.",
+    title: "Your wealth, wherever you are.",
+    body: "Use Fundora on Android, iPhone or the web to open your account, invest and manage your insurance.",
     highlights: [
       "Invest in mutual funds, stocks and fixed income",
       "Buy and manage your insurance cover",
       "Track your whole portfolio in one place",
     ],
-    chooseStore: "Choose your store",
+    chooseStore: "Choose where to use Fundora",
   },
 
   contact: {
@@ -348,7 +357,7 @@ const en = {
     consultTitle: "Speak with an advisor",
     consultBody: "Book a 30-minute consultation at a time that suits you.",
     appTitle: "Get started in the app",
-    appBody: "Open your account, invest and manage your insurance from your phone.",
+    appBody: "Open your account, invest and manage your insurance on your phone or the web.",
     directTitle: "Reach us directly",
     emailLabel: "Email",
     phoneLabel: "Phone",

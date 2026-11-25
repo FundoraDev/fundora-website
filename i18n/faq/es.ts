@@ -46,14 +46,14 @@ const es: Faq = {
         {
           q: "¿Cómo abro una cuenta?",
           a: [
-            "Descargue la app de Fundora y complete el proceso de incorporación. Es posible que se le pidan datos de identificación personal, información de contacto, documentos de verificación e información financiera cuando sea necesario.",
+            "Descargue la app de Fundora en su móvil, o use la app web en su navegador, y complete el proceso de incorporación. Es posible que se le pidan datos de identificación personal, información de contacto, documentos de verificación e información financiera cuando sea necesario.",
             "Fundora verifica esta información a través de proveedores de verificación autorizados, así que asegúrese de que todo lo que facilite sea exacto.",
           ],
         },
         {
-          q: "¿La app de Fundora está disponible para iPhone?",
+          q: "¿Puedo usar Fundora en iPhone o en un ordenador?",
           a: [
-            "La app para Android ya está disponible en **Google Play**. La app para iPhone llegará pronto al App Store. Encontrará ambas en nuestra [página de descarga](/download).",
+            "La app para Android ya está disponible en **Google Play** y la app para iPhone llegará pronto al App Store. Fundora también ofrece una app web que funciona en el navegador de cualquier ordenador o móvil. En nuestra [página de descarga](/download) verá lo que está disponible hoy.",
           ],
         },
         {
@@ -168,7 +168,7 @@ const es: Faq = {
         {
           q: "¿Cómo elimino mi cuenta?",
           a: [
-            "Puede eliminar su cuenta desde la app de Fundora en **Settings → Delete Account** (Ajustes → Eliminar cuenta). Retire antes el saldo de su monedero y salga de sus inversiones, porque la eliminación es inmediata y no se puede deshacer.",
+            "Puede eliminar su cuenta desde la app de Fundora o la app web en **Settings → Delete Account** (Ajustes → Eliminar cuenta). Retire antes el saldo de su monedero y salga de sus inversiones, porque la eliminación es inmediata y no se puede deshacer.",
             "Nuestra Política de privacidad explica [cada paso y qué ocurre con sus datos](/privacy#account-deletion).",
           ],
         },

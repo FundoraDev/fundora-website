@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { APP_STORES } from "../../components/appStores";
+import { WEBAPP_URL } from "../../components/webApp";
 import StoreBadge from "../../components/StoreBadge";
 import { container } from "../../components/ui";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -59,7 +60,7 @@ export default async function Download({ params }: LangParams) {
             />
             <p className="text-sm text-[#696F8C]">
               <span className="block font-semibold text-black">{labels.qrTitle}</span>
-              {labels.qrBody}
+              {WEBAPP_URL ? labels.qrBodyWeb : labels.qrBody}
             </p>
           </div>
         </div>

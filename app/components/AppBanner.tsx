@@ -40,8 +40,9 @@ function subscribeToDismissal(onChange: () => void) {
 
 const noSubscription = () => () => {};
 
-// A slim, dismissible "get the app" bar for phones. It only appears on a
-// platform where the app is actually live, and stays hidden for 30 days once
+// A slim, dismissible "get the app" bar for phones. It offers the phone's own
+// store when the app is live there, otherwise the web app (today: iPhone, until
+// the App Store listing is live), and nothing if neither is. It stays hidden for 30 days once
 // dismissed. Nothing renders on the server, so it never causes a layout flash
 // for desktop visitors.
 export default function AppBanner({ labels }: { labels: Dictionary["appDownload"] }) {
@@ -49,9 +50,14 @@ export default function AppBanner({ labels }: { labels: Dictionary["appDownload"
   const dismissed = useSyncExternalStore(subscribeToDismissal, isDismissed, () => true);
 
   if (dismissed || (platform !== "android" && platform !== "ios")) return null;
-  const store = getStore(platform === "android" ? "google-play" : "app-store");
-  const href = storeHref(store, "mobile_banner");
+  const nativeStore = getStore(platform === "android" ? "google-play" : "app-store");
+  const nativeHref = storeHref(nativeStore, "mobile_banner");
+  const webHref = storeHref(getStore("web"), "mobile_banner");
+  const href = nativeHref ?? webHref;
   if (!href) return null;
+  const cta = nativeHref
+    ? { label: labels.bannerCta, sr: format(labels.bannerCtaSr, { store: nativeStore.name }), target: { target: "_blank", rel: "noopener noreferrer" } }
+    : { label: labels.bannerWebCta, sr: labels.bannerWebCtaSr, target: {} };
 
   const dismiss = () => {
     try {
@@ -87,12 +93,11 @@ export default function AppBanner({ labels }: { labels: Dictionary["appDownload"
         </div>
         <a
           href={href}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...cta.target}
           className="flex min-h-11 shrink-0 items-center rounded-full bg-gradient-to-r from-[#C3A346] via-[#FEEF9C] to-[#C7AB4F] px-5 text-[14px] font-bold text-black"
         >
-          {labels.bannerCta}
-          <span className="sr-only"> {format(labels.bannerCtaSr, { store: store.name })}</span>
+          {cta.label}
+          <span className="sr-only"> {cta.sr}</span>
         </a>
       </aside>
     </>

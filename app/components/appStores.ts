@@ -1,8 +1,12 @@
-// Where each version of the Fundora mobile app can be downloaded.
-// A store with `url: null` is shown as "Coming Soon" everywhere on the site;
-// setting its URL is all it takes to make it a live download option.
+import { WEBAPP_URL } from "./webApp";
+
+// The three ways to use Fundora: the Android app, the iPhone app and the web app.
+// An option with `url: null` is shown as "Coming Soon" everywhere on the site;
+// setting its URL is all it takes to make it live. The web app's URL comes from
+// NEXT_PUBLIC_WEBAPP_URL (see webApp.ts).
 export type AppStore = {
-  id: "google-play" | "app-store";
+  id: "google-play" | "app-store" | "web";
+  // Shown as-is for the stores; the web app's name is translated (appDownload.webName).
   name: string;
   platform: string;
   url: string | null;
@@ -22,7 +26,16 @@ export const APP_STORES: AppStore[] = [
     // Awaiting Apple's approval. Add the App Store listing URL here once it's live.
     url: null,
   },
+  {
+    id: "web",
+    name: "Web",
+    platform: "Web",
+    // The web app's front door: signed-in customers land on their dashboard, everyone else on sign-in.
+    url: WEBAPP_URL,
+  },
 ];
+
+export const isWebApp = (store: AppStore) => store.id === "web";
 
 // The numeric Apple ID from the App Store listing URL (…/id1234567890). Once set,
 // Safari on iPhone shows Apple's Smart App Banner on every page.
@@ -50,6 +63,7 @@ export type DownloadPlacement =
 
 // Google Play passes `referrer` to the Play Console acquisition reports (and the
 // Install Referrer API), so installs can be traced back to the placement.
+// The App Store and the web app get the plain URL.
 export function storeHref(store: AppStore, placement: DownloadPlacement): string | null {
   if (!store.url) return null;
   if (store.id !== "google-play") return store.url;

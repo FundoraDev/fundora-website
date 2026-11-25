@@ -11,8 +11,8 @@ const de: Dictionary = {
     insurance: { title: "Versicherungen | Fundora", description: "Erstklassiger Schutz, mit Zuversicht geboten." },
     programs: { title: "Programme | Fundora", description: "Entdecken Sie unsere Programme und finden Sie das passende für sich." },
     download: {
-      title: "App herunterladen | Fundora",
-      description: "Holen Sie sich die Fundora-App, um Ihr Konto zu eröffnen, zu investieren und Ihre Versicherungen per Smartphone zu verwalten.",
+      title: "App holen | Fundora",
+      description: "Nutzen Sie Fundora auf Android, iPhone oder im Web, um Ihr Konto zu eröffnen, zu investieren und Ihre Versicherungen zu verwalten.",
     },
     contact: { title: "Kontakt | Fundora", description: "Kontaktieren Sie uns für weitere Informationen." },
     faq: { title: "Häufige Fragen | Fundora", description: "Antworten auf häufige Fragen zu Fundora, der App, Geldanlage, Versicherungen, unseren Programmen und der Kontosicherheit." },
@@ -85,11 +85,12 @@ const de: Dictionary = {
 
   appDownload: {
     title: "Holen Sie sich die Fundora-App",
-    description: "Eröffnen Sie Ihr Konto, investieren Sie und verwalten Sie Ihre Versicherungen, alles per Smartphone.",
+    description: "Eröffnen Sie Ihr Konto, investieren Sie und verwalten Sie Ihre Versicherungen, per Smartphone oder im Browser.",
     close: "Schließen",
     qrAlt: "QR-Code, der zur Fundora-App bei Google Play führt",
     qrTitle: "Am Computer?",
     qrBody: "Scannen Sie den Code mit der Kamera Ihres Android-Smartphones, um die App bei Google Play zu laden.",
+    qrBodyWeb: "Nutzen Sie die Web-App direkt hier oder scannen Sie den Code mit der Kamera Ihres Android-Smartphones, um die App bei Google Play zu laden.",
     googlePlayEyebrow: "Jetzt bei",
     appStoreEyebrow: "Laden im",
     available: "Verfügbar",
@@ -98,10 +99,18 @@ const de: Dictionary = {
     unavailable: "Die App für {platform} kann noch nicht heruntergeladen werden.",
     unavailableSr: "die App für {platform} kann noch nicht heruntergeladen werden",
     linkSr: "App für {platform}, öffnet in einem neuen Tab",
+    webEyebrow: "Direkt im",
+    webName: "Webbrowser",
+    webApp: "Web-App",
+    webUnavailable: "Die Web-App ist noch nicht verfügbar.",
+    webUnavailableSr: "die Web-App ist noch nicht verfügbar",
+    webLinkSr: "Fundora-Web-App",
     bannerLabel: "Holen Sie sich die Fundora-App",
     bannerSubtitle: "Investieren und versichern per Smartphone",
     bannerCta: "App holen",
     bannerCtaSr: "bei {store}, öffnet in einem neuen Tab",
+    bannerWebCta: "Öffnen",
+    bannerWebCtaSr: "die Fundora-Web-App",
     bannerDismiss: "App-Hinweis schließen",
   },
 
@@ -326,14 +335,14 @@ const de: Dictionary = {
   },
 
   download: {
-    title: "Ihr Vermögen in Ihrer Tasche.",
-    body: "Holen Sie sich die Fundora-App, um Ihr Konto zu eröffnen, zu investieren und Ihre Versicherungen per Smartphone zu verwalten.",
+    title: "Ihr Vermögen, wo immer Sie sind.",
+    body: "Nutzen Sie Fundora auf Android, iPhone oder im Web, um Ihr Konto zu eröffnen, zu investieren und Ihre Versicherungen zu verwalten.",
     highlights: [
       "In Fonds, Aktien und festverzinsliche Anlagen investieren",
       "Versicherungen abschließen und verwalten",
       "Ihr gesamtes Portfolio an einem Ort im Blick",
     ],
-    chooseStore: "Wählen Sie Ihren Store",
+    chooseStore: "Wählen Sie, wo Sie Fundora nutzen",
   },
 
   contact: {
@@ -342,7 +351,7 @@ const de: Dictionary = {
     consultTitle: "Mit einem Berater sprechen",
     consultBody: "Buchen Sie ein 30-minütiges Beratungsgespräch zu einem Zeitpunkt, der Ihnen passt.",
     appTitle: "Starten Sie in der App",
-    appBody: "Eröffnen Sie Ihr Konto, investieren Sie und verwalten Sie Ihre Versicherungen per Smartphone.",
+    appBody: "Eröffnen Sie Ihr Konto, investieren Sie und verwalten Sie Ihre Versicherungen per Smartphone oder im Web.",
     directTitle: "Direkt erreichen",
     emailLabel: "E-Mail",
     phoneLabel: "Telefon",
