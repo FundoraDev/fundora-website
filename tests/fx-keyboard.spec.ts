@@ -10,7 +10,7 @@ for (const theme of ["dark", "light"] as const) {
       const ctx = await browser.newContext({ colorScheme: theme, viewport: { width: 1440, height: 900 } });
       const page = await ctx.newPage();
       await page.goto(path);
-      await expect(page.locator("[data-bulb]").first()).toBeVisible();
+      await expect(page.locator("[data-float] button[aria-expanded]").first()).toBeVisible();
       await page.waitForTimeout(600);
       const seen: string[] = [];
       const problems: string[] = [];

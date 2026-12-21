@@ -14,7 +14,7 @@ for (const lang of ["de", "fr", "es"]) {
       const problems: string[] = [];
       for (const p of PAGES) {
         await page.goto(`/${lang}${p === "/" ? "" : p}`);
-        await expect(page.locator("[data-bulb]").first()).toBeVisible();
+        await expect(page.locator("[data-float] button[aria-expanded]").first()).toBeVisible();
         const h = await page.evaluate(() => document.documentElement.scrollHeight);
         for (let y = 0; y < h; y += 800) { await page.evaluate((y) => scrollTo(0, y), y); await page.waitForTimeout(80); }
         await page.waitForTimeout(500);

@@ -6,7 +6,7 @@ const pill = (page: Page) => page.locator('button[data-float-item][aria-expanded
 
 test("2. every coin on the page is a perfect circle (28/32/40/48/56px)", async ({ page }) => {
   await page.goto("/fx-lab");
-  await expect(page.locator("[data-bulb]").first()).toBeVisible(); // the shell is client-only: wait for it
+  await expect(page.locator("[data-float] button[aria-expanded]").first()).toBeVisible(); // the shell is client-only: wait for it
   const sizes = await page.evaluate(() => [...document.querySelectorAll('span[aria-hidden][style*="border-radius"], span[aria-hidden].rounded-full')].filter((el) => el.querySelector("img")).map((el) => { const cs = getComputedStyle(el); /* layout box: unaffected by the coin's sway/hop transforms */ return { w: (el as HTMLElement).offsetWidth, h: (el as HTMLElement).offsetHeight, radius: cs.borderRadius, overflow: cs.overflow }; }));
   expect(sizes.length).toBeGreaterThan(2);
   for (const s of sizes) { expect(s.w).toBe(s.h); expect(parseFloat(s.radius)).toBeGreaterThanOrEqual(s.w / 2); /* 50% or Tailwind's 9999px */ expect(s.overflow).toBe("hidden"); }
@@ -49,18 +49,14 @@ test("4. not enough demo money: shrug, message, refill pulse, shake, live region
   expect(await page.locator("button.fx-pulse-once").count()).toBeGreaterThan(0);
 });
 
-test("5. festive lights show under the nav and survive navigation", async ({ page }) => {
+test("5. no visitor-side festive toggle; the lights exist only while the admin has a season on", async ({ page }) => {
   await page.goto("/fx-lab");
-  await expect(page.locator("[data-bulb]").first()).toBeVisible();
-  expect(await page.locator("[data-bulb]").count()).toBeGreaterThan(8);
-  expect(await page.locator(".fx-lights").evaluate((el) => el.getBoundingClientRect().top)).toBe(68);
-  await page.getByRole("link", { name: "About", exact: true }).first().click();
-  await page.waitForURL("**/about");
-  await expect(page.locator("[data-bulb]").first()).toBeVisible();
-  // off and back on
-  await page.goto("/fx-lab");
-  await page.getByRole("button", { name: /Festive lights: on/ }).click();
-  await expect(page.locator("[data-bulb]")).toHaveCount(0);
+  await expect(page.locator("[data-float] button[aria-expanded]").first()).toBeVisible();
+  // the bulb button is gone from the nav (festive mode is managed from the admin dashboard)
+  await expect(page.getByRole("button", { name: /festive/i })).toHaveCount(0);
+  // the lights are driven only by the admin's season (see fx-festive.spec.ts): either a full string or none, never a half state
+  const bulbs = await page.locator("[data-bulb]").count();
+  expect(bulbs === 0 || bulbs > 8).toBe(true);
 });
 
 test("6. every tab has its own panel; arrow keys move", async ({ page }) => {
@@ -95,40 +91,58 @@ test("1/12. dock is a collapsed pill by default, opens after a wallet change, th
   await expect(pill(page)).toHaveAttribute("aria-expanded", "false");
 });
 
-test("11. curtain covers the whole viewport, nav included, then lifts", async ({ page }) => {
+test("11. navigation is immediate: no full-screen curtain, and a favicon badge only when a page is slow", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/fx-lab");
-  await expect(page.locator("[data-bulb]").first()).toBeVisible(); // client-only: the shell has hydrated
-  const z = await page.evaluate(() => { const c = document.querySelector('div[aria-hidden][style*="linear-gradient(160deg"]')!; return [+getComputedStyle(c).zIndex, +getComputedStyle(document.querySelector("nav")!).zIndex]; });
-  expect(z[0]).toBeGreaterThan(z[1]);
-  const tops = await page.evaluate(async () => {
-    const c = document.querySelector('div[aria-hidden][style*="linear-gradient(160deg"]')!;
-    [...document.querySelectorAll("nav a")].find((a) => a.textContent?.trim() === "About")!.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, button: 0 }));
-    const out: number[] = []; const t0 = performance.now();
-    while (performance.now() - t0 < 1000) { out.push(Math.round(c.getBoundingClientRect().top)); await new Promise((r) => setTimeout(r, 40)); }
-    return out;
-  });
-  expect(Math.min(...tops.map(Math.abs))).toBeLessThanOrEqual(1); // fully covering at some point
-  await page.waitForURL("**/about");
-  await page.waitForTimeout(1500);
-  expect(await page.evaluate(() => getComputedStyle(document.querySelector('div[aria-hidden][style*="linear-gradient(160deg"]')!).visibility)).toBe("hidden");
+  await expect(page.locator("[data-float] button[aria-expanded]").first()).toBeVisible();
+  // fast navigation: lands quickly, never shows the badge, and nothing covers the screen.
+  // (Warm the target first: in dev the first visit includes compile time, and a slow page SHOULD show the badge.)
+  await page.request.get("/about");
+  const t0 = Date.now();
+  await page.getByRole("link", { name: "About", exact: true }).first().click();
+  await page.waitForURL("**/about", { timeout: 4000 });
+  expect(Date.now() - t0).toBeLessThan(2500);
+  expect(await page.locator("[data-route-indicator]").count()).toBe(0);
+  expect(await page.locator('[style*="160deg"]').count()).toBe(0); // the old gold curtain is gone
+  // slow navigation: the small favicon badge appears, then goes away when the page renders
+  await page.route(/_rsc=/, async (route) => { await new Promise((r) => setTimeout(r, 1800)); await route.continue(); });
+  await page.getByRole("link", { name: "Invest", exact: true }).first().click();
+  await expect(page.locator("[data-route-indicator] img[src='/fundora.png']")).toBeVisible({ timeout: 1500 });
+  await page.waitForURL("**/invest", { timeout: 8000 });
+  await expect(page.locator("[data-route-indicator] img")).toHaveCount(0, { timeout: 3000 });
+});
+
+test("6b. one floating Fundora icon: the wallet entry point (no separate guide coin)", async ({ page }) => {
+  await page.goto("/fx-lab");
+  await expect(page.locator("[data-float] button[aria-expanded]").first()).toBeVisible();
+  const left = page.locator("[data-float] button[data-float-item]");
+  await expect(left).toHaveCount(1);
+  await expect(page.getByRole("button", { name: /show the guide/i })).toHaveCount(0);
+  await left.click();
+  await expect(left).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator('section[aria-label="Demo wallet"]')).toBeVisible();
+  // the guide on/off control lives in the card now
+  await page.locator('section[aria-label="Demo wallet"]').getByRole("button", { name: /hide guide|show guide/i }).click();
 });
 
 test("B. flag-gated markers and persistence across pages", async ({ page }) => {
   await page.goto("/fx-lab");
-  await expect(page.locator("[data-bulb]").first()).toBeVisible();
+  await expect(page.locator("[data-float] button[aria-expanded]").first()).toBeVisible();
   await page.getByRole("button", { name: "Invest ₦250,000" }).click();
   await page.waitForTimeout(900);
   await page.getByRole("link", { name: "Invest", exact: true }).first().click();
   await page.waitForURL("**/invest");
   await page.waitForTimeout(1200);
-  // The dock is deliberately hidden over the hero and the footer CTA: scroll until it appears.
+  // Over a hero or the footer CTA the single icon is just the coin; scroll until the full pill (with the balance) shows.
   let found = false;
   for (let y = 300; y < 3000 && !found; y += 300) {
     await page.evaluate((y) => scrollTo(0, y), y);
     await page.waitForTimeout(250);
-    found = (await pill(page).count()) > 0;
+    found = ((await pill(page).innerText().catch(() => "")) ?? "").includes("₦");
   }
   expect(found).toBe(true);
   await expect(pill(page)).toContainText("₦750,000");
+  await page.waitForTimeout(3200);
+  await expect(pill(page)).toHaveAttribute("aria-expanded", "false");
 });
+

@@ -24,8 +24,6 @@ type Props = {
 
 export default function Lab({ copy, lang, title, pillars, questions }: Props) {
   const [tab, setTab] = useState<string>(copy.lab.values[0].id);
-  const lights = useFundoraStore((s) => s.lights);
-  const setLights = useFundoraStore((s) => s.setLights);
   const { invest, toggleCover, setLegacy } = useFundoraStore.getState();
   // "Wealth" carries the gold underline; the rest of the headline is plain text.
   const [lead, , rest] = title.split(/ (Wealth)/);
@@ -52,9 +50,6 @@ export default function Lab({ copy, lang, title, pillars, questions }: Props) {
             <button className="btn-gold" onClick={() => toggleCover("life-health", 50_000)}>Toggle cover</button>
             <button className="btn-gold" onClick={() => setLegacy(200_000)}>Legacy ₦200,000</button>
             <RefillButton label={copy.demo.refill} />
-            <button className="btn-gold" aria-pressed={lights} onClick={() => setLights(!lights)}>
-              Festive lights: {lights ? "on" : "off"}
-            </button>
             <Magnetic><span className="btn-gold">Magnetic</span></Magnetic>
           </div>
         </Chapter>

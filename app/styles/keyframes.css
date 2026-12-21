@@ -67,3 +67,7 @@
 
 .fx-kenburns { animation: kenBurns 1.8s var(--ease) both; }
 @media (prefers-reduced-motion: reduce) { .fx-kenburns { animation: none !important; } }
+
+@keyframes routePulse { 50% { transform: scale(1.14); opacity: .85; } }
+.fx-route-pulse { animation: routePulse 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .fx-route-pulse { animation: none !important; } }

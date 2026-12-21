@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFundoraStore } from "@/lib/store/fundora-store";
+import { SEASON_SHAPE, type FestiveSeason } from "@/lib/festive";
 import { playTone } from "@/lib/sound";
 import { useReducedMotion } from "@/lib/motion/reduced-motion";
 
@@ -8,11 +9,13 @@ const NAV_H = 68;
 const SEG = 260; // px of wire per swag
 const SAG = 14;
 
-/** Gold bulbs hanging from a wire under the nav, full width. They fade in one by
- *  one when switched on, light up as you scroll the page, and swing + chime when
- *  tapped. Decorative: the on/off switch is the control, so bulbs are aria-hidden. */
-export default function LightString() {
-  const on = useFundoraStore((s) => s.lights);
+/** Gold lights hanging from a wire under the nav, full width, shown only while the admin has a
+ *  festive season switched on (there is no visitor-side toggle). They fade in one by one,
+ *  light up as you scroll the page, and swing + chime when tapped. The shape follows the
+ *  season (bulbs, stars, sparkles). Decorative, so aria-hidden. */
+export default function LightString({ season }: { season: FestiveSeason | null }) {
+  const on = season !== null;
+  const shape = season ? SEASON_SHAPE[season] : "bulb";
   const sound = useFundoraStore((s) => s.sound);
   const reduced = useReducedMotion();
   const [width, setWidth] = useState(0);
@@ -89,7 +92,22 @@ export default function LightString() {
           style={{ left: b.x - 8, top: b.y, animationDelay: reduced ? undefined : `${i * 45}ms` }}
         >
           <i className="absolute top-0 left-1/2 block h-2 w-0.5 -translate-x-1/2 bg-[#9c7418]" />
-          <i className="absolute top-2 left-0 block h-4 w-4 rounded-full border border-[#c3a346] bg-[radial-gradient(circle_at_35%_30%,#fff6cf,#e3c25e_70%)] opacity-60 transition-[opacity,box-shadow] duration-500" style={{ borderRadius: "50% 50% 55% 55%" }} />
+          {shape === "bulb" ? (
+            <i className="absolute top-2 left-0 block h-4 w-4 rounded-full border border-[#c3a346] bg-[radial-gradient(circle_at_35%_30%,#fff6cf,#e3c25e_70%)] opacity-60 transition-[opacity,box-shadow] duration-500" style={{ borderRadius: "50% 50% 55% 55%" }} />
+          ) : (
+            <svg aria-hidden viewBox="0 0 24 24" className="absolute top-1.5 left-[-4px] block h-6 w-6 opacity-60 transition-[opacity,filter] duration-500 [[data-lit]>&]:opacity-100 [[data-lit]>&]:[filter:drop-shadow(0_0_6px_rgba(254,239,156,.85))]">
+              <defs>
+                <radialGradient id={`lg-${shape}`} cx="35%" cy="30%" r="80%"><stop offset="0" stopColor="#fff6cf" /><stop offset=".6" stopColor="#e3c25e" /><stop offset="1" stopColor="#9c7418" /></radialGradient>
+              </defs>
+              {shape === "star" ? (
+                // a crescent with a small star: Ramadan, Eid, Mawlid
+                <path fill={`url(#lg-${shape})`} stroke="#9c7418" strokeWidth=".6" d="M15.5 3.2a8.8 8.8 0 1 0 5.3 15.5A7.2 7.2 0 0 1 15.5 3.2zM19 6l.7 1.6 1.7.2-1.3 1.2.4 1.7L19 9.8l-1.5.9.4-1.7-1.3-1.2 1.7-.2z" />
+              ) : (
+                // a four-point sparkle: New Year and the national days
+                <path fill={`url(#lg-${shape})`} stroke="#9c7418" strokeWidth=".6" d="M12 1.5c.8 5.2 2.3 8 8.5 10.5-6.2 2.5-7.7 5.3-8.5 10.5-.8-5.2-2.3-8-8.5-10.5C9.7 9.5 11.2 6.7 12 1.5z" />
+              )}
+            </svg>
+          )}
         </span>
       ))}
     </div>

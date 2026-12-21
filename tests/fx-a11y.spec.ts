@@ -12,7 +12,7 @@ for (const theme of ["dark", "light"] as const) {
       const ctx = await browser.newContext({ colorScheme: theme, viewport: { width: 1440, height: 900 } });
       const page = await ctx.newPage();
       await page.goto(path);
-      await expect(page.locator("[data-bulb]").first()).toBeVisible();
+      await expect(page.locator("[data-float] button[aria-expanded]").first()).toBeVisible();
       // scroll through so reveal-on-scroll content is in its final state
       const h = await page.evaluate(() => document.documentElement.scrollHeight);
       for (let y = 0; y < h; y += 700) { await page.evaluate((y) => scrollTo(0, y), y); await page.waitForTimeout(120); }

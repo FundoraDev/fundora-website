@@ -6,6 +6,7 @@ import { describeEvent } from "@/lib/store/describe-event";
 import { coveredElement } from "@/lib/motion/avoid";
 import { stripLocale, pageKey } from "@/lib/route";
 import type { MotionCopy } from "@/i18n/motion/en";
+import type { FestiveSeason } from "@/lib/festive";
 import CoinMedallion from "../system/CoinMedallion";
 import CountUp from "../system/CountUp";
 import DemoBadge from "../system/DemoBadge";
@@ -50,9 +51,9 @@ function useZone(selector: string, pathname: string, onLeave?: () => void) {
  *  can overlap another. Rules: the bubble is temporary and never covers a
  *  heading or control; the dock is a pill that opens briefly after a wallet
  *  change; dock and bubble are hidden over a page's hero and its footer CTA. */
-export default function FloatingLayer({ copy, lang, bookHref }: { copy: MotionCopy; lang: string; bookHref: string }) {
+export default function FloatingLayer({ copy, lang, bookHref, season }: { copy: MotionCopy; lang: string; bookHref: string; season: FestiveSeason | null }) {
   const pathname = usePathname();
-  const showBubbleRef = useRef<(t: string) => void>(() => {});
+  const showBubbleRef = useRef<(t: string, greeting?: boolean) => void>(() => {});
   const guideVisible = useFundoraStore((s) => s.guideVisible);
   const setGuideVisible = useFundoraStore((s) => s.setGuideVisible);
   const cash = useFundoraStore((s) => s.cash);
@@ -76,7 +77,7 @@ export default function FloatingLayer({ copy, lang, bookHref }: { copy: MotionCo
   }, [pageLine]);
 
   // ---- bubble ------------------------------------------------------------
-  const [bubble, setBubble] = useState<{ text: string; id: number } | null>(null);
+  const [bubble, setBubble] = useState<{ text: string; id: number; greeting?: boolean } | null>(null);
   const bubbleEl = useRef<HTMLDivElement>(null);
   const cardEl = useRef<HTMLElement>(null);
   const backdropEl = useRef<HTMLDivElement>(null);
@@ -88,16 +89,39 @@ export default function FloatingLayer({ copy, lang, bookHref }: { copy: MotionCo
     quietRef.current = quiet;
   }, [quiet]);
 
-  const showBubble = useCallback((text: string) => {
+  const showBubble = useCallback((text: string, greeting = false) => {
     if (!text) return;
     clearTimeout(bubbleTimer.current);
-    setBubble((b) => ({ text, id: (b?.id ?? 0) + 1 }));
+    setBubble((b) => ({ text, id: (b?.id ?? 0) + 1, greeting }));
     bubbleTimer.current = setTimeout(() => setBubble(null), BUBBLE_MS);
   }, []);
 
   useEffect(() => {
     showBubbleRef.current = showBubble;
   }, [showBubble]);
+
+  // The season's greeting, once per visit (it may speak over a hero; the placement check still
+  // keeps it off any heading or control).
+  useEffect(() => {
+    if (!season) return;
+    const key = `fx-greeted-${season}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+    } catch {
+      /* private mode: greet anyway */
+    }
+    // The "already greeted" flag is written when the greeting is actually shown, not when it is
+    // scheduled: React runs effects twice in development, and the first run's timer is cancelled.
+    const t = setTimeout(() => {
+      try {
+        sessionStorage.setItem(key, "1");
+      } catch {
+        /* ignore */
+      }
+      showBubbleRef.current(copy.festive.greetings[season], true);
+    }, 1400);
+    return () => clearTimeout(t);
+  }, [season, copy.festive.greetings]);
 
   // ---- dock --------------------------------------------------------------
   const [pinned, setPinned] = useState(false); // opened by the visitor
@@ -239,7 +263,6 @@ export default function FloatingLayer({ copy, lang, bookHref }: { copy: MotionCo
     return () => clearTimeout(t);
   }, [event, mood]);
 
-  const currentLine = () => useFundoraStore.getState().guideLine ?? pageLine;
   const live = event ? describeEvent(event, copy.events, lang) : "";
   const shake = event?.type === "insufficient" ? `shake-${event.seq}` : "";
 
@@ -274,59 +297,52 @@ export default function FloatingLayer({ copy, lang, bookHref }: { copy: MotionCo
                 <DemoBadge label={copy.demo.badge} />
                 <RefillButton label={copy.demo.refill} className="rounded-full border border-[var(--glass-border)] px-3 py-1 text-xs font-bold text-[var(--gold-text)]" />
               </div>
+              <button type="button" aria-pressed={guideVisible} onClick={() => { setGuideVisible(!guideVisible); setBubble(null); }} className="mt-2 text-[11px] font-semibold text-[var(--gold-text)] underline">
+                {guideVisible ? copy.chrome.hideGuide : copy.chrome.showGuide}
+              </button>
               </section>
             </>
           )}
-            <div>
-              {guideVisible ? (
-                <button
-                  type="button"
-                  aria-label={copy.chrome.tellMe}
-                  data-float-item
-                  onClick={() => (bubble ? setBubble(null) : showBubble(currentLine()))}
-                  className="pointer-events-auto fx-hop block"
-                >
-                  <span ref={coinRef} className="fx-coin-sway block" style={{ perspective: 600 }}>
-                    <CoinMedallion className="h-10 w-10 lg:h-14 lg:w-14" />
-                  </span>
-                </button>
-              ) : (
-                <button type="button" data-float-item onClick={() => setGuideVisible(true)} aria-label={copy.chrome.showGuide} className="pointer-events-auto block opacity-80">
-                  <CoinMedallion size={32} />
-                </button>
+            {/* ONE floating Fundora icon: the guide's coin and the entry point to the demo wallet. A pill
+                (coin + balance + DEMO) normally; just the coin over a hero or the footer call to action. */}
+            <button
+              type="button"
+              data-float-item
+              aria-expanded={dockOpen}
+              // No aria-label: the name is the visible text plus an sr-only action, so it always contains the label (WCAG 2.5.3).
+              onClick={() => (flash ? (setFlash(false), setPinned(true)) : setPinned((p) => !p))}
+              className={`glass-float pointer-events-auto fx-hop flex items-center rounded-full ${dockHidden ? "h-12 w-12 justify-center" : "h-[var(--dock-h)] gap-2 pr-3.5 pl-1.5"}`}
+            >
+              <span ref={coinRef} className="fx-coin-sway block shrink-0" style={{ perspective: 600 }}>
+                <CoinMedallion className="h-9 w-9 lg:h-10 lg:w-10" />
+              </span>
+              {!dockHidden && (
+                <>
+                  <CountUp value={cash} locale={lang} className="font-satoshi text-sm font-extrabold" />
+                  <span className="rounded-full border border-[var(--glass-border)] px-1.5 py-px text-[10px] font-bold tracking-wider text-[var(--gold-text)] uppercase">{copy.demo.label}</span>
+                </>
               )}
-              {bubble && guideVisible && !quiet && (
-                <div
-                  ref={bubbleEl}
-                  key={bubble.id}
-                  data-placement="above"
-                  data-float-item
-                  style={{ visibility: "hidden" }}
-                  className="glass-float pointer-events-auto absolute w-[max-content] max-w-[min(300px,calc(100vw-2*var(--float-gap)))] rounded-2xl px-3.5 py-2.5 text-sm [&[data-placement=above]]:bottom-[calc(100%+10px)] [&[data-placement=above]]:left-0 [&[data-placement=right]]:bottom-0 [&[data-placement=right]]:left-[calc(100%+10px)]"
-                >
-                  {/* The enter animation lives on the text, never on the measured box (a scaled box measures wrong). */}
-                  <p className="fx-pop">{bubble.text}</p>
-                  <button type="button" onClick={() => { setGuideVisible(false); setBubble(null); }} className="mt-1 text-[11px] font-semibold text-[var(--gold-text)] underline">
-                    {copy.chrome.hideGuide}
-                  </button>
-                </div>
-              )}
-            </div>
+              <span className="sr-only">
+                {dockHidden ? `${copy.demo.walletLabel}. ` : ". "}
+                {dockOpen ? copy.demo.collapse : copy.demo.expand}
+              </span>
+            </button>
 
-            {!dockHidden && (
-              <button
-                type="button"
+            {bubble && guideVisible && (!quiet || bubble.greeting) && (
+              <div
+                ref={bubbleEl}
+                key={bubble.id}
+                data-placement="above"
                 data-float-item
-                aria-expanded={dockOpen}
-                // No aria-label: the name is the visible text plus an sr-only action, so it always contains the label (WCAG 2.5.3).
-                onClick={() => (flash ? (setFlash(false), setPinned(true)) : setPinned((p) => !p))}
-                className="glass-float pointer-events-auto flex h-[var(--dock-h)] items-center gap-2 rounded-full pr-3.5 pl-2"
+                style={{ visibility: "hidden" }}
+                className="glass-float pointer-events-auto absolute w-[max-content] max-w-[min(300px,calc(100vw-2*var(--float-gap)))] rounded-2xl px-3.5 py-2.5 text-sm [&[data-placement=above]]:bottom-[calc(100%+10px)] [&[data-placement=above]]:left-0 [&[data-placement=right]]:bottom-0 [&[data-placement=right]]:left-[calc(100%+10px)]"
               >
-                <CoinMedallion size={28} />
-                <CountUp value={cash} locale={lang} className="font-satoshi text-sm font-extrabold" />
-                <span className="rounded-full border border-[var(--glass-border)] px-1.5 py-px text-[10px] font-bold tracking-wider text-[var(--gold-text)] uppercase">{copy.demo.label}</span>
-                <span className="sr-only">. {dockOpen ? copy.demo.collapse : copy.demo.expand}</span>
-              </button>
+                {/* The enter animation lives on the text, never on the measured box (a scaled box measures wrong). */}
+                <p className="fx-pop">{bubble.text}</p>
+                <button type="button" onClick={() => { setGuideVisible(false); setBubble(null); }} className="mt-1 text-[11px] font-semibold text-[var(--gold-text)] underline">
+                  {copy.chrome.hideGuide}
+                </button>
+              </div>
             )}
           </div>
         </div>

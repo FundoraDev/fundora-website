@@ -11,8 +11,8 @@ const ON = process.env.NEXT_PUBLIC_FX === "1";
 const Before = ON ? dynamic(() => import("./FxShell").then((m) => m.FxBefore), { ssr: false }) : null;
 const After = ON ? dynamic(() => import("./FxShell").then((m) => m.FxAfter), { ssr: false }) : null;
 
-export function FxBeforeLoader() {
-  return Before ? <Before /> : null;
+export function FxBeforeLoader(props: ComponentProps<NonNullable<typeof Before>>) {
+  return Before ? <Before {...props} /> : null;
 }
 export function FxAfterLoader(props: ComponentProps<NonNullable<typeof After>>) {
   return After ? <After {...props} /> : null;

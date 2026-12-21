@@ -28,7 +28,6 @@ type State = {
   legacy: number;
   world: World;
   sound: boolean;
-  lights: boolean;
   guideVisible: boolean;
   completed: string[];
   chapter: string | null;
@@ -46,7 +45,6 @@ type Actions = {
   setChapter: (id: string | null, guideLine?: string | null) => void;
   setWorld: (w: World) => void;
   setSound: (on: boolean) => void;
-  setLights: (on: boolean) => void;
   setGuideVisible: (on: boolean) => void;
   clearNotifications: () => void;
 };
@@ -77,7 +75,6 @@ export const useFundoraStore = create<State & Actions>()(
         legacy: 0,
         world: "professionals",
         sound: false,
-        lights: true,
         guideVisible: true,
         completed: [],
         chapter: null,
@@ -116,7 +113,6 @@ export const useFundoraStore = create<State & Actions>()(
         setChapter: (chapter, guideLine = null) => set({ chapter, guideLine }),
         setWorld: (world) => set({ world }),
         setSound: (sound) => set({ sound }),
-        setLights: (lights) => set({ lights }),
         setGuideVisible: (guideVisible) => set({ guideVisible }),
         clearNotifications: () => set({ notifications: [] }),
       };
@@ -133,7 +129,6 @@ export const useFundoraStore = create<State & Actions>()(
         legacy: s.legacy,
         world: s.world,
         sound: s.sound,
-        lights: s.lights,
         guideVisible: s.guideVisible,
         completed: s.completed,
         notifications: s.notifications,

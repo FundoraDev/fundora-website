@@ -26,7 +26,7 @@ const WORLDS: World[] = ["professionals", "families", "business"];
 
 /** The themed site nav: follows --bg/--ink, compacts into frosted glass after 80px,
  *  slides a gold underline to the active link, and carries the world switcher,
- *  theme/sound/lights toggles and the notification bell. Fixed 68px tall so the
+ *  theme/sound toggles and the notification bell. Fixed 68px tall so the
  *  festive lights and page offset never move. */
 export default function FxNavbar({ lang, labels, copy }: Props) {
   const path = stripLocale(usePathname() ?? "/");
@@ -34,8 +34,6 @@ export default function FxNavbar({ lang, labels, copy }: Props) {
   const setWorld = useFundoraStore((s) => s.setWorld);
   const sound = useFundoraStore((s) => s.sound);
   const setSound = useFundoraStore((s) => s.setSound);
-  const lights = useFundoraStore((s) => s.lights);
-  const setLights = useFundoraStore((s) => s.setLights);
   const [menu, setMenu] = useState(false);
   const [compact, setCompact] = useState(false);
   const list = useRef<HTMLUListElement>(null);
@@ -112,11 +110,6 @@ export default function FxNavbar({ lang, labels, copy }: Props) {
         <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M11 5 6 9H2v6h4l5 4V5z" />
           {sound ? <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" /> : <path d="m22 9-6 6m0-6 6 6" />}
-        </svg>
-      </button>
-      <button type="button" aria-pressed={lights} aria-label={lights ? copy.chrome.lightsOff : copy.chrome.lightsOn} onClick={() => setLights(!lights)} className={`fx-iconbtn ${lights ? "text-[var(--gold-text)]" : ""}`}>
-        <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill={lights ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z" />
         </svg>
       </button>
       <NotificationBell copy={copy} lang={lang} />
