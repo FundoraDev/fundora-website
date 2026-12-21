@@ -104,7 +104,7 @@ test("11. navigation is immediate: no full-screen curtain, and a favicon badge o
   expect(Date.now() - t0).toBeLessThan(2500);
   expect(await page.locator("[data-route-indicator]").count()).toBe(0);
   expect(await page.locator('[style*="160deg"]').count()).toBe(0); // the old gold curtain is gone
-  // slow navigation: the small favicon badge appears, then goes away when the page renders.
+  // slow navigation (over 400ms): the small favicon badge appears, then goes away when the page renders.
   // Use a footer link far below the fold: production Next prefetches links that are on screen, which
   // would make a nav link instant (correctly), but this one has not been prefetched.
   await page.route(/_rsc=/, async (route) => { await new Promise((r) => setTimeout(r, 1800)); await route.continue(); });
