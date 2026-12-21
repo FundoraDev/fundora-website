@@ -196,7 +196,10 @@ export default function FloatingLayer({ copy, lang, bookHref, season }: { copy: 
   }, [bubble, quiet]);
 
   const dockOpen = pinned || flash;
-  useEffect(() => {
+  // A layout effect, declared before the placement effect below: layout effects run in order, so the
+  // placement code sees the NEW value. (As a passive effect it ran after, saw a stale "false", and a card
+  // the visitor had just opened was hidden instead of falling back to a modal.)
+  useLayoutEffect(() => {
     pinnedRef.current = pinned;
   }, [pinned]);
 

@@ -147,3 +147,24 @@ test("B. flag-gated markers and persistence across pages", async ({ page }) => {
   await expect(pill(page)).toHaveAttribute("aria-expanded", "false");
 });
 
+
+test("6c. tapping the icon on a phone always shows the wallet (anchored, or a modal if it would cover content)", async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  await page.goto("/");
+  await expect(page.locator("[data-float] button[aria-expanded]").first()).toBeVisible();
+  // a content-dense spot where an anchored card would cover things
+  const y = await page.evaluate(() => document.getElementById("framework")!.getBoundingClientRect().top + scrollY + 40);
+  for (let s = 0; s <= y; s += 400) { await page.evaluate((s) => scrollTo(0, s), s); await page.waitForTimeout(40); }
+  await page.evaluate((y) => scrollTo(0, y), y);
+  await page.waitForTimeout(800);
+  await page.locator("[data-float] button[aria-expanded]").first().tap();
+  const card = page.locator('section[aria-label="Demo wallet"]');
+  await expect(card).toBeVisible();
+  const placement = await card.getAttribute("data-placement");
+  expect(["above", "right", "modal"]).toContain(placement);
+  if (placement === "modal") await expect(card).toHaveAttribute("role", "dialog");
+  await page.keyboard.press("Escape");
+  await expect(card).toHaveCount(0);
+  await ctx.close();
+});
