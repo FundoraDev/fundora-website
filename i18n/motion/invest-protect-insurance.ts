@@ -33,7 +33,6 @@ const copy = {
       drawerLabel: "Product details",
     },
     allocation: {
-      eyebrow: "Try it with demo money",
       title: "See how an allocation could look",
       body: "Slide the amount and choose a fund. This is a demo of the idea, not advice.",
     },
@@ -60,7 +59,7 @@ const copy = {
       note: "Demo only. Choose real cover in the Fundora app.",
       illustrationLabel: "A shield with a layer for each switched-on cover",
     },
-    card: { eyebrow: "Your cover card", title: "Flip the card to see what is on it" },
+    card: { title: "Your cover card" },
   },
   insurance: {
     guide: {
@@ -81,7 +80,7 @@ const copy = {
       selectedPlan: "Selected plan",
       choose: "Choose an Insurance Plan",
     },
-    card: { eyebrow: "Your cover card", title: "Flip the card to see what is on it" },
+    card: { title: "Your cover card" },
   },
 };
 export default copy;

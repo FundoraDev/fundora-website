@@ -7,11 +7,13 @@ import { CALENDLY_URL } from "@/app/components/ui";
 import NoiseClarity from "@/app/components/ipi/NoiseClarity";
 import ProductExplorer, { type CatId, type Product } from "@/app/components/ipi/ProductExplorer";
 import { getIpiCopy, getRiskWording } from "@/app/components/ipi/copy";
+import { allocationProps } from "@/app/components/ipi/demoProps";
+import DemoBadge from "@/app/components/system/DemoBadge";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { pageMetadata, resolveLocale, type LangParams } from "@/i18n/page";
 import "@/app/styles/pages/invest-protect-insurance.css";
 
-const AllocationChapter = dynamic(() => import("@/app/components/ipi/AllocationChapter"));
+const AllocationDemo = dynamic(() => import("@/app/components/demos/AllocationDemo"));
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
   const lang = await resolveLocale(params);
@@ -78,11 +80,11 @@ export default async function Page({ params }: LangParams) {
       <Chapter id="allocation" guideLine={c.guide.allocation} className="fx-section ipi-tight">
         <div className="fx-wrap space-y-8">
           <div className="max-w-2xl space-y-3">
-            <p className="text-sm font-bold tracking-wider text-[var(--gold-text)] uppercase">{c.allocation.eyebrow}</p>
+            <DemoBadge label={allocationProps(dict).copy.badge} />
             <h2 className="font-satoshi text-3xl font-extrabold text-balance sm:text-4xl lg:text-5xl">{c.allocation.title}</h2>
             <p className="text-lg text-[rgba(var(--fg-rgb),.85)]">{c.allocation.body}</p>
           </div>
-          <AllocationChapter />
+          <AllocationDemo lang={lang} {...allocationProps(dict)} />
         </div>
       </Chapter>
     </main>
