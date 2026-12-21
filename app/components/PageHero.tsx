@@ -17,6 +17,7 @@ type PageHeroProps = {
 export default function PageHero({ title, subtitle, note, primaryLabel, consultLabel, newTabLabel, image }: PageHeroProps) {
   return (
     <section
+      {...(process.env.NEXT_PUBLIC_FX === "1" ? { "data-fx-hero": "" } : {})}
       className="page-hero relative isolate bg-black text-white"
       style={{ "--hero-mobile": `url('${image.mobile}')`, "--hero-desktop": `url('${image.desktop}')` } as CSSProperties}
     >

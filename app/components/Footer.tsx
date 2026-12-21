@@ -76,6 +76,7 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dictionary 
   return (
     <footer className="text-black">
       <div
+        {...(process.env.NEXT_PUBLIC_FX === "1" ? { "data-fx-cta": "" } : {})}
         className="relative overflow-hidden bg-black bg-cover bg-center bg-no-repeat px-4 py-14 text-white sm:px-6 sm:py-20 lg:py-32"
         style={{ backgroundImage: "url('/images/footer-top.avif')" }}
       >

@@ -1,0 +1,194 @@
+/* Invest, Protect and Insurance pages. Everything uses the theme variables, so light and dark
+   both work. Device-like mock-ups (the shield tile) stay dark in both themes. */
+
+/* Loud advice over the blurred paragraph (md and up); a plain wrapped row below that. */
+.ipi-noise button {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--pill);
+  border: 1px solid var(--gold-2);
+  background: rgba(var(--bg-rgb), 0.85);
+  color: var(--gold-text);
+  font-family: var(--font-satoshi), sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  cursor: pointer;
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease), filter 0.6s;
+}
+.ipi-noise button:hover {
+  background: var(--gold-0);
+  color: #1a1405;
+}
+.ipi-noise[data-gone] button {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateX(var(--dx)) translateY(-30px) scale(1.2);
+  pointer-events: none;
+}
+@media (max-width: 759px) {
+  .ipi-noise[data-gone] {
+    display: none;
+  }
+}
+@media (min-width: 760px) {
+  .ipi-noise {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    z-index: 2;
+  }
+  .ipi-noise button {
+    font-size: 22px;
+  }
+}
+
+/* Protect: the layered shield. */
+.ipi-stage {
+  position: relative;
+  width: min(100%, 400px);
+  aspect-ratio: 1;
+}
+.ipi-tile {
+  position: absolute;
+  inset: 24%;
+  overflow: hidden;
+  border-radius: 24%;
+  background: #00101a;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  transition: filter 0.7s var(--ease);
+}
+.ipi-layer {
+  position: absolute;
+  border-radius: 30%;
+  border: 2px dashed rgba(var(--fg-rgb), 0.4);
+  transition: transform 0.7s var(--pop), border-color 0.5s, box-shadow 0.6s, background-color 0.6s;
+}
+.ipi-layer[data-layer="0"] { inset: 16%; }
+.ipi-layer[data-layer="1"] { inset: 8%; }
+.ipi-layer[data-layer="2"] { inset: 0; }
+.ipi-layer[data-on] {
+  border: 3px solid var(--gold-1);
+  background: rgba(227, 194, 94, 0.1);
+  box-shadow: inset 0 0 40px rgba(227, 194, 94, 0.22), 0 0 34px rgba(227, 194, 94, 0.25);
+  transform: scale(1.015);
+}
+
+/* Protect: the builder illustration and meter. */
+.ipi-builder-stage {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 1;
+}
+.ipi-orbit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--pill);
+  border: 1px solid var(--glass-border);
+  background: rgba(var(--panel-rgb), 0.92);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.5s var(--pop), background-color 0.4s, color 0.4s;
+}
+.ipi-orbit-on {
+  background: var(--gold-0);
+  color: #1a1405;
+  border-color: var(--gold-1);
+  transform: scale(1.08);
+}
+@keyframes ipiSpin { to { transform: rotate(1turn); } }
+.ipi-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ipiSpin 40s linear infinite;
+}
+@property --p {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+.ipi-meter {
+  --p: 0;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 50%;
+  background: conic-gradient(var(--gold-1) calc(var(--p) * 1turn), rgba(var(--fg-rgb), 0.15) 0);
+  transition: --p 0.8s var(--ease);
+}
+.ipi-meter::after {
+  content: "";
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--bg2);
+}
+
+/* Insurance: plan animations. */
+@keyframes ipiRoad { to { background-position: -60px 0; } }
+.ipi-road {
+  background: repeating-linear-gradient(90deg, var(--gold-1) 0 30px, transparent 30px 60px);
+  background-size: 60px 100%;
+  opacity: 0.7;
+  animation: ipiRoad 0.5s linear infinite;
+}
+@keyframes ipiDrive { from { transform: translateX(-60%); } }
+.ipi-drive { animation: ipiDrive 1.4s var(--ease) both; }
+@keyframes ipiDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.ipi-ecg { stroke-dasharray: 1; animation: ipiDraw 1.8s var(--ease) infinite alternate; }
+@keyframes ipiBeat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } }
+.ipi-beat { transform-box: fill-box; transform-origin: center; animation: ipiBeat 1.4s ease-in-out infinite; }
+@keyframes ipiFan { from { transform: rotate(0) translateY(0); } to { transform: rotate(var(--r)) translateY(var(--y)); } }
+.ipi-fan {
+  background: linear-gradient(135deg, #fff1b8, #c3a346);
+  box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.5);
+  animation: ipiFan 0.8s var(--pop) both;
+  transform: rotate(var(--r)) translateY(var(--y));
+}
+
+/* Invest: the detail drawer. A bottom sheet on small screens, a side panel from 760px. */
+.ipi-drawer {
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  max-height: 88dvh;
+  overflow-y: auto;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-bottom: 0;
+  border-radius: 28px 28px 0 0;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 -24px 80px -20px var(--glass-shadow);
+  animation: sheetUp 0.45s var(--ease) both;
+}
+.ipi-drawer::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+}
+@keyframes ipiSlideIn { from { transform: translateX(100%); } }
+@media (min-width: 760px) {
+  .ipi-drawer {
+    inset: 0 0 0 auto;
+    width: min(480px, 100vw);
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    border-left: 1px solid var(--glass-border);
+    border-radius: 28px 0 0 28px;
+    animation: ipiSlideIn 0.45s var(--ease) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ipi-drawer, .ipi-spin, .ipi-road, .ipi-drive, .ipi-ecg, .ipi-beat, .ipi-fan { animation: none !important; transition: none !important; }
+}
+
+/* .fx-section is unlayered, so Tailwind's pt-0 cannot override it: this can. */
+.fx-section.ipi-tight { padding-top: 0; }

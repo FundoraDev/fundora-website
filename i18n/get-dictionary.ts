@@ -3,6 +3,7 @@ import type { Dictionary } from "./dictionaries/en";
 import type { LegalDocuments } from "./legal/en";
 import type { Faq } from "./faq/en";
 import { britishize } from "./british";
+import type { MotionCopy } from "./motion/en";
 
 // Loaded on the server only: dictionaries never reach the client bundle, and
 // client components receive just the strings they render as props.
@@ -33,3 +34,11 @@ const faqs: Record<Locale, () => Promise<Faq>> = {
 export const getDictionary = (locale: Locale) => dictionaries[locale]();
 export const getFaq = (locale: Locale) => faqs[locale]();
 export const getLegalDocuments = (locale: Locale) => legalDocuments[locale]();
+
+// New interactive-experience microcopy. es/fr/de use the English source until
+// marketing supplies translations (see MARKETING_REVIEW.md); en-GB is British
+// spelling of the same.
+export const getMotionCopy = async (locale: Locale): Promise<MotionCopy> => {
+  const en = (await import("./motion/en")).default;
+  return locale === "en-GB" ? britishize<MotionCopy>(en) : en;
+};

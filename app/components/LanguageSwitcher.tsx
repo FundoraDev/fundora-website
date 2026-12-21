@@ -82,7 +82,9 @@ export default function LanguageSwitcher({ lang, labels, variant }: LanguageSwit
         onClick={() => setIsOpen((open) => !open)}
         aria-expanded={isOpen}
         aria-controls={listId}
-        aria-label={buttonLabel}
+        // WCAG 2.5.3: the visible text ("US") must be a whole word in the accessible name, so the
+        // interactive shell leads with it. Flag-off (legacy) output is unchanged.
+        aria-label={process.env.NEXT_PUBLIC_FX === "1" && variant === "dropdown" ? `${current.short}. ${buttonLabel}` : buttonLabel}
         className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-lg transition-colors hover:text-gray-300 focus-visible:outline-2 focus-visible:outline-[#C3A346] ${
           variant === "dropdown" ? "px-2" : "w-full px-1"
         }`}

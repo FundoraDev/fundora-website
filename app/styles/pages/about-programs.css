@@ -1,0 +1,86 @@
+/* About + Programs interactive pages. Colours come from the theme variables so
+   every rule is correct in light and dark. */
+.ap-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-text); }
+.ap-h2 { font-family: var(--font-satoshi), sans-serif; font-weight: 800; font-size: clamp(30px, 5vw, 50px); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
+.ap-lead { font-size: clamp(16px, 1.6vw, 18px); line-height: 1.6; color: rgba(var(--fg-rgb), 0.82); }
+.ap-muted { color: rgba(var(--fg-rgb), 0.7); }
+.ap-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: var(--pill); font-weight: 600; color: var(--ink); cursor: pointer; transition: transform var(--dur) var(--pop), border-color 0.3s; }
+.ap-ghost:hover { transform: translateY(-2px); border-color: var(--gold-text); }
+.ap-ghost:active { transform: scale(0.97); }
+.ap-ghost[aria-pressed="true"] { border-color: var(--gold-1); box-shadow: 0 0 0 1px var(--gold-1), 0 10px 28px -12px rgba(195, 163, 70, 0.7); }
+
+/* Selectable card/row: inactive stays fully readable; active gets a gold rim, a lift and a fill. */
+.ap-choice { position: relative; text-align: left; width: 100%; color: var(--ink); cursor: pointer; border-radius: var(--r-sm); transition: transform var(--dur) var(--ease), border-color 0.3s, box-shadow 0.3s, background-color 0.3s; }
+.ap-choice:hover { transform: translateY(-1px); }
+.ap-choice[aria-pressed="true"], .ap-choice[aria-current="true"] { border-color: var(--gold-1); transform: translateY(-2px); box-shadow: 0 0 0 1px var(--gold-1), 0 18px 40px -18px rgba(195, 163, 70, 0.75); background: linear-gradient(135deg, rgba(254, 239, 156, 0.22), rgba(227, 194, 94, 0.08)); }
+html[data-theme="light"] .ap-choice[aria-pressed="true"], html[data-theme="light"] .ap-choice[aria-current="true"] { background: linear-gradient(135deg, rgba(227, 194, 94, 0.35), rgba(255, 255, 255, 0.9)); }
+.ap-num { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-weight: 800; font-size: 13px; border: 2px solid var(--gold-text); color: var(--gold-text); transition: background-color 0.4s var(--ease), color 0.4s, transform 0.5s var(--pop); }
+.ap-num[data-on="true"], [aria-pressed="true"] > .ap-num, [aria-current="true"] > .ap-num { background: #feef9c; border-color: #feef9c; color: #1a1405; }
+
+/* Vault: the door layer (left of the image) swings on its hinge; the body keeps the interior. */
+.ap-vault { --lock: 0; position: relative; width: min(100%, 440px); aspect-ratio: 574 / 542; perspective: 1200px; margin-inline: auto; }
+.ap-vault-layer { position: absolute; inset: 0; }
+.ap-vault-body { clip-path: polygon(38% 0, 100% 0, 100% 100%, 38% 100%); filter: brightness(calc(1.05 - var(--lock) * 0.6)) saturate(calc(1 - var(--lock) * 0.5)); }
+.ap-vault-door { clip-path: polygon(0 0, 55% 0, 55% 100%, 0 100%); -webkit-mask-image: linear-gradient(to right, #000 0, #000 45%, transparent 54%); mask-image: linear-gradient(to right, #000 0, #000 45%, transparent 54%); transform-origin: 6% 50%; transform: scaleX(calc(1 + var(--lock) * 0.72)) rotateY(calc((1 - var(--lock)) * -9deg)); }
+/* The vault interior goes dark as the door shuts, so none of the coin or its glow shows past the door.
+   Drawn only inside the vault's own silhouette (the image is its own mask), so it never spills onto the page. */
+.ap-vault-shut { position: absolute; inset: 0; pointer-events: none; opacity: calc(var(--lock) * 1.25); background: linear-gradient(120deg, #0c0a09 20%, #1b1612 100%); -webkit-mask-image: url(/images/our-philosophy-vault.avif); mask-image: url(/images/our-philosophy-vault.avif); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; clip-path: polygon(36% 0, 100% 0, 100% 100%, 36% 100%); }
+.ap-vault-glow { position: absolute; inset: 12% 4% 12% 40%; border-radius: 50%; background: radial-gradient(circle, rgba(254, 239, 156, 0.85), rgba(227, 194, 94, 0.4) 40%, transparent 70%); filter: blur(14px); opacity: calc(1 - var(--lock)); transform: scale(calc(1 - var(--lock) * 0.4)); pointer-events: none; }
+html[data-theme="light"] .ap-vault-glow { opacity: calc((1 - var(--lock)) * 0.7); }
+
+/* Map: gold dots sweep across the continent (masked by the map image itself). */
+.ap-map { position: relative; width: min(100%, 480px); aspect-ratio: 498 / 438; margin-inline: auto; }
+.ap-map-dots, .ap-map-sweep { position: absolute; inset: 0; -webkit-mask-image: url(/images/our-mission-africa.avif); mask-image: url(/images/our-mission-africa.avif); -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; pointer-events: none; }
+.ap-map-dots { background-image: radial-gradient(circle, var(--gold-2) 1.3px, transparent 1.7px); background-size: 11px 11px; opacity: 0.5; }
+.ap-map-sweep { background-image: radial-gradient(circle, #feef9c 1.8px, transparent 2.3px); background-size: 11px 11px; -webkit-mask-image: url(/images/our-mission-africa.avif), linear-gradient(100deg, transparent 38%, #000 50%, transparent 62%); mask-image: url(/images/our-mission-africa.avif), linear-gradient(100deg, transparent 38%, #000 50%, transparent 62%); -webkit-mask-size: contain, 300% 100%; mask-size: contain, 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-composite: source-in; mask-composite: intersect; -webkit-mask-position: center, 100% 0; mask-position: center, 100% 0; animation: apSweep 4.5s linear infinite; }
+html[data-theme="light"] .ap-map-sweep { background-image: radial-gradient(circle, var(--gold-3) 1.8px, transparent 2.3px); }
+@keyframes apSweep { to { -webkit-mask-position: center, 0 0; mask-position: center, 0 0; } }
+.ap-pin { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #feef9c; box-shadow: 0 0 0 4px rgba(254, 239, 156, 0.25), 0 0 20px rgba(254, 239, 156, 0.7); opacity: 0.55; transform: scale(0.75); transition: opacity 0.5s, transform 0.5s var(--pop); pointer-events: none; }
+html[data-theme="light"] .ap-pin { background: var(--gold-3); box-shadow: 0 0 0 4px rgba(156, 116, 24, 0.22), 0 0 18px rgba(156, 116, 24, 0.45); }
+.ap-pin[data-on="true"] { opacity: 1; transform: scale(1.3); }
+.ap-pin[data-on="true"]::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--gold-1); animation: ping 1.6s var(--ease) infinite; }
+
+/* Vision */
+.ap-vision-word { display: inline-block; margin-right: 0.28em; }
+.ap-vision-track { height: 4px; border-radius: 4px; background: rgba(var(--fg-rgb), 0.14); overflow: hidden; }
+.ap-vision-bar { height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--vp, 1)); background: linear-gradient(90deg, #feef9c, #e3c25e 55%, #c3a346); border-radius: 4px; }
+.ap-stack { position: relative; transition: height 0.4s var(--ease); width: 120px; margin-inline: auto; }
+.ap-stack-ped { position: absolute; left: 50%; bottom: 0; width: 120px; height: 20px; margin-left: -60px; border-radius: 50%; border: 2px dashed var(--gold-text); opacity: 0.7; }
+.ap-stack-coin { position: absolute; left: 50%; margin-left: -28px; }
+
+/* How we work */
+.ap-hww-img { position: relative; border-radius: 28px; overflow: hidden; min-height: 380px; height: 100%; isolation: isolate; }
+.ap-hww-img img { transition: object-position 1.2s var(--ease), transform 1.2s var(--ease); }
+
+/* Leadership portrait reveal + hover zoom */
+.ap-portrait { overflow: hidden; border-radius: 26px; aspect-ratio: 4 / 5; position: relative; }
+.ap-portrait img { transition: transform 0.9s var(--ease); }
+.ap-portrait:hover img { transform: scale(1.05); }
+.ap-more { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.5s var(--ease), opacity 0.4s; }
+.ap-more > div { overflow: hidden; min-height: 0; }
+.ap-more[data-open="false"] { grid-template-rows: 0fr; opacity: 0; visibility: hidden; }
+
+/* Programs */
+.ap-tick { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--gold-text); color: #1a1405; font-weight: 800; transition: background-color 0.3s, transform 0.4s var(--pop); }
+.ap-tick[data-on="true"] { background: #feef9c; border-color: #feef9c; transform: scale(1.1); }
+.ap-bullets li { display: flex; gap: 10px; align-items: flex-start; }
+.ap-bullets .ap-check { flex: none; width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; display: grid; place-items: center; background: rgba(var(--fg-rgb), 0.08); border: 1.5px solid var(--gold-text); color: var(--gold-text); font-size: 12px; font-weight: 800; transition: background-color 0.35s var(--ease), color 0.35s, transform 0.45s var(--pop); }
+.ap-bullets[data-ticked="true"] .ap-check { background: #feef9c; border-color: #feef9c; color: #1a1405; transform: scale(1.08); }
+.ap-offer { transition: border-color 0.4s, box-shadow 0.4s, transform 0.4s var(--ease); scroll-margin-top: 110px; }
+.ap-offer[data-rec="true"] { border-color: var(--gold-1); box-shadow: 0 0 0 2px var(--gold-1), 0 30px 70px -30px rgba(254, 239, 156, 0.5); }
+.ap-badge { display: inline-block; padding: 6px 12px; border-radius: var(--pill); background: #feef9c; color: #1a1405; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.ap-offer-img { overflow: hidden; border-radius: 24px; aspect-ratio: 4 / 3; position: relative; }
+
+/* Wheel */
+.ap-wheel { position: relative; width: min(100%, 420px); aspect-ratio: 1; margin-inline: auto; }
+.ap-wheel-ring { position: absolute; inset: 14%; border-radius: 50%; border: 2px dashed rgba(var(--fg-rgb), 0.2); }
+.ap-wheel-rot { position: absolute; inset: 0; border-radius: 50%; }
+.ap-node { position: absolute; width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 50%; display: grid; place-items: center; padding: 8px; font-weight: 800; font-size: clamp(11px, 3vw, 14px); line-height: 1.15; text-align: center; overflow-wrap: anywhere; hyphens: auto; cursor: pointer; color: var(--ink); border: 2px solid var(--glass-border); background: var(--float-bg, rgba(var(--bg-rgb), 0.9)); transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s; }
+.ap-node[aria-pressed="true"] { background: #feef9c; color: #1a1405; border-color: #feef9c; box-shadow: 0 12px 30px -10px rgba(195, 163, 70, 0.9); }
+.ap-hub { position: absolute; inset: 31%; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 3px rgba(254, 239, 156, 0.5), 0 20px 40px -10px rgba(0, 0, 0, 0.6); }
+@media (max-width: 420px) { .ap-node { width: 92px; height: 92px; margin: -46px 0 0 -46px; font-size: 13px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-map-sweep { animation: none; -webkit-mask-position: center, 50% 0; mask-position: center, 50% 0; }
+  .ap-pin[data-on="true"]::after { animation: none; }
+}

@@ -73,6 +73,7 @@ export default function AppBanner({ labels }: { labels: Dictionary["appDownload"
       {/* Keeps the end of the footer from sitting under the fixed bar. */}
       <div aria-hidden="true" className="h-[72px] lg:hidden" />
       <aside
+        {...(process.env.NEXT_PUBLIC_FX === "1" ? { "data-app-banner": "" } : {})}
         aria-label={labels.bannerLabel}
         className="fixed inset-x-0 bottom-0 z-30 flex h-[72px] items-center gap-2 border-t border-white/10 bg-black px-3 pb-[env(safe-area-inset-bottom)] text-white lg:hidden"
       >
