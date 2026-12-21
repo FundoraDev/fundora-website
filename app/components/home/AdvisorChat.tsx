@@ -73,7 +73,7 @@ export default function AdvisorChat({ copy, bookLabel, bookHref }: { copy: Copy;
           {call === "ringing" ? (
             <div className="flex gap-10">
               <button type="button" onClick={() => setCall("ended")} className="h-16 w-16 rounded-full bg-[#E5484D] text-xs font-bold text-white">{copy.decline}</button>
-              <button ref={callBtn} type="button" onClick={() => { setCall("answered"); playTone("chime", sound()); }} className="h-16 w-16 rounded-full bg-[#22C38E] text-xs font-bold text-[#0A0A0A]">{copy.answer}</button>
+              <button ref={callBtn} type="button" onClick={() => { setCall("answered"); playTone("chime", sound()); }} className="h-16 w-16 rounded-full bg-[linear-gradient(180deg,#FFF1B8,#E3C25E)] text-xs font-bold text-[#0A0A0A]">{copy.answer}</button>
             </div>
           ) : (
             <div className="flex w-full flex-col gap-2.5">
@@ -89,7 +89,7 @@ export default function AdvisorChat({ copy, bookLabel, bookHref }: { copy: Copy;
   return (
     <PhoneMock label={copy.phoneLabel} overlay={overlay}>
       <div className="flex items-center gap-2.5 border-b border-white/[.06] px-4 pt-9 pb-3">
-        <span className="relative grid h-[38px] w-[38px] place-items-center rounded-full bg-[#FEEF9C] font-extrabold text-[#0A0A0A]">A<i className="absolute -right-px -bottom-px h-2.5 w-2.5 rounded-full bg-[#22C38E] ring-2 ring-[#121016]" /></span>
+        <span className="relative grid h-[38px] w-[38px] place-items-center rounded-full bg-[#FEEF9C] font-extrabold text-[#0A0A0A]">A<i className="absolute -right-px -bottom-px h-2.5 w-2.5 rounded-full bg-[#FFF6C8] ring-2 ring-[#121016]" /></span>
         <span className="text-sm leading-tight"><b className="block">{copy.advisorName}</b><span className="text-xs text-white/65">{copy.demo}</span></span>
       </div>
       <div className="flex flex-1 flex-col gap-2.5 overflow-hidden p-3.5">
@@ -111,7 +111,7 @@ export default function AdvisorChat({ copy, bookLabel, bookHref }: { copy: Copy;
           <span className="text-xs font-bold text-[#FEEF9C]">{copy.proposalEyebrow}</span>
           <p className="mt-1 mb-3 text-sm leading-snug font-semibold">{copy.proposal}</p>
           {approved ? (
-            <span className="text-[13px] font-bold text-[#22C38E]">{copy.approved}</span>
+            <span className="text-[13px] font-bold text-[var(--gold-text)]">{copy.approved}</span>
           ) : (
             <div className="flex gap-2">
               <button type="button" onClick={() => setSheet(true)} className="min-h-10 flex-1 rounded-full bg-[#FEEF9C] font-bold text-[#0A0A0A]">{copy.approve}</button>

@@ -67,9 +67,9 @@ export default async function Home({ params }: LangParams) {
 
   const [fInvest, fProtect, fAdvisory] = t.framework;
   const pillars = [
-    { id: "invest", num: "01", title: fInvest.title, description: fInvest.description, icon: ICON.invest, image: "/images/invest-home.avif", imageAlt: fInvest.imageAlt, cta: fInvest.cta, target: "invest", services: [h.framework.mutualFunds, ...fInvest.items].map((label, i) => ({ label, note: h.framework.notes.invest[i] })) },
-    { id: "protect", num: "02", title: fProtect.title, description: fProtect.description, icon: ICON.protect, image: "/images/protect-home.avif", imageAlt: fProtect.imageAlt, cta: fProtect.cta, target: "protect", services: fProtect.items.map((label, i) => ({ label, note: h.framework.notes.protect[i] })) },
-    { id: "advisory", num: "03", title: fAdvisory.title, description: fAdvisory.description, icon: ICON.advisory, image: "/images/advisory-home.avif", imageAlt: fAdvisory.imageAlt, cta: fAdvisory.cta, target: "advisory", services: fAdvisory.items.map((label, i) => ({ label, note: h.framework.notes.advisory[i] })) },
+    { id: "invest", num: "01", title: fInvest.title, description: fInvest.description, icon: ICON.invest, image: "/images/fx-invest-gold.avif", imageAlt: h.framework.imageAlts.invest, cta: fInvest.cta, target: "invest", services: [h.framework.mutualFunds, ...fInvest.items].map((label, i) => ({ label, note: h.framework.notes.invest[i] })) },
+    { id: "protect", num: "02", title: fProtect.title, description: fProtect.description, icon: ICON.protect, image: "/images/fx-protect-gold.avif", imageAlt: h.framework.imageAlts.protect, cta: fProtect.cta, target: "protect", services: fProtect.items.map((label, i) => ({ label, note: h.framework.notes.protect[i] })) },
+    { id: "advisory", num: "03", title: fAdvisory.title, description: fAdvisory.description, icon: ICON.advisory, image: "/images/fx-advisory-gold.avif", imageAlt: h.framework.imageAlts.advisory, cta: fAdvisory.cta, target: "advisory", services: fAdvisory.items.map((label, i) => ({ label, note: h.framework.notes.advisory[i] })) },
   ];
 
   const offer = dict.programs.offerings;
@@ -120,9 +120,9 @@ export default async function Home({ params }: LangParams) {
           ctaStart={{ label: dict.common.startJourney, href: "#framework" }}
           ctaBook={{ label: dict.common.bookConsultation, href: CALENDLY_URL, external: true, sr: bookSr }}
           chips={[
-            { label: h.hero.mutualFunds, sub: fInvest.title, image: "/images/invest-home.avif" },
-            { label: fProtect.items[0], sub: fProtect.title, image: "/images/protect-home.avif" },
-            { label: fAdvisory.items[1], sub: fAdvisory.title, image: "/images/advisory-home.avif" },
+            { label: h.hero.mutualFunds, sub: fInvest.title, image: "/images/fx-invest-gold.avif" },
+            { label: fProtect.items[0], sub: fProtect.title, image: "/images/fx-protect-gold.avif" },
+            { label: fAdvisory.items[1], sub: fAdvisory.title, image: "/images/fx-advisory-gold.avif" },
           ]}
           copy={h.hero}
         />
@@ -167,7 +167,7 @@ export default async function Home({ params }: LangParams) {
         <div className="fx-wrap">
           <h2 className="font-satoshi text-[34px] leading-[1.05] font-extrabold tracking-[-.03em] sm:text-5xl lg:text-[52px]">{dict.insurance.heroTitle}</h2>
           <p className="mt-4 max-w-[680px] text-lg text-[rgba(var(--fg-rgb),.85)]">{fProtect.description} {h.protect.lead}</p>
-          <CoverCard className="mt-11" covers={covers} skins={skins} copy={h.protect} shield={{ src: "/images/protect-home.avif", alt: h.protect.shieldAlt }} />
+          <CoverCard className="mt-11" covers={covers} skins={skins} copy={h.protect} shield={{ src: "/images/fx-protect-gold.avif", alt: h.protect.shieldAlt }} />
         </div>
       </Chapter>
 

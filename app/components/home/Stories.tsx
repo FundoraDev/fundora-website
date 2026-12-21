@@ -7,6 +7,7 @@ import { useInView } from "@/lib/motion/use-in-view";
 import CoinMedallion from "../system/CoinMedallion";
 import CountUp, { formatNaira } from "../system/CountUp";
 import DemoBadge from "../system/DemoBadge";
+import LegacyTree from "./LegacyTree";
 
 /* ---------- Chapter 8: Calm Strategy Beats Loud Advice ---------- */
 export function CalmChapter({ title, subtitle, principles, copy }: { title: { before: string; highlight: string }; subtitle: string; principles: string[]; copy: { noise: readonly string[]; noiseLabel: string; noiseGroup: string; hint: string; restored: string; clearAll: string; bringBack: string; focused: string; pending: string } }) {
@@ -131,14 +132,6 @@ export function PhilosophyChapter({ eyebrow, title, image, caption, beliefs, cop
 }
 
 /* ---------- Chapter 10: Our Vision ---------- */
-const CLUSTERS = [[170, 230], [300, 120], [430, 210], [110, 220], [495, 195], [240, 170], [370, 160]];
-const LEAVES = Array.from({ length: 28 }, (_, i) => {
-  const cl = CLUSTERS[i % 7];
-  const a = i * 2.39;
-  const rr = 18 + (i % 5) * 9;
-  return { x: +(cl[0] + Math.cos(a) * rr).toFixed(0), y: +(cl[1] + Math.sin(a) * rr * 0.7).toFixed(0), r: 9 + (i % 4) * 3, gen: i % 3 };
-});
-
 export function VisionChapter({ eyebrow, title, lead, grow, copy, lang }: { eyebrow: string; title: string; lead: string; grow: string; lang: string; copy: { treeLabel: string; generations: readonly string[]; jarLabel: string; button: string; amount: number; badge: string } }) {
   const legacy = useFundoraStore((s) => s.legacy);
   const setLegacy = useFundoraStore((s) => s.setLegacy);
@@ -155,20 +148,7 @@ export function VisionChapter({ eyebrow, title, lead, grow, copy, lang }: { eyeb
       <p className="mt-4 max-w-[640px] text-lg text-[rgba(var(--fg-rgb),.85)]">{lead} {grow}</p>
       <div ref={wrap} className="mt-10 flex flex-wrap items-end gap-10">
         <div className="min-w-0 flex-[999_1_480px]">
-          <svg viewBox="0 0 600 460" role="img" aria-label={copy.treeLabel} className={`hm-tree h-auto w-full text-[var(--gold-text)] ${played ? "play" : ""}`}>
-            <ellipse cx="300" cy="446" rx="220" ry="12" fill="rgba(var(--fg-rgb),.08)" />
-            {["M300 446 C 296 380, 304 330, 300 260|22", "M300 330 C 250 300, 210 290, 170 240|12", "M300 310 C 350 290, 390 270, 430 220|12", "M300 270 C 290 220, 300 180, 300 130|10", "M200 270 C 170 250, 140 250, 110 230 M410 245 C 440 240, 470 230, 495 200|7"].map((d) => {
-              const [path, w] = d.split("|");
-              return <path key={path} className="drw" d={path} stroke="#9C7418" strokeWidth={w} fill="none" strokeLinecap="round" />;
-            })}
-            {LEAVES.map((l, i) => {
-              const on = l.gen <= gen;
-              return <circle key={i} cx={l.x} cy={l.y} r={l.r} fill={on ? ["#E3B84A", "#FEEF9C", "#C3A346", "#9C7418"][i % 4] : "none"} stroke={on ? "none" : "currentColor"} strokeWidth="1.5" strokeDasharray={on ? undefined : "3 3"} style={{ transition: "fill .8s var(--ease)" }} />;
-            })}
-            {[["360", "420", 0], ["440", "300", 1], ["320", "90", 2]].map(([x, y, g]) => (
-              <text key={g} x={x} y={y} fontSize="17" fontWeight="800" fill={gen >= (g as number) ? "currentColor" : "rgba(var(--fg-rgb),.75)"}>{copy.generations[g as number]}{gen >= (g as number) ? " ✓" : ""}</text>
-            ))}
-          </svg>
+          <LegacyTree gen={gen} played={played} label={copy.treeLabel} generations={copy.generations} />
         </div>
         <div className="flex min-w-0 flex-[1_1_300px] flex-col items-center gap-4">
           <div className="relative aspect-[3/4] w-[min(100%,300px)] overflow-hidden rounded-[44px_44px_60px_60px] bg-[#14110d] text-white shadow-[inset_0_0_0_1px_rgba(254,239,156,.25)]">
