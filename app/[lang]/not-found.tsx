@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { localizePath } from "@/i18n/config";
 import { useLocale } from "../components/LocaleContext";
+import { FxNotFound } from "../components/notfound/FxNotFoundLoader";
 
 // Rendered inside the localized layout, which supplies the strings, so every
 // page around it can stay statically prerendered.
 export default function NotFound() {
   const { lang, notFound } = useLocale();
+  if (FxNotFound) return <FxNotFound lang={lang} />;
 
   return (
     <div className="flex min-h-[calc(100svh-68px)] flex-col items-center justify-center gap-10 bg-black px-4 text-center text-white">
