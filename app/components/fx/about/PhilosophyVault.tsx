@@ -81,7 +81,9 @@ export default function PhilosophyVault({ eyebrow, title, subtitle, alt, beliefs
           <div ref={vault} className="ap-vault">
             <div aria-hidden className="ap-vault-glow" />
             <Image src="/images/our-philosophy-vault.avif" alt="" aria-hidden width={574} height={542} sizes="(min-width: 768px) 440px, 90vw" priority={false} className="ap-vault-layer ap-vault-body h-full w-full object-contain" />
-            <Image src="/images/our-philosophy-vault.avif" alt={alt} width={574} height={542} sizes="(min-width: 768px) 440px, 90vw" className="ap-vault-layer ap-vault-door h-full w-full object-contain" />
+            <div aria-hidden className="ap-vault-shut" />
+            {/* The door layer is a door-only derivative (the lit interior removed) so stretching it shut cannot drag a band of interior glow across the opening. */}
+            <Image src="/images/fx-vault-door.avif" alt={alt} width={574} height={542} sizes="(min-width: 768px) 440px, 90vw" className="ap-vault-layer ap-vault-door h-full w-full object-contain" />
           </div>
           <button type="button" onClick={toggle} aria-pressed={open} className="btn-gold cursor-pointer">
             {open ? copy.lock : copy.unlock}

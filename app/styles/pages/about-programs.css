@@ -21,7 +21,10 @@ html[data-theme="light"] .ap-choice[aria-pressed="true"], html[data-theme="light
 .ap-vault { --lock: 0; position: relative; width: min(100%, 440px); aspect-ratio: 574 / 542; perspective: 1200px; margin-inline: auto; }
 .ap-vault-layer { position: absolute; inset: 0; }
 .ap-vault-body { clip-path: polygon(38% 0, 100% 0, 100% 100%, 38% 100%); filter: brightness(calc(1.05 - var(--lock) * 0.6)) saturate(calc(1 - var(--lock) * 0.5)); }
-.ap-vault-door { clip-path: polygon(0 0, 55% 0, 55% 100%, 0 100%); transform-origin: 6% 50%; transform: scaleX(calc(1 + var(--lock) * 0.72)) rotateY(calc((1 - var(--lock)) * -9deg)); }
+.ap-vault-door { clip-path: polygon(0 0, 55% 0, 55% 100%, 0 100%); -webkit-mask-image: linear-gradient(to right, #000 0, #000 45%, transparent 54%); mask-image: linear-gradient(to right, #000 0, #000 45%, transparent 54%); transform-origin: 6% 50%; transform: scaleX(calc(1 + var(--lock) * 0.72)) rotateY(calc((1 - var(--lock)) * -9deg)); }
+/* The vault interior goes dark as the door shuts, so none of the coin or its glow shows past the door.
+   Drawn only inside the vault's own silhouette (the image is its own mask), so it never spills onto the page. */
+.ap-vault-shut { position: absolute; inset: 0; pointer-events: none; opacity: calc(var(--lock) * 1.25); background: linear-gradient(120deg, #0c0a09 20%, #1b1612 100%); -webkit-mask-image: url(/images/our-philosophy-vault.avif); mask-image: url(/images/our-philosophy-vault.avif); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; clip-path: polygon(36% 0, 100% 0, 100% 100%, 36% 100%); }
 .ap-vault-glow { position: absolute; inset: 12% 4% 12% 40%; border-radius: 50%; background: radial-gradient(circle, rgba(254, 239, 156, 0.85), rgba(227, 194, 94, 0.4) 40%, transparent 70%); filter: blur(14px); opacity: calc(1 - var(--lock)); transform: scale(calc(1 - var(--lock) * 0.4)); pointer-events: none; }
 html[data-theme="light"] .ap-vault-glow { opacity: calc((1 - var(--lock)) * 0.7); }
 
