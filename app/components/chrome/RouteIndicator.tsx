@@ -3,12 +3,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { MotionCopy } from "@/i18n/motion/en";
 
-const SHOW_AFTER_MS = 150; // a fast navigation shows nothing at all
+const SHOW_AFTER_MS = 400; // an ordinary navigation (even over a real network) shows nothing at all
 const GIVE_UP_MS = 10_000;
 
 /** The only loading state in the interactive site: a small Fundora-favicon badge under the nav.
  *  It never blocks or delays navigation (Next's own link handling runs immediately; there is no
- *  full-screen curtain). It appears only if the next page takes longer than 150ms, disappears the
+ *  full-screen curtain). It appears only if the next page takes longer than 400ms, disappears the
  *  moment the new route renders, and gives up after 10s. Reduced motion: the badge is static. */
 export default function RouteIndicator({ label }: { label: MotionCopy["chrome"]["loading"] }) {
   const pathname = usePathname();
