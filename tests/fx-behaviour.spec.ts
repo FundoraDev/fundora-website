@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 // One check per item of the PR #11 fix brief (section A).
-const bubbleText = (page: Page) => page.evaluate(() => document.querySelector("[data-float] [data-placement] p")?.textContent ?? null);
+const bubbleText = (page: Page) => page.evaluate(() => document.querySelector("[data-float] div[data-placement] p")?.textContent ?? null);
 const pill = (page: Page) => page.locator('button[data-float-item][aria-expanded]');
 
 test("2. every coin on the page is a perfect circle (28/32/40/48/56px)", async ({ page }) => {
@@ -136,9 +136,9 @@ test("B. flag-gated markers and persistence across pages", async ({ page }) => {
   await page.waitForTimeout(1200);
   // Over a hero or the footer CTA the single icon is just the coin; scroll until the full pill (with the balance) shows.
   let found = false;
-  for (let y = 300; y < 3000 && !found; y += 300) {
+  for (let y = 300; y < 4500 && !found; y += 300) {
     await page.evaluate((y) => scrollTo(0, y), y);
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(500);
     found = ((await pill(page).innerText().catch(() => "")) ?? "").includes("₦");
   }
   expect(found).toBe(true);

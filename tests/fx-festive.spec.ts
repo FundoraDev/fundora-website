@@ -41,7 +41,7 @@ for (const [season, shape, greeting] of [
     expect(await page.locator(".fx-lights").evaluate((el) => el.getBoundingClientRect().top)).toBe(68);
     // star/sparkle seasons draw an svg glyph, christmas/easter the round bulb
     expect(await page.locator("[data-bulb] svg").count() > 0).toBe(shape !== "bulb");
-    await expect(page.locator("[data-float] [data-placement] p").first()).toContainText(greeting, { timeout: 6000 });
+    await expect(page.locator("[data-float] div[data-placement] p").first()).toContainText(greeting, { timeout: 6000 });
     // green is not a brand colour: nothing in the light string may be green
     const colours = await page.locator("[data-bulb] *").evaluateAll((els) => els.map((e) => getComputedStyle(e).backgroundColor + getComputedStyle(e).borderColor));
     for (const c of colours) {
@@ -54,10 +54,10 @@ for (const [season, shape, greeting] of [
 test("the greeting is said once per visit", async ({ page }) => {
   await set("christmas", page.request);
   await page.goto("/about");
-  await expect(page.locator("[data-float] [data-placement] p").first()).toContainText(/Merry Christmas/, { timeout: 6000 });
+  await expect(page.locator("[data-float] div[data-placement] p").first()).toContainText(/Merry Christmas/, { timeout: 6000 });
   await page.goto("/invest");
   await page.waitForTimeout(2500);
-  await expect(page.locator("[data-float] [data-placement] p", { hasText: /Merry Christmas/ })).toHaveCount(0);
+  await expect(page.locator("[data-float] div[data-placement] p", { hasText: /Merry Christmas/ })).toHaveCount(0);
 });
 
 test("changing the season in the admin changes the site within a minute, and 'none' turns it off", async ({ page }) => {

@@ -14,7 +14,7 @@ async function measure(page: Page, only: "transient" | "all"): Promise<Hit[]> {
     const rect = (el: Element) => el.getBoundingClientRect();
     const inter = (a: DOMRect, b: DOMRect) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
     const floats: { name: string; el: Element }[] = [];
-    const bubble = document.querySelector("[data-float] [data-placement]") as HTMLElement | null;
+    const bubble = document.querySelector("[data-float] div[data-placement]") as HTMLElement | null;
     if (bubble && bubble.style.visibility !== "hidden") floats.push({ name: "bubble", el: bubble });
     const card = document.querySelector('[data-float] section[aria-label="Demo wallet"]');
     // A visitor-opened modal dialog may take over the screen; everything else must not cover content.
@@ -23,7 +23,7 @@ async function measure(page: Page, only: "transient" | "all"): Promise<Hit[]> {
     const out: { floating: string; covers: string }[] = [];
     const vh = innerHeight;
     // Independent of the app: every element with its own text at 22px or more counts as a headline, whatever its tag.
-    const prominent: Element[] = [...document.querySelectorAll("body *")].filter((el) => !el.closest("[data-float]") && !el.closest("nav") && parseFloat(getComputedStyle(el).fontSize) >= 22 && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim()));
+    const prominent: Element[] = [...document.querySelectorAll("body *")].filter((el) => !el.closest("[data-float]") && !el.closest("nav") && !el.closest('[aria-hidden="true"]') /* decorative, e.g. the outlined "01" */ && parseFloat(getComputedStyle(el).fontSize) >= 22 && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim()));
     for (const f of floats) {
       const fr = rect(f.el);
       if (fr.width < 2 || fr.height < 2) continue;
