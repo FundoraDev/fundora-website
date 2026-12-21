@@ -2,12 +2,12 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { localizePath, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/en";
 import en from "@/i18n/motion/en";
 import legal404 from "@/i18n/motion/legal-404";
 import CoinMedallion from "../system/CoinMedallion";
 import "@/app/styles/pages/legal-404.css";
 
-const LINES = [en.notFound.line, ...en.notFound.pokes];
 const LINKS = [
   ["/", "home"],
   ["/invest", "invest"],
@@ -17,8 +17,12 @@ const LINKS = [
 ] as const;
 
 /** The interactive 404: the coin shrugs, bobs, and spins with a new line when poked. */
-export default function FxNotFound({ lang }: { lang: Locale }) {
+export default function FxNotFound({ lang, notFound, nav }: { lang: Locale; notFound: Dictionary["notFound"]; nav?: Dictionary["nav"] }) {
   const t = legal404.notFound;
+  // Labels and the first line come from the dictionaries, so they are translated in every
+  // locale; only the playful poke lines are English until marketing supplies translations.
+  const label = { home: notFound.home, invest: nav?.invest ?? t.invest, insurance: nav?.insurance ?? t.insurance, programs: nav?.programs ?? t.programs, contact: nav?.contact ?? t.contact };
+  const LINES = [lang.startsWith("en") ? en.notFound.line : notFound.message, ...en.notFound.pokes];
   const [n, setN] = useState(0);
   const [spin, setSpin] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -49,7 +53,7 @@ export default function FxNotFound({ lang }: { lang: Locale }) {
             {LINKS.map(([href, key]) => (
               <li key={href}>
                 <Link href={localizePath(lang, href)} className={href === "/" ? "btn-gold" : "lg-btn glass"}>
-                  {t[key]}
+                  {label[key]}
                 </Link>
               </li>
             ))}

@@ -24,6 +24,9 @@ const LOCALES = "en|en-GB|es|fr|de";
 const nextConfig: NextConfig = {
   // The dev badge sat on top of the floating wallet during review.
   devIndicators: false,
+  // Inline the page's CSS so it does not block first paint (Lighthouse: ~450ms). Only for the
+  // interactive build, so the legacy HTML stays byte-identical with the flag off.
+  experimental: { inlineCss: FX },
   async rewrites() {
     return {
       beforeFiles: fxPages().map((name) => ({

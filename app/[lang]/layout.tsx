@@ -95,7 +95,7 @@ export default async function RootLayout({ children, params }: LangParams & { ch
       <head>{FX && <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />}</head>
       <body className={`${aileron.variable} ${satoshi.variable} antialiased`}>
         {motion && <FxBeforeLoader />}
-        <LocaleProvider value={{ lang, notFound: dict.notFound }}>
+        <LocaleProvider value={{ lang, notFound: dict.notFound, nav: dict.nav }}>
           <AppDownloadProvider labels={dict.appDownload}>
             {motion ? (
               <FxNavLoader lang={lang} labels={{ ...dict.nav, logIn: dict.common.logIn, getTheApp: dict.common.getTheApp }} copy={motion} />

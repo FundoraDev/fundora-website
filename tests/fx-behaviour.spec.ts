@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 // One check per item of the PR #11 fix brief (section A).
 const bubbleText = (page: Page) => page.evaluate(() => document.querySelector("[data-float] [data-placement] p")?.textContent ?? null);
-const pill = (page: Page) => page.locator('[data-float-item][aria-label*="demo wallet" i]');
+const pill = (page: Page) => page.locator('button[data-float-item][aria-expanded]');
 
 test("2. every coin on the page is a perfect circle (28/32/40/48/56px)", async ({ page }) => {
   await page.goto("/fx-lab");

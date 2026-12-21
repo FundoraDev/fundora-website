@@ -77,19 +77,19 @@ for (const path of PAGES) {
         // Open the transient things at every step: bubble (tap the coin) and the wallet card (tap the pill).
         const coin = page.locator('[data-float-item][aria-label="Show the guide\'s tip"]');
         if (await coin.count()) await coin.click({ force: true }).catch(() => {});
-        const pill = page.locator('[data-float-item][aria-label="Show demo wallet details"]');
+        const pill = page.locator('button[data-float-item][aria-expanded="false"]');
         if (await pill.count()) await pill.click({ force: true }).catch(() => {});
         await page.waitForTimeout(250);
         for (const hit of await measure(page, "transient")) failures.push(`y=${y} ${hit.floating} covers ${hit.covers}`);
         // Hero rule: over a hero, only the coin and Book pill may show.
         if (await page.evaluate(() => { const hero = document.querySelector("[data-fx-hero]"); if (!hero) return false; const r = hero.getBoundingClientRect(); return r.bottom > 80 && r.top < innerHeight - 80; })) {
           const walletVisible = await page.locator('section[aria-label="Demo wallet"]').count();
-          const pillVisible = await page.locator('[data-float-item][aria-label*="demo wallet" i]').count();
+          const pillVisible = await page.locator('button[data-float-item][aria-expanded]').count();
           if (walletVisible || pillVisible) failures.push(`y=${y} dock visible over hero`);
         }
         for (const hit of await measure(page, "all")) soft.add(`${hit.floating} -> ${hit.covers}`);
         // collapse again for the next step
-        if (await pill.count()) await page.locator('[data-float-item][aria-label="Collapse demo wallet"]').click({ force: true }).catch(() => {});
+        if (await pill.count()) await page.locator('button[data-float-item][aria-expanded="true"]').click({ force: true }).catch(() => {});
       }
       // Persistent items (coin, pill, Book) are informational while scrolling: logged, not failed.
       test.info().annotations.push({ type: "persistent-overlaps", description: [...soft].slice(0, 6).join(" | ") || "none" });

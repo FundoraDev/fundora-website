@@ -220,8 +220,7 @@ export default function FloatingLayer({ copy, lang, bookHref }: { copy: MotionCo
                   className="pointer-events-auto fx-hop block"
                 >
                   <span ref={coinRef} className="fx-coin-sway block" style={{ perspective: 600 }}>
-                    <CoinMedallion size={40} className="lg:hidden" />
-                    <CoinMedallion size={56} className="max-lg:hidden" />
+                    <CoinMedallion className="h-10 w-10 lg:h-14 lg:w-14" />
                   </span>
                 </button>
               ) : (
@@ -251,13 +250,14 @@ export default function FloatingLayer({ copy, lang, bookHref }: { copy: MotionCo
                 type="button"
                 data-float-item
                 aria-expanded={dockOpen}
-                aria-label={dockOpen ? copy.demo.collapse : copy.demo.expand}
+                // No aria-label: the name is the visible text plus an sr-only action, so it always contains the label (WCAG 2.5.3).
                 onClick={() => (flash ? (setFlash(false), setPinned(true)) : setPinned((p) => !p))}
                 className="glass-float pointer-events-auto flex h-[var(--dock-h)] items-center gap-2 rounded-full pr-3.5 pl-2"
               >
                 <CoinMedallion size={28} />
                 <CountUp value={cash} locale={lang} className="font-satoshi text-sm font-extrabold" />
                 <span className="rounded-full border border-[var(--glass-border)] px-1.5 py-px text-[10px] font-bold tracking-wider text-[var(--gold-text)] uppercase">{copy.demo.label}</span>
+                <span className="sr-only">. {dockOpen ? copy.demo.collapse : copy.demo.expand}</span>
               </button>
             )}
           </div>
