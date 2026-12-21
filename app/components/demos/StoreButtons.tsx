@@ -48,7 +48,7 @@ export default function StoreButtons({
         );
         if (s.href) {
           return (
-            <a key={s.id} href={s.href} target="_blank" rel="noopener noreferrer" className={`${base} border border-[rgba(254,239,156,.45)] bg-black text-white transition-transform hover:-translate-y-0.5 hover:bg-[#1a1a1a]`}>
+            <a key={s.id} href={s.href} {...(s.id === "web" ? {} : { target: "_blank", rel: "noopener noreferrer" })} className={`${base} border border-[rgba(254,239,156,.45)] bg-black text-white transition-transform hover:-translate-y-0.5 hover:bg-[#1a1a1a]`}>
               <Icon className="h-6 w-6 shrink-0" aria-hidden />
               {text}
               {s.linkSr && <span className="sr-only">, {s.linkSr}</span>}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import "@/app/styles/pages/home.css";
 import { APP_STORES, getStore, storeHref } from "@/app/components/appStores";
+import { WEBAPP_URL } from "@/app/components/webApp";
 import { LEADER_LINKS } from "@/app/components/siteLinks";
 import { CALENDLY_URL } from "@/app/components/ui";
 import Chapter from "@/app/components/system/Chapter";
@@ -89,11 +90,11 @@ export default async function Home({ params }: LangParams) {
   const choices = dict.programs.choose.map((c, i) => ({ programmeId: programmes[i].id, label: c.replace(/\*\*/g, "") }));
 
   const a = dict.appDownload;
-  const stores = (["google-play", "app-store"] as const).map((id) => {
+  const stores = (["google-play", "app-store", "web"] as const).map((id) => {
     const s = getStore(id);
     const href = storeHref(s, "hero");
-    const platform = { platform: s.platform };
-    return { id, name: s.name, eyebrow: id === "google-play" ? a.googlePlayEyebrow : a.appStoreEyebrow, href, linkSr: a.linkSr.replace("{platform}", s.platform), unavailableSr: a.unavailableSr.replace("{platform}", platform.platform) };
+    if (id === "web") return { id, name: a.webName, eyebrow: a.webEyebrow, href, linkSr: a.webLinkSr, unavailableSr: a.webUnavailableSr };
+    return { id, name: s.name, eyebrow: id === "google-play" ? a.googlePlayEyebrow : a.appStoreEyebrow, href, linkSr: a.linkSr.replace("{platform}", s.platform), unavailableSr: a.unavailableSr.replace("{platform}", s.platform) };
   });
   void APP_STORES;
 
@@ -227,7 +228,7 @@ export default async function Home({ params }: LangParams) {
                   <span className="fx-coin-sway block"><CoinMedallion size={72} /></span>
                   <p className="glass-float mb-12 max-w-[190px] rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-sm font-bold">{h.finale.coinSays}</p>
                 </div>
-                <QRCard alt={a.qrAlt} title={a.qrTitle} caption={a.qrBody} />
+                <QRCard alt={a.qrAlt} title={a.qrTitle} caption={WEBAPP_URL ? a.qrBodyWeb : a.qrBody} />
               </>
             }
           />
