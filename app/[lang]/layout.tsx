@@ -10,9 +10,10 @@ import { LocaleProvider } from "../components/LocaleContext";
 import { locales, SITE_URL } from "@/i18n/config";
 import { getDictionary, getMotionCopy } from "@/i18n/get-dictionary";
 import { resolveLocale, type LangParams } from "@/i18n/page";
-import { localizePath } from "@/i18n/config";
 import { themeInitScript } from "@/lib/theme";
 import { FxAfterLoader, FxBeforeLoader } from "../components/chrome/FxLoader";
+import { FxFooterLoader, FxNavLoader } from "../components/chrome/FxChromeLoader";
+import { CALENDLY_URL } from "../components/ui";
 
 // The interactive experience ships page by page. Until every page is rebuilt,
 // the new shell (ambient layer, demo wallet, guide, curtain) is opt-in at build
@@ -96,11 +97,19 @@ export default async function RootLayout({ children, params }: LangParams & { ch
         {motion && <FxBeforeLoader />}
         <LocaleProvider value={{ lang, notFound: dict.notFound }}>
           <AppDownloadProvider labels={dict.appDownload}>
-            <Navbar lang={lang} labels={{ ...dict.nav, logIn: dict.common.logIn, getTheApp: dict.common.getTheApp }} />
+            {motion ? (
+              <FxNavLoader lang={lang} labels={{ ...dict.nav, logIn: dict.common.logIn, getTheApp: dict.common.getTheApp }} copy={motion} />
+            ) : (
+              <Navbar lang={lang} labels={{ ...dict.nav, logIn: dict.common.logIn, getTheApp: dict.common.getTheApp }} />
+            )}
             <div className={motion ? "pt-[68px] fx-footer-gap" : "pt-[68px]"}>{children}</div>
-            <Footer lang={lang} dict={dict} />
+            {motion ? (
+              <FxFooterLoader lang={lang} copy={motion} dict={{ footer: dict.footer, common: dict.common, appDownload: dict.appDownload, nav: { contact: dict.nav.contact } }} />
+            ) : (
+              <Footer lang={lang} dict={dict} />
+            )}
             <AppBanner labels={dict.appDownload} />
-            {motion && <FxAfterLoader copy={motion} lang={lang} bookHref={localizePath(lang, "/contact-us")} />}
+            {motion && <FxAfterLoader copy={motion} lang={lang} bookHref={CALENDLY_URL} />}
           </AppDownloadProvider>
         </LocaleProvider>
       </body>

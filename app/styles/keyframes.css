@@ -64,3 +64,6 @@
 .fx-pulse-once { animation: pulse 0.9s ease-out 1; }
 .fx-bulb-in { animation: bulbIn .5s var(--pop) both; }
 .fx-swing { animation: swing 1.1s ease-out; transform-origin: 50% 0; }
+
+.fx-kenburns { animation: kenBurns 1.8s var(--ease) both; }
+@media (prefers-reduced-motion: reduce) { .fx-kenburns { animation: none !important; } }

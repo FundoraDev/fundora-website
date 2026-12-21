@@ -39,3 +39,7 @@ Earlier Phase 1 strings (still in use):
 - Consultation booking URL and the Contact time slots
 - Legal pages "Last updated" dates
 - Home "Recommended for you" heading: proposed neutral wording "A good place to start" (compliance to confirm before Phase 2)
+
+## Phase 1B: nav and footer
+- Nav: "I am a" (world switcher group label), Professionals / Families / Business, Menu, Close menu, Sound, Festive lights, Notifications, "{count} new", Home
+- Footer: Copy email, Copy number, Copied ✓, Open in Maps, Email, Phone, Office, "Scan with your Android phone's camera to get the app on Google Play." (from the brief), "Motion preview. All money shown is demo money and illustrative only."

@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useFundoraStore, COVERS, type StampedEvent } from "@/lib/store/fundora-store";
@@ -266,10 +265,10 @@ export default function FloatingLayer({ copy, lang, bookHref }: { copy: MotionCo
 
         {/* Bottom-right: the Book pill (icon only below 1024px). Hidden over the footer's own CTA. */}
         {!inFooterCta && (
-          <Link href={bookHref} data-float-item aria-label={copy.chrome.bookConsultation} className="btn-gold pointer-events-auto shrink-0 gap-2 !px-2 lg:!pr-5 lg:!pl-2">
+          <a href={bookHref} target="_blank" rel="noopener noreferrer" data-float-item aria-label={`${copy.chrome.bookConsultation}`} className="btn-gold pointer-events-auto shrink-0 gap-2 !px-2 lg:!pr-5 lg:!pl-2">
             <CoinMedallion size={32} />
             <span className="max-lg:hidden">{copy.chrome.bookConsultation}</span>
-          </Link>
+          </a>
         )}
       </div>
       <p role="status" aria-live="polite" className="sr-only">{live}</p>

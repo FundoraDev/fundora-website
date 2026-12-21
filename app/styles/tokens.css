@@ -179,3 +179,29 @@ html[data-theme="light"] {
 body[data-menu-open] .fx-lights {
   display: none;
 }
+
+/* Nav: frosted glass that compacts after 80px. Height never changes (the lights and page offset depend on it). */
+.fx-nav {
+  background: rgba(var(--bg-rgb), 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.fx-nav[data-compact] {
+  background: var(--nav-bg);
+  border-bottom-color: var(--glass-border);
+}
+.fx-iconbtn {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  color: var(--gold-text);
+  transition: transform var(--dur) var(--pop);
+}
+.fx-iconbtn:hover { transform: scale(1.06); }
+.fx-iconbtn:active { transform: scale(0.94); }
+.fx-glassbtn { border: 1px solid var(--glass-border); }
