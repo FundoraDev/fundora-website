@@ -28,7 +28,7 @@ export default async function Page({ params }: LangParams) {
   const newTab = dict.common.newTab;
   return (
     <main className="fx bg-[var(--bg)] text-[var(--ink)]">
-      <FxHero title={{ before: t.title }} subtitle={t.subtitle} image={{ desktop: "/images/about-hero-dk.avif", mobile: "/images/about-hero-mb.avif" }} />
+      <FxHero title={{ before: t.title }} subtitle={t.subtitle} image={{ desktop: "/images/fx-about-hero-dk-gold.avif", mobile: "/images/fx-about-hero-mb-gold.avif" }} />
       <Chapter id="paths" guideLine={cdf.guide.paths} className="fx-section">
         <div className="fx-wrap">
           <ContactPaths

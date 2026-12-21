@@ -75,19 +75,17 @@ for (const path of PAGES) {
       for (let y = 0; y < total; y += Math.round(h * 0.7), step++) {
         await page.evaluate((y) => scrollTo(0, y), y);
         await page.waitForTimeout(150);
-        // Open the transient things at every step: bubble (tap the coin) and the wallet card (tap the pill).
-        const coin = page.locator('[data-float-item][aria-label="Show the guide\'s tip"]');
-        if (await coin.count()) await coin.click({ force: true }).catch(() => {});
+        // Hero rule: (idle, before any interaction) over a hero the single Fundora icon is just the coin (no balance) and no wallet card is open.
+        if (await page.evaluate(() => { const hero = document.querySelector("[data-fx-hero]"); if (!hero) return false; const r = hero.getBoundingClientRect(); return r.bottom > 80 && r.top < innerHeight - 80; })) {
+          const walletVisible = await page.locator('section[aria-label="Demo wallet"]').count();
+          const iconText = await page.locator("button[data-float-item][aria-expanded]").first().innerText().catch(() => "");
+          if (walletVisible || iconText.includes("₦")) failures.push(`y=${y} wallet pill or card visible over hero`);
+        }
+        // Open the wallet card at every step (tap the single icon); the guide bubble appears by itself when a chapter changes.
         const pill = page.locator('button[data-float-item][aria-expanded="false"]');
         if (await pill.count()) await pill.click({ force: true }).catch(() => {});
         await page.waitForTimeout(250);
         for (const hit of await measure(page, "transient")) failures.push(`y=${y} ${hit.floating} covers ${hit.covers}`);
-        // Hero rule: over a hero, only the coin and Book pill may show.
-        if (await page.evaluate(() => { const hero = document.querySelector("[data-fx-hero]"); if (!hero) return false; const r = hero.getBoundingClientRect(); return r.bottom > 80 && r.top < innerHeight - 80; })) {
-          const walletVisible = await page.locator('section[aria-label="Demo wallet"]').count();
-          const pillVisible = await page.locator('button[data-float-item][aria-expanded]').count();
-          if (walletVisible || pillVisible) failures.push(`y=${y} dock visible over hero`);
-        }
         for (const hit of await measure(page, "all")) soft.add(`${hit.floating} -> ${hit.covers}`);
         // Dismiss the way a visitor would (Escape closes the card, or its modal fallback)
         await page.keyboard.press("Escape");

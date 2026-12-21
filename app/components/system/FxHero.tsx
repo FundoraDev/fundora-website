@@ -8,6 +8,8 @@ import GlassChip from "./GlassChip";
 import SplitReveal from "./SplitReveal";
 import GoldUnderline from "./GoldUnderline";
 
+const FADE = "linear-gradient(to bottom, #000 0%, #000 70%, transparent 90%)";
+
 export type HeroChip = { label: string; sub?: string };
 type Props = {
   /** Headline split around the key word: `before` + gold-underlined `highlight` + `after`. */
@@ -32,7 +34,7 @@ export default function FxHero({ title, subtitle, note, image, children, chips =
   useGSAP(
     () => {
       if (prefersReducedMotion() || !root.current) return;
-      gsap.to(bg.current, { yPercent: 12, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } });
+      gsap.to(bg.current, { yPercent: 6, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } });
     },
     { scope: root },
   );
@@ -54,7 +56,9 @@ export default function FxHero({ title, subtitle, note, image, children, chips =
 
   return (
     <section ref={root} data-fx-hero onPointerMove={onMove} className="fx relative isolate overflow-hidden text-[var(--ink)]">
-      <div ref={bg} aria-hidden className="absolute inset-x-0 -top-[6%] -bottom-[6%] -z-20 overflow-hidden">
+      {/* Ends at the hero's bottom edge with its last rows masked out: a photo layer that extends past the
+          clip paints one raw row of photo below a fractional edge (a thin line before the next section). */}
+      <div ref={bg} aria-hidden className="absolute inset-x-0 -top-[8%] bottom-0 -z-20 overflow-hidden" style={{ WebkitMaskImage: FADE, maskImage: FADE }}>
         <HeroPicture mobile={image.mobile} desktop={image.desktop} className="fx-kenburns object-cover" />
       </div>
       <div aria-hidden className="absolute inset-0 -z-10" style={{ background: "var(--image-overlay)" }} />

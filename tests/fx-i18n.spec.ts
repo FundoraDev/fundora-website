@@ -16,7 +16,7 @@ for (const lang of ["de", "fr", "es"]) {
         await page.goto(`/${lang}${p === "/" ? "" : p}`);
         await expect(page.locator("[data-float] button[aria-expanded]").first()).toBeVisible();
         const h = await page.evaluate(() => document.documentElement.scrollHeight);
-        for (let y = 0; y < h; y += 800) { await page.evaluate((y) => scrollTo(0, y), y); await page.waitForTimeout(80); }
+        for (let y = 0; y < h; y += 1000) { await page.evaluate((y) => scrollTo(0, y), y); await page.waitForTimeout(60); }
         await page.waitForTimeout(500);
         const found = await page.evaluate(() => {
           const out: string[] = [];

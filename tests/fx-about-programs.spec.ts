@@ -125,10 +125,13 @@ test.describe("Programs", () => {
   });
 
   test("wheel keeps 96px clear of the intro text at every width", async ({ page }) => {
-    test.setTimeout(240_000); // six full page loads in a row
+    // The wheel's spacing is pure CSS, so resize the one page instead of reloading it six times.
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/programs");
+    await expect(page.locator(".ap-wheel")).toBeAttached();
     for (const w of [360, 390, 768, 1024, 1440, 1920]) {
       await page.setViewportSize({ width: w, height: 900 });
-      await page.goto("/programs");
+      await page.waitForTimeout(250);
       const gap = await page.evaluate(() => {
         const intro = document.querySelector("#framework p.ap-lead")!.getBoundingClientRect();
         const wheel = document.querySelector(".ap-wheel")!.getBoundingClientRect();

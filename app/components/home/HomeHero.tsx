@@ -24,6 +24,8 @@ type Props = {
   copy: { walletLabel: string; walletBadge: string; walletHint: string; scrollCue: string; hello: string; wordsLabel: string; words: readonly string[] };
 };
 
+const HERO_FADE = "linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%)";
+
 /** Chapter 1. Flat by default; when the page really scrolls (canPin) the hero pins for
  *  about 1,000px while the chips fly into the demo wallet card and Build, Grow, Protect,
  *  Transfer light up in turn. Copy follows the world switcher. */
@@ -73,9 +75,12 @@ export default function HomeHero({ lang, worlds, tagline, ctaStart, ctaBook, chi
   );
 
   return (
-    <div ref={root} data-fx-hero onPointerMove={onMove} className="relative isolate -mb-px overflow-hidden" style={{ ["--px" as string]: 0, ["--py" as string]: 0 }}>
-      <div aria-hidden className="absolute -inset-[30px] -z-20" style={{ transform: "translate3d(calc(var(--px)*-14px), calc(var(--py)*-10px), 0)", transition: "transform .4s var(--ease)" }}>
-        <HeroPicture mobile="/images/home-hero-mb.avif" desktop="/images/home-hero-dk.avif" className="fx-kenburns object-cover object-[70%_30%]" />
+    <div ref={root} data-fx-hero onPointerMove={onMove} className="relative isolate overflow-hidden" style={{ ["--px" as string]: 0, ["--py" as string]: 0 }}>
+      {/* The photo layer ends exactly at the hero's bottom edge and its last rows are masked to transparent.
+          (A GPU layer that extends past an overflow clip paints one raw row of photo beyond a fractional
+          edge, which showed as a thin line between the hero and the next section.) */}
+      <div aria-hidden className="absolute -inset-x-[30px] -top-[30px] bottom-0 -z-20" style={{ WebkitMaskImage: HERO_FADE, maskImage: HERO_FADE, transform: "translate3d(calc(var(--px)*-14px), calc(var(--py)*-10px), 0)", transition: "transform .4s var(--ease)" }}>
+        <HeroPicture mobile="/images/fx-home-hero-mb-gold.avif" desktop="/images/fx-home-hero-dk-gold.avif" className="fx-kenburns object-cover object-[70%_30%]" />
       </div>
       <div aria-hidden className="absolute inset-0 -z-10" style={{ background: "linear-gradient(to bottom, rgba(var(--bg-rgb),0) 58%, rgba(var(--bg-rgb),.85) 86%, var(--bg) 100%), linear-gradient(90deg, rgba(var(--bg-rgb),.94) 0%, rgba(var(--bg-rgb),.72) 45%, rgba(var(--bg-rgb),.2) 80%), var(--image-overlay)" }} />
       <div className="fx-wrap relative flex min-h-[640px] flex-wrap items-center gap-10 py-24 lg:min-h-[800px] lg:py-28">

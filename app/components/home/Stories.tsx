@@ -162,9 +162,12 @@ export function VisionChapter({ eyebrow, title, lead, grow, copy, lang }: { eyeb
                 ))}
               </div>
             )}
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center [text-shadow:0_2px_12px_rgba(0,0,0,.7)]">
-              <span className="text-[13px]">{copy.jarLabel}</span>
-              <b className="font-satoshi text-[34px]"><CountUp value={legacy} locale={lang} /></b>
+            <div className="absolute inset-0 flex items-center justify-center">
+              {/* A dark backing so the white text keeps its contrast however full the gold jar is (AA over pale gold). */}
+              <div className="flex flex-col items-center rounded-2xl bg-[rgba(10,8,4,.7)] px-5 py-2 text-center text-white">
+                <span className="text-[13px]">{copy.jarLabel}</span>
+                <b className="font-satoshi text-[34px]"><CountUp value={legacy} locale={lang} /></b>
+              </div>
             </div>
           </div>
           <DemoBadge label={copy.badge} />

@@ -5,8 +5,8 @@ import path from "node:path";
 import sharp from "sharp";
 
 const ROOTS = ["app/components/home", "app/components/fx", "app/components/cdf", "app/components/demos", "app/components/legal", "app/components/notfound", "app/components/chrome", "app/components/system", "app/components/ipi", "app/[lang]/fx"];
-const FAIL = 0.25; // fraction of all pixels that are clearly green
-const WARN = 0.08;
+const FAIL = 0.12; // fraction of all pixels that are green (dark greens count: a vignetted lawn is still a lawn)
+const WARN = 0.06;
 
 function walk(d, out = []) {
   if (!fs.existsSync(d)) return out;
@@ -23,9 +23,9 @@ export async function greenShare(file) {
   for (let i = 0; i < data.length; i += 3) {
     const r = data[i] / 255, gr = data[i + 1] / 255, b = data[i + 2] / 255;
     const mx = Math.max(r, gr, b), d = mx - Math.min(r, gr, b);
-    if (mx < 0.12 || d / mx < 0.2) continue;
+    if (mx < 0.05 || d / mx < 0.18) continue;
     const h = (mx === r ? ((gr - b) / d + 6) % 6 : mx === gr ? (b - r) / d + 2 : (r - gr) / d + 4) * 60;
-    if (h > 75 && h < 170) g++;
+    if (h >= 70 && h <= 175) g++;
   }
   return g / (data.length / 3);
 }

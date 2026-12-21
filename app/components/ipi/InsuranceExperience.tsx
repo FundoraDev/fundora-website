@@ -34,7 +34,7 @@ function Roadbed() {
 function Motor() {
   return (
     <div className="absolute inset-0">
-      <Image src="/images/redefine-car.avif" alt="" width={987} height={532} sizes="320px" className="ipi-drive absolute bottom-[22px] left-0 h-auto w-[80%]" />
+      <Image src="/images/fx-redefine-car-gold.avif" alt="" width={987} height={532} sizes="320px" className="ipi-drive absolute bottom-[22px] left-0 h-auto w-[80%]" />
       <Roadbed />
     </div>
   );
@@ -165,7 +165,7 @@ export default function InsuranceExperience({ plans, labels }: { plans: Plan[]; 
           </div>
           <div className="flex flex-col gap-5">
             <button ref={carBox} type="button" onClick={() => replay("car", 0)} aria-label={labels.redefine.carLabel} className="glass relative h-[200px] overflow-hidden rounded-[var(--r)] sm:h-[240px]">
-              <Image src="/images/redefine-car.avif" alt={labels.redefine.carAlt} width={987} height={532} sizes="(min-width:1024px) 480px, 90vw" className="absolute bottom-[22px] left-0 h-auto w-[78%]" />
+              <Image src="/images/fx-redefine-car-gold.avif" alt={labels.redefine.carAlt} width={987} height={532} sizes="(min-width:1024px) 480px, 90vw" className="absolute bottom-[22px] left-0 h-auto w-[78%]" />
               <Roadbed />
             </button>
             <button ref={umbBox} type="button" onClick={() => replay("umb", 1)} aria-label={labels.redefine.umbrellaLabel} className="glass relative grid h-[180px] place-items-center overflow-hidden rounded-[var(--r)] sm:h-[200px]">

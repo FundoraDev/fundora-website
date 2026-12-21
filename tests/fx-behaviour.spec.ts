@@ -104,14 +104,15 @@ test("11. navigation is immediate: no full-screen curtain, and a favicon badge o
   expect(Date.now() - t0).toBeLessThan(2500);
   expect(await page.locator("[data-route-indicator]").count()).toBe(0);
   expect(await page.locator('[style*="160deg"]').count()).toBe(0); // the old gold curtain is gone
-  // slow navigation: the small favicon badge appears, then goes away when the page renders
+  // slow navigation: the small favicon badge appears, then goes away when the page renders.
+  // Use a footer link far below the fold: production Next prefetches links that are on screen, which
+  // would make a nav link instant (correctly), but this one has not been prefetched.
   await page.route(/_rsc=/, async (route) => { await new Promise((r) => setTimeout(r, 1800)); await route.continue(); });
-  await page.getByRole("link", { name: "Invest", exact: true }).first().click();
+  await page.locator('a[href="/terms"]').first().evaluate((el) => (el as HTMLAnchorElement).click());
   await expect(page.locator("[data-route-indicator] img[src='/fundora.png']")).toBeVisible({ timeout: 1500 });
-  await page.waitForURL("**/invest", { timeout: 8000 });
+  await page.waitForURL("**/terms", { timeout: 8000 });
   await expect(page.locator("[data-route-indicator] img")).toHaveCount(0, { timeout: 3000 });
 });
-
 test("6b. one floating Fundora icon: the wallet entry point (no separate guide coin)", async ({ page }) => {
   await page.goto("/fx-lab");
   await expect(page.locator("[data-float] button[aria-expanded]").first()).toBeVisible();

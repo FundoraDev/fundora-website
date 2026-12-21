@@ -34,7 +34,7 @@ export default async function Page({ params }: LangParams) {
           title={{ before: t.heroTitle }}
           subtitle={t.heroSubtitle}
           note={t.heroNote}
-          image={{ desktop: "/images/about-hero-dk.avif", mobile: "/images/about-hero-mb.avif" }}
+          image={{ desktop: "/images/fx-about-hero-dk-gold.avif", mobile: "/images/fx-about-hero-mb-gold.avif" }}
           chips={[{ label: m.chips.invest }, { label: m.chips.protect }, { label: m.chips.advisory }]}
         >
           <Magnetic>

@@ -24,7 +24,7 @@ export default async function Page({ params }: LangParams) {
   void motion;
   return (
     <main className="fx bg-[var(--bg)] text-[var(--ink)]">
-      <FxHero title={{ before: dict.about.heroTitle }} image={{ desktop: "/images/about-hero-dk.avif", mobile: "/images/about-hero-mb.avif" }} />
+      <FxHero title={{ before: dict.about.heroTitle }} image={{ desktop: "/images/fx-about-hero-dk-gold.avif", mobile: "/images/fx-about-hero-mb-gold.avif" }} />
       <Chapter id="intro" guideLine="One line telling the visitor what to try." className="fx-section">
         <div className="fx-wrap">{/* sections: .fx-section (120px / 72px), .fx-wrap (1200px) */}</div>
       </Chapter>
