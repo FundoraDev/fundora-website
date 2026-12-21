@@ -43,3 +43,15 @@ Earlier Phase 1 strings (still in use):
 ## Phase 1B: nav and footer
 - Nav: "I am a" (world switcher group label), Professionals / Families / Business, Menu, Close menu, Sound, Festive lights, Notifications, "{count} new", Home
 - Footer: Copy email, Copy number, Copied ✓, Open in Maps, Email, Phone, Office, "Scan with your Android phone's camera to get the app on Google Play." (from the brief), "Motion preview. All money shown is demo money and illustrative only."
+
+## Festive mode, loading badge and single icon (PR: feat/festive-and-polish)
+Greetings the guide says once per visit while the admin has a season on (English; es/fr/de show English until translated):
+- New Year: "Happy New Year from all of us at Fundora."
+- Easter: "Happy Easter from Fundora."
+- Ramadan: "Ramadan Kareem from Fundora."
+- Eid al-Fitr and Eid al-Adha: "Eid Mubarak from all of us at Fundora."
+- Mawlid: "Wishing you a blessed Mawlid."
+- Workers' Day: "Happy Workers' Day from Fundora." / Children's Day: "Happy Children's Day from Fundora."
+- Democracy Day: "Happy Democracy Day from Fundora." / Independence Day: "Happy Independence Day, Nigeria."
+- Christmas: "Merry Christmas from all of us at Fundora."
+Also: the loading badge's screen-reader label "Loading". The admin screen's own wording (season names and "usually" timing hints) is in the admin repo's PR.
