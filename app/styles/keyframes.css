@@ -1,0 +1,56 @@
+/* Named keyframe library, reused by every page. Loops live in CSS (cheap, no JS
+   budget) and are paused off-screen with the .fx-paused class by useInView. */
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.9); } }
+@keyframes bob { 50% { transform: translateY(-6px) rotate(2deg); } }
+@keyframes sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(9deg); } }
+@keyframes swing { 15% { transform: rotate(26deg); } 35% { transform: rotate(-18deg); } 55% { transform: rotate(10deg); } 75% { transform: rotate(-5deg); } }
+@keyframes twinkle { 0%, 100% { opacity: 0.85; } 45% { opacity: 0.3; } 55% { opacity: 0.95; } }
+@keyframes ping { from { transform: scale(0.6); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(254, 239, 156, 0.7); } 70%, 100% { box-shadow: 0 0 0 14px rgba(254, 239, 156, 0); } }
+@keyframes sweep { 0% { transform: translateX(0) skewX(-12deg); } 55%, 100% { transform: translateX(480%) skewX(-12deg); } }
+@keyframes bump { 40% { transform: scale(1.07); } }
+@keyframes sheetUp { from { transform: translateY(100%); } }
+@keyframes ringCall { from { transform: scale(0.92); opacity: 1; } to { transform: scale(1.45); opacity: 0; } }
+@keyframes wave { to { transform: translateX(-50%); } }
+@keyframes bubbleRise { to { transform: translateY(-380px); opacity: 0; } }
+@keyframes spin { to { transform: rotate(1turn); } }
+@keyframes cue { 60% { transform: translateY(9px); opacity: 0; } }
+@keyframes orbDrift { to { transform: translate(8vmax, 6vmax) scale(1.12); } }
+@keyframes dustRise { from { transform: translateY(0); opacity: 0; } 10% { opacity: 0.9; } to { transform: translateY(-110vh); opacity: 0; } }
+@keyframes coinSway { 0%, 100% { transform: rotateY(-20deg) translateY(0); } 50% { transform: rotateY(20deg) translateY(-7px); } }
+@keyframes coinJumpSpin { 30% { transform: translateY(-36px) rotateY(180deg); } 60% { transform: translateY(0) rotateY(360deg) scale(1.06, 0.94); } }
+@keyframes hop { 0% { transform: translateY(40px) scale(0.6); opacity: 0; } 60% { transform: translateY(-14px) scale(1.05); } }
+@keyframes shrug { 25% { transform: rotate(-10deg) translateX(-4px); } 75% { transform: rotate(10deg) translateX(4px); } }
+@keyframes confettiFall { from { transform: translateY(-60px) rotate(0); opacity: 1; } to { transform: translateY(560px) rotate(600deg); opacity: 0; } }
+@keyframes coinDrop { from { transform: translateY(-200px); opacity: 0; } 20% { opacity: 1; } 70% { transform: translateY(150px); } 85% { transform: translateY(130px); } to { transform: translateY(160px); opacity: 0; } }
+@keyframes draw { from { stroke-dashoffset: var(--len, 600); } }
+@keyframes grayToColour { from { filter: grayscale(1) contrast(1.05) brightness(0.8); } }
+@keyframes kenBurns { from { transform: scale(1.12); } }
+@keyframes leafPop { from { transform: scale(0); } }
+@keyframes clipReveal { from { clip-path: inset(100% 0 0 0); transform: scale(1.05); } }
+@keyframes typingDots { 50% { transform: translateY(-4px); opacity: 0.4; } }
+@keyframes voiceBars { from { transform: scaleY(0.35); } }
+@keyframes scanLine { 0%, 100% { top: 4%; } 50% { top: 92%; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes navCompact { to { background: var(--nav-bg); padding-block: 8px; } }
+@keyframes curtain { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+.fx-rise { animation: rise 0.7s var(--ease) both; }
+.fx-pop { animation: pop 0.5s var(--pop) both; }
+.fx-bob { animation: bob 6.5s ease-in-out infinite; }
+.fx-coin-sway { animation: coinSway 4s ease-in-out infinite; }
+.fx-hop { animation: hop 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+.fx-cheer { animation: coinJumpSpin 1s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.fx-shrug { animation: shrug 0.9s ease-in-out 2; }
+.fx-bump { animation: bump 0.5s var(--ease); }
+.fx-marquee { animation: marquee 30s linear infinite; }
+.fx-paused, .fx-paused * { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx *, .fx *::before, .fx *::after,
+  .fx-rise, .fx-pop, .fx-bob, .fx-coin-sway, .fx-hop, .fx-cheer, .fx-shrug, .fx-bump, .fx-marquee {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -8,8 +8,21 @@ import AppBanner from "../components/AppBanner";
 import { APP_STORE_ID } from "../components/appStores";
 import { LocaleProvider } from "../components/LocaleContext";
 import { locales, SITE_URL } from "@/i18n/config";
-import { getDictionary } from "@/i18n/get-dictionary";
+import { getDictionary, getMotionCopy } from "@/i18n/get-dictionary";
 import { resolveLocale, type LangParams } from "@/i18n/page";
+import { localizePath } from "@/i18n/config";
+import { themeInitScript } from "@/lib/theme";
+import StoreHydrator from "../components/chrome/StoreHydrator";
+import AmbientLayer from "../components/chrome/AmbientLayer";
+import WalletDock from "../components/chrome/WalletDock";
+import Guide from "../components/chrome/Guide";
+import FloatingCTA from "../components/chrome/FloatingCTA";
+import PageTransition from "../components/chrome/PageTransition";
+
+// The interactive experience ships page by page. Until every page is rebuilt,
+// the new shell (ambient layer, demo wallet, guide, curtain) is opt-in at build
+// time so live pages are unchanged. Set NEXT_PUBLIC_FX=1 to enable.
+const FX = process.env.NEXT_PUBLIC_FX === "1";
 
 const aileron = localFont({
   src: [
@@ -77,16 +90,32 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 export default async function RootLayout({ children, params }: LangParams & { children: React.ReactNode }) {
   const lang = await resolveLocale(params);
   const dict = await getDictionary(lang);
+  const motion = FX ? await getMotionCopy(lang) : null;
 
   return (
-    <html lang={lang}>
+    <html lang={lang} suppressHydrationWarning>
+      <head>{FX && <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />}</head>
       <body className={`${aileron.variable} ${satoshi.variable} antialiased`}>
+        {motion && (
+          <>
+            <StoreHydrator />
+            <AmbientLayer />
+            <PageTransition />
+          </>
+        )}
         <LocaleProvider value={{ lang, notFound: dict.notFound }}>
           <AppDownloadProvider labels={dict.appDownload}>
             <Navbar lang={lang} labels={{ ...dict.nav, logIn: dict.common.logIn, getTheApp: dict.common.getTheApp }} />
             <div className="pt-[68px]">{children}</div>
             <Footer lang={lang} dict={dict} />
             <AppBanner labels={dict.appDownload} />
+            {motion && (
+              <>
+                <Guide copy={motion.chrome} />
+                <WalletDock copy={motion.demo} lang={lang} />
+                <FloatingCTA href={localizePath(lang, "/contact-us")} label={motion.chrome.bookConsultation} />
+              </>
+            )}
           </AppDownloadProvider>
         </LocaleProvider>
       </body>
