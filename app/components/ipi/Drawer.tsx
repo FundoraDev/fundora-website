@@ -17,6 +17,21 @@ export default function Drawer({ open, onClose, labelledBy, closeLabel, children
       ref={ref}
       aria-labelledby={labelledBy}
       onClose={onClose}
+      onKeyDown={(e) => {
+        // The browser lets focus leave a modal dialog at its last control; keep it in a loop.
+        if (e.key !== "Tab") return;
+        const items = [...e.currentTarget.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent !== null);
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }}
       onPointerDown={(e) => {
         downOnBackdrop.current = e.target === e.currentTarget;
       }}

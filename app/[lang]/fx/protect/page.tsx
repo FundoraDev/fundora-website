@@ -8,7 +8,6 @@ import ShieldScene from "@/app/components/ipi/ShieldScene";
 import ProtectionBuilder from "@/app/components/ipi/ProtectionBuilder";
 import { getIpiCopy } from "@/app/components/ipi/copy";
 import { coverCardProps } from "@/app/components/ipi/demoProps";
-import DemoBadge from "@/app/components/system/DemoBadge";
 import { localizePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { pageMetadata, resolveLocale, type LangParams } from "@/i18n/page";
@@ -64,7 +63,6 @@ export default async function Page({ params }: LangParams) {
       <Chapter id="card" guideLine={lines.card} className="fx-section ipi-tight">
         <div className="fx-wrap space-y-8">
           <div className="max-w-2xl space-y-3">
-            <DemoBadge label={coverCardProps(dict).copy.badge} />
             <h2 className="font-satoshi text-3xl font-extrabold text-balance sm:text-4xl lg:text-5xl">{c.card.title}</h2>
             <p className="text-lg text-[rgba(var(--fg-rgb),.85)]">{coverCardProps(dict).copy.lead}</p>
           </div>

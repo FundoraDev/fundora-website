@@ -8,7 +8,6 @@ import NoiseClarity from "@/app/components/ipi/NoiseClarity";
 import ProductExplorer, { type CatId, type Product } from "@/app/components/ipi/ProductExplorer";
 import { getIpiCopy, getRiskWording } from "@/app/components/ipi/copy";
 import { allocationProps } from "@/app/components/ipi/demoProps";
-import DemoBadge from "@/app/components/system/DemoBadge";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { pageMetadata, resolveLocale, type LangParams } from "@/i18n/page";
 import "@/app/styles/pages/invest-protect-insurance.css";
@@ -80,7 +79,6 @@ export default async function Page({ params }: LangParams) {
       <Chapter id="allocation" guideLine={c.guide.allocation} className="fx-section ipi-tight">
         <div className="fx-wrap space-y-8">
           <div className="max-w-2xl space-y-3">
-            <DemoBadge label={allocationProps(dict).copy.badge} />
             <h2 className="font-satoshi text-3xl font-extrabold text-balance sm:text-4xl lg:text-5xl">{c.allocation.title}</h2>
             <p className="text-lg text-[rgba(var(--fg-rgb),.85)]">{c.allocation.body}</p>
           </div>

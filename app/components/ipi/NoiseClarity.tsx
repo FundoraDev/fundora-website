@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 type Labels = { label: string; phrases: readonly string[]; clearOne: string; clear: string; cleared: string; hint: string };
 // Where each loud phrase floats over the text on wide screens (x, y in %, drift in px when cleared).
@@ -8,9 +8,9 @@ const SPOTS: [string, string, number][] = [["2%", "-6%", -80], ["62%", "-2%", 80
 /** The paragraph starts blurred with loud advice floating over it. Tapping each phrase (or
  *  "Clear the noise") removes it and sharpens the text. Readable without JavaScript. */
 export default function NoiseClarity({ text, labels }: { text: string; labels: Labels }) {
-  const [armed, setArmed] = useState(false);
+  // false on the server and during hydration, true afterwards: no blur without JavaScript.
+  const armed = useSyncExternalStore(() => () => {}, () => true, () => false);
   const [gone, setGone] = useState<boolean[]>([false, false, false]);
-  useEffect(() => setArmed(true), []);
   const n = gone.filter(Boolean).length;
   const done = n === labels.phrases.length;
   const blur = armed ? (labels.phrases.length - n) * 2 : 0;
