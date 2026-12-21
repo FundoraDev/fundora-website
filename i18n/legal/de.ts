@@ -143,7 +143,7 @@ const de: LegalDocuments = {
           { h: "Was gelöscht wird" },
           { p: "Beim Löschen Ihres Kontos werden Ihr Profil, Ihre persönlichen und KYC-Daten, Ihr Wallet sowie Ihre Investment- und Portfolio-Historie entfernt, und Sie verlieren sofort den Zugriff darauf." },
           { h: "Was wir aufbewahren und warum" },
-          { p: "Wir sind verpflichtet, bestimmte Transaktions-, KYC- und Geldwäscheprüfungsunterlagen aufzubewahren, um die geltenden Vorschriften für Finanzdienstleistungen und zur Geldwäschebekämpfung einzuhalten. Diese Unterlagen werden **[TODO: insert statutory retention period and governing regulation]** aufbewahrt und danach gelöscht oder anonymisiert." },
+          { p: "Wir sind verpflichtet, bestimmte Transaktions-, KYC- und Geldwäscheprüfungsunterlagen aufzubewahren, um die geltenden Vorschriften für Finanzdienstleistungen und zur Geldwäschebekämpfung einzuhalten. Diese Unterlagen werden so lange aufbewahrt, wie es die geltenden Gesetze und Vorschriften verlangen, und danach gelöscht oder anonymisiert." },
           { h: "Zeitpunkt" },
           { p: "Die Löschung Ihres Kontos und des Zugriffs darauf erfolgt sofort und unwiderruflich. Für regulierte Unterlagen, die wir aufbewahren müssen, gilt die oben beschriebene Aufbewahrungsfrist." },
           { h: "Kein Zugriff auf die App?" },

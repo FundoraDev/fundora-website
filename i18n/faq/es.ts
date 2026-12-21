@@ -78,7 +78,7 @@ const es: Faq = {
         {
           q: "¿En qué puedo invertir?",
           a: [
-            "Desde la app puede acceder a acciones de EE. UU., acciones nigerianas, letras del Tesoro, ahorro en nairas, productos de rentabilidad fija y carteras gestionadas, así como a fondos de inversión e inversiones alternativas. Encontrará más información en nuestra [página Invertir](/invest).",
+            "Desde la app puede acceder a acciones de EE. UU., acciones nigerianas, letras del Tesoro, ahorro en nairas, productos de rentabilidad fija y carteras gestionadas, así como a inversiones alternativas. Encontrará más información en nuestra [página Invertir](/invest).",
           ],
         },
         {

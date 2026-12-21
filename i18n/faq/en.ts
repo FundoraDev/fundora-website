@@ -81,7 +81,7 @@ const faq = {
         {
           q: "What can I invest in?",
           a: [
-            "Through the app you can access US stocks, Nigerian stocks, Treasury Bills, Naira savings, fixed-return products and managed portfolios, as well as mutual funds and alternative investments. See our [Invest page](/invest) for more.",
+            "Through the app you can access US stocks, Nigerian stocks, Treasury Bills, Naira savings, fixed-return products and managed portfolios, as well as alternative investments. See our [Invest page](/invest) for more.",
           ],
         },
         {

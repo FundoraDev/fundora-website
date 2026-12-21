@@ -143,7 +143,7 @@ const es: LegalDocuments = {
           { h: "Qué se elimina" },
           { p: "Al eliminar su cuenta se eliminan su perfil, su información personal y de KYC, su monedero y su historial de inversiones y de cartera, y pierde el acceso a ellos de inmediato." },
           { h: "Qué conservamos y por qué" },
-          { p: "Estamos obligados a conservar determinados registros de transacciones, de KYC y de prevención del blanqueo de capitales para cumplir la normativa aplicable de servicios financieros y de prevención del blanqueo de capitales. Estos registros se conservan durante **[TODO: insert statutory retention period and governing regulation]**, tras lo cual se eliminan o se anonimizan." },
+          { p: "Estamos obligados a conservar determinados registros de transacciones, de KYC y de prevención del blanqueo de capitales para cumplir la normativa aplicable de servicios financieros y de prevención del blanqueo de capitales. Estos registros se conservan durante el plazo que exijan las leyes y normativas aplicables, tras lo cual se eliminan o se anonimizan." },
           { h: "Plazos" },
           { p: "La eliminación de su cuenta y del acceso a ella es inmediata e irreversible. Los registros regulados que estamos obligados a conservar siguen el periodo de conservación descrito anteriormente." },
           { h: "¿No puede acceder a la app?" },

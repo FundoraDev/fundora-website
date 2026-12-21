@@ -79,7 +79,7 @@ const fr: Faq = {
         {
           q: "Dans quoi puis-je investir ?",
           a: [
-            "L’application vous donne accès aux actions américaines, aux actions nigérianes, aux bons du Trésor, à l’épargne en nairas, à des produits à rendement fixe et à des portefeuilles gérés, ainsi qu’à des fonds communs de placement et à des investissements alternatifs. Pour en savoir plus, consultez notre [page Investir](/invest).",
+            "L’application vous donne accès aux actions américaines, aux actions nigérianes, aux bons du Trésor, à l’épargne en nairas, à des produits à rendement fixe et à des portefeuilles gérés, ainsi qu’à des investissements alternatifs. Pour en savoir plus, consultez notre [page Investir](/invest).",
           ],
         },
         {

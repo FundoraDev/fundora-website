@@ -144,7 +144,7 @@ const fr: LegalDocuments = {
           { h: "Ce qui est supprimé" },
           { p: "La suppression de votre compte efface votre profil, vos informations personnelles et KYC, votre portefeuille ainsi que l’historique de vos investissements et de votre portefeuille, et vous perdez immédiatement l’accès à ces éléments." },
           { h: "Ce que nous conservons, et pourquoi" },
-          { p: "Nous sommes tenus de conserver certains registres de transactions, de KYC et de lutte contre le blanchiment de capitaux afin de respecter la réglementation applicable aux services financiers et à la lutte contre le blanchiment. Ces registres sont conservés pendant **[TODO: insert statutory retention period and governing regulation]**, puis supprimés ou anonymisés." },
+          { p: "Nous sommes tenus de conserver certains registres de transactions, de KYC et de lutte contre le blanchiment de capitaux afin de respecter la réglementation applicable aux services financiers et à la lutte contre le blanchiment. Ces registres sont conservés pendant la durée exigée par les lois et réglementations applicables, puis supprimés ou anonymisés." },
           { h: "Délais" },
           { p: "La suppression de votre compte et de l’accès à celui-ci est immédiate et irréversible. Les registres réglementés que nous sommes tenus de conserver suivent la durée de conservation décrite ci-dessus." },
           { h: "Vous ne pouvez pas accéder à l’application ?" },
