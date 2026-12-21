@@ -1,0 +1,64 @@
+/* Contact, Download and FAQ pages. Theme-aware: only CSS variables, no fixed light/dark colours
+   (the phone mock and the QR tile are deliberately dark / white in both themes). */
+.cdf-card { background: linear-gradient(140deg, var(--glass-1), var(--glass-2) 60%); border: 1px solid var(--glass-border); border-radius: var(--r); box-shadow: 0 24px 60px -28px var(--glass-shadow); }
+.cdf-card[data-active="true"] { border-color: var(--gold-2); box-shadow: 0 0 0 1px var(--gold-2), 0 28px 60px -24px var(--glass-shadow); transform: translateY(-6px); }
+.cdf-lift { transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.cdf-muted { color: rgba(var(--fg-rgb), 0.78); }
+.cdf-pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--pill); border: 1px solid var(--glass-border); font-weight: 700; color: var(--ink); background: rgba(var(--fg-rgb), 0.04); transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), transform var(--dur) var(--pop); }
+.cdf-pill:hover { border-color: var(--gold-2); }
+.cdf-pill[aria-pressed="true"], .cdf-pill[data-on="true"] { border-color: var(--gold-2); background: rgba(195, 163, 70, 0.22); box-shadow: inset 0 0 0 1px var(--gold-2); }
+.cdf-link { color: var(--gold-text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.cdf-link:hover { text-decoration: none; }
+
+/* Coin that hops between the two path cards */
+.cdf-coin-track { position: relative; height: 76px; }
+.cdf-coin { position: absolute; top: 0; left: 25%; transform: translateX(-50%); transition: left 0.6s var(--ease); }
+.cdf-coin[data-pos="1"] { left: 75%; }
+.cdf-coin > span.cdf-coin-hop { display: block; animation: cdfHop 0.6s var(--ease); }
+@keyframes cdfHop { 40% { transform: translateY(-26px) rotate(12deg); } 100% { transform: translateY(0); } }
+
+/* Link card arrow */
+.cdf-arrow { display: inline-block; transition: transform var(--dur) var(--pop); }
+.cdf-faqlink:hover .cdf-arrow, .cdf-faqlink:focus-visible .cdf-arrow { transform: translateX(8px); }
+
+/* Phone mock: dark in both themes */
+.cdf-phone { width: 290px; max-width: 100%; aspect-ratio: 9 / 18.5; border-radius: 44px; padding: 10px; background: #0b0a0e; border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 40px 80px -24px rgba(0, 0, 0, 0.6), inset 0 0 0 2px #1c1a22; color: #fff; position: relative; }
+.cdf-phone-screen { position: relative; height: 100%; border-radius: 34px; overflow: hidden; background: radial-gradient(120% 80% at 50% 0%, #2a2210, #0b0a0e 70%); }
+.cdf-phone-notch { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 84px; height: 22px; border-radius: 12px; background: #000; z-index: 2; }
+.cdf-phone-track { display: flex; height: 100%; width: 100%; transition: transform 0.55s var(--ease); }
+.cdf-phone-slide { flex: 0 0 100%; padding: 44px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.cdf-phone-row { display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.07); font-size: 13px; }
+
+/* Vertical feature tabs with a sliding gold bar */
+.cdf-vtabs { position: relative; display: flex; flex-direction: column; gap: 8px; padding-left: 14px; }
+.cdf-vbar { position: absolute; left: 0; width: 4px; border-radius: 4px; background: var(--gold-1); transition: top 0.45s var(--ease), height 0.45s var(--ease); }
+.cdf-vtab { text-align: left; min-height: 48px; padding: 10px 14px; border-radius: var(--r-sm); border: 1px solid transparent; font-weight: 600; font-size: 17px; color: var(--ink); background: rgba(var(--fg-rgb), 0.04); transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease); }
+.cdf-vtab[aria-selected="true"] { border-color: var(--gold-2); background: rgba(195, 163, 70, 0.2); }
+
+/* QR */
+.cdf-qr { position: relative; background: #fff; border-radius: 20px; padding: 14px; transition: width var(--dur) var(--ease), height var(--dur) var(--ease); overflow: hidden; }
+.cdf-qr img { display: block; width: 100%; height: 100%; }
+.cdf-scan { position: absolute; left: 6%; right: 6%; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, #c3a346, #feef9c, #c3a346, transparent); box-shadow: 0 0 14px 2px rgba(195, 163, 70, 0.7); animation: scanLine 3.2s ease-in-out infinite; }
+
+/* Store tiles + toast */
+.cdf-store { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; min-height: 72px; padding: 14px 18px; }
+.cdf-toast { animation: pop 0.4s var(--pop) both; }
+
+/* FAQ */
+.cdf-faq-tabs [role="tablist"] { flex-wrap: nowrap; width: max-content; }
+.cdf-faq-tabs [role="tab"] { white-space: nowrap; }
+.cdf-faq-a a { color: var(--gold-text); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.cdf-faq-a strong { color: var(--ink); font-weight: 700; }
+.cdf-faq-q { scroll-margin-top: 110px; }
+.cdf-mark { background: rgba(227, 194, 94, 0.45); color: inherit; border-radius: 4px; padding: 0 2px; }
+.cdf-item[data-open="true"] { border-color: var(--gold-2); box-shadow: 0 0 0 1px var(--gold-2); }
+.cdf-rows { display: grid; transition: grid-template-rows var(--dur) var(--ease); }
+.cdf-rows[data-open="true"] { grid-template-rows: 1fr; }
+.cdf-rows[data-open="false"] { grid-template-rows: 0fr; }
+.cdf-thumb { min-width: 44px; min-height: 44px; border-radius: var(--pill); border: 1px solid var(--glass-border); font-size: 18px; transition: transform var(--dur) var(--pop), border-color var(--dur) var(--ease); }
+.cdf-thumb:hover { border-color: var(--gold-2); }
+.cdf-thumb[aria-pressed="true"] { border-color: var(--gold-2); background: rgba(195, 163, 70, 0.25); transform: scale(1.08); }
+@media (prefers-reduced-motion: reduce) {
+  .cdf-coin, .cdf-phone-track, .cdf-vbar, .cdf-rows, .cdf-lift, .cdf-arrow, .cdf-qr, .cdf-scan, .cdf-toast { transition: none !important; animation: none !important; }
+  .cdf-coin > span.cdf-coin-hop { animation: none !important; }
+}
