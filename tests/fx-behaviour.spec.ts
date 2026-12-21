@@ -86,11 +86,13 @@ test("8. one natural space before the underlined word", async ({ page }) => {
 test("1/12. dock is a collapsed pill by default, opens after a wallet change, then collapses", async ({ page }) => {
   await page.goto("/fx-lab");
   await expect(pill(page)).toBeVisible();
-  await expect(page.locator('section[aria-label="Demo wallet"]')).toHaveCount(0);
+  await expect(pill(page)).toHaveAttribute("aria-expanded", "false");
   await page.getByRole("button", { name: "Invest ₦250,000" }).click();
-  await expect(page.locator('section[aria-label="Demo wallet"]')).toBeVisible();
+  // "Open" is the pill's state: the card itself stays hidden if it would cover content (see the overlap spec).
+  await expect(pill(page)).toHaveAttribute("aria-expanded", "true");
+  await expect(pill(page)).toContainText("₦750,000");
   await page.waitForTimeout(3200);
-  await expect(page.locator('section[aria-label="Demo wallet"]')).toHaveCount(0);
+  await expect(pill(page)).toHaveAttribute("aria-expanded", "false");
 });
 
 test("11. curtain covers the whole viewport, nav included, then lifts", async ({ page }) => {

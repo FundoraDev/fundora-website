@@ -8,6 +8,7 @@ const WIDTHS = [360, 768, 1440];
 for (const lang of ["de", "fr", "es"]) {
   for (const w of WIDTHS) {
     test(`no overflow or clipped text: /${lang} @${w}`, async ({ browser }) => {
+      test.setTimeout(300_000); // ten pages, each scrolled end to end
       const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
       const page = await ctx.newPage();
       const problems: string[] = [];

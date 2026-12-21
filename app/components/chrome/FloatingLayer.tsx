@@ -78,6 +78,10 @@ export default function FloatingLayer({ copy, lang, bookHref }: { copy: MotionCo
   // ---- bubble ------------------------------------------------------------
   const [bubble, setBubble] = useState<{ text: string; id: number } | null>(null);
   const bubbleEl = useRef<HTMLDivElement>(null);
+  const cardEl = useRef<HTMLElement>(null);
+  const backdropEl = useRef<HTMLDivElement>(null);
+  const pinnedRef = useRef(false);
+  const attnRef = useRef(false); // a failed action: the message must be seen, so a modal is allowed
   const bubbleTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const quietRef = useRef(quiet);
   useEffect(() => {
@@ -104,7 +108,10 @@ export default function FloatingLayer({ copy, lang, bookHref }: { copy: MotionCo
   const openDockBriefly = useCallback((ms: number) => {
     clearTimeout(flashTimer.current);
     setFlash(true);
-    flashTimer.current = setTimeout(() => setFlash(false), ms);
+    flashTimer.current = setTimeout(() => {
+      setFlash(false);
+      attnRef.current = false;
+    }, ms);
   }, []);
 
   useEffect(() => {
@@ -116,6 +123,7 @@ export default function FloatingLayer({ copy, lang, bookHref }: { copy: MotionCo
         setEvent(e);
         const text = describeEvent(e, copy.events, lang);
         if (e.type === "insufficient") {
+          attnRef.current = true;
           showBubble(text);
           openDockBriefly(DOCK_MS * 2); // also on small screens, so Refill is reachable
         } else if (!window.matchMedia(NARROW).matches) {
@@ -164,6 +172,59 @@ export default function FloatingLayer({ copy, lang, bookHref }: { copy: MotionCo
   }, [bubble, quiet]);
 
   const dockOpen = pinned || flash;
+  useEffect(() => {
+    pinnedRef.current = pinned;
+  }, [pinned]);
+
+  // The wallet card never covers a heading or control either. Try above the coin row, then
+  // beside it. If both would, an AUTO-opened card stays hidden (the pill still shows and
+  // announces the new balance); a card the visitor opened falls back to a modal dialog.
+  useLayoutEffect(() => {
+    const el = cardEl.current;
+    if (!el) return;
+    let raf = 0;
+    const place = () => {
+      for (const p of ["above", "right"] as const) {
+        el.dataset.placement = p;
+        el.removeAttribute("role");
+        el.removeAttribute("aria-modal");
+        if (backdropEl.current) backdropEl.current.hidden = true;
+        if (!coveredElement(el.getBoundingClientRect(), el)) {
+          el.style.visibility = "visible";
+          return;
+        }
+      }
+      if (pinnedRef.current || attnRef.current) {
+        el.dataset.placement = "modal";
+        el.setAttribute("role", "dialog");
+        el.setAttribute("aria-modal", "true");
+        el.style.visibility = "visible";
+        if (backdropEl.current) backdropEl.current.hidden = false;
+      } else el.style.visibility = "hidden";
+    };
+    place();
+    const onScroll = () => {
+      // A modal stays put; the others re-check as the page moves underneath them.
+      if (el.dataset.placement === "modal") return;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(place);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      attnRef.current = false;
+      setPinned(false);
+      setFlash(false);
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      cancelAnimationFrame(raf);
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", onScroll);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [pinned, flash, quiet]);
   const dockHidden = (quiet && !flash && !pinned) || false;
   const mood = event?.type === "insufficient" ? "shrug" : event ? "cheer" : null;
   const coinRef = useRef<HTMLSpanElement>(null);
@@ -187,13 +248,20 @@ export default function FloatingLayer({ copy, lang, bookHref }: { copy: MotionCo
       <div className="flex items-end justify-between gap-[var(--float-gap)]">
         {/* Bottom-left column: bubble, wallet card, then the coin + pill row. */}
         <div className="relative flex min-w-0 flex-col items-start gap-2">
+
+          <div className="relative flex items-center gap-2">
           {dockOpen && !dockHidden && (
-            <section
-              key={shake}
-              data-float-item
-              aria-label={copy.demo.walletLabel}
-              className={`glass-float pointer-events-auto w-[min(320px,calc(100vw-2*var(--float-gap)-64px))] rounded-[var(--r-sm)] p-3 ${shake ? "fx-shake" : ""}`}
-            >
+            <>
+              <div ref={backdropEl} hidden aria-hidden onClick={() => { attnRef.current = false; setPinned(false); setFlash(false); }} className="pointer-events-auto fixed inset-0 z-[65] bg-black/45" />
+              <section
+                ref={cardEl}
+                key={shake}
+                data-float-item
+                data-placement="above"
+                style={{ visibility: "hidden" }}
+                aria-label={copy.demo.walletLabel}
+                className={`glass-float pointer-events-auto absolute w-[min(320px,calc(100vw-2*var(--float-gap)-64px))] rounded-[var(--r-sm)] p-3 [&[data-placement=above]]:bottom-[calc(100%+10px)] [&[data-placement=above]]:left-0 [&[data-placement=right]]:bottom-0 [&[data-placement=right]]:left-[calc(100%+10px)] [&[data-placement=modal]]:fixed [&[data-placement=modal]]:top-1/2 [&[data-placement=modal]]:left-1/2 [&[data-placement=modal]]:z-[70] [&[data-placement=modal]]:-translate-x-1/2 [&[data-placement=modal]]:-translate-y-1/2 ${shake ? "fx-shake" : ""}`}
+              >
               {event?.type === "insufficient" && (
                 <p className="mb-2.5 text-sm font-semibold">{describeEvent(event, copy.events, lang)}</p>
               )}
@@ -206,10 +274,9 @@ export default function FloatingLayer({ copy, lang, bookHref }: { copy: MotionCo
                 <DemoBadge label={copy.demo.badge} />
                 <RefillButton label={copy.demo.refill} className="rounded-full border border-[var(--glass-border)] px-3 py-1 text-xs font-bold text-[var(--gold-text)]" />
               </div>
-            </section>
+              </section>
+            </>
           )}
-
-          <div className="relative flex items-center gap-2">
             <div>
               {guideVisible ? (
                 <button
@@ -233,6 +300,7 @@ export default function FloatingLayer({ copy, lang, bookHref }: { copy: MotionCo
                   ref={bubbleEl}
                   key={bubble.id}
                   data-placement="above"
+                  data-float-item
                   style={{ visibility: "hidden" }}
                   className="glass-float pointer-events-auto absolute w-[max-content] max-w-[min(300px,calc(100vw-2*var(--float-gap)))] rounded-2xl px-3.5 py-2.5 text-sm [&[data-placement=above]]:bottom-[calc(100%+10px)] [&[data-placement=above]]:left-0 [&[data-placement=right]]:bottom-0 [&[data-placement=right]]:left-[calc(100%+10px)]"
                 >

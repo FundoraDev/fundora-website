@@ -21,7 +21,10 @@ export default function FxNotFound({ lang, notFound, nav }: { lang: Locale; notF
   const t = legal404.notFound;
   // Labels and the first line come from the dictionaries, so they are translated in every
   // locale; only the playful poke lines are English until marketing supplies translations.
-  const label = { home: notFound.home, invest: nav?.invest ?? t.invest, insurance: nav?.insurance ?? t.insurance, programs: nav?.programs ?? t.programs, contact: nav?.contact ?? t.contact };
+  const label =
+    lang === "en"
+      ? t
+      : { home: notFound.home, invest: nav?.invest ?? t.invest, insurance: nav?.insurance ?? t.insurance, programs: nav?.programs ?? t.programs, contact: nav?.contact ?? t.contact };
   const LINES = [lang.startsWith("en") ? en.notFound.line : notFound.message, ...en.notFound.pokes];
   const [n, setN] = useState(0);
   const [spin, setSpin] = useState(false);

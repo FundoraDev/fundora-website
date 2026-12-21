@@ -17,7 +17,8 @@ async function measure(page: Page, only: "transient" | "all"): Promise<Hit[]> {
     const bubble = document.querySelector("[data-float] [data-placement]") as HTMLElement | null;
     if (bubble && bubble.style.visibility !== "hidden") floats.push({ name: "bubble", el: bubble });
     const card = document.querySelector('[data-float] section[aria-label="Demo wallet"]');
-    if (card) floats.push({ name: "wallet-card", el: card });
+    // A visitor-opened modal dialog may take over the screen; everything else must not cover content.
+    if (card && card.getAttribute("role") !== "dialog" && (card as HTMLElement).style.visibility !== "hidden") floats.push({ name: "wallet-card", el: card });
     if (only === "all") document.querySelectorAll("[data-float-item]").forEach((el, i) => floats.push({ name: `item:${(el.getAttribute("aria-label") ?? el.tagName).slice(0, 24)}#${i}`, el }));
     const out: { floating: string; covers: string }[] = [];
     const vh = innerHeight;
@@ -88,13 +89,15 @@ for (const path of PAGES) {
           if (walletVisible || pillVisible) failures.push(`y=${y} dock visible over hero`);
         }
         for (const hit of await measure(page, "all")) soft.add(`${hit.floating} -> ${hit.covers}`);
-        // collapse again for the next step
-        if (await pill.count()) await page.locator('button[data-float-item][aria-expanded="true"]').click({ force: true }).catch(() => {});
+        // Dismiss the way a visitor would (Escape closes the card, or its modal fallback)
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(150);
       }
       // Persistent items (coin, pill, Book) are informational while scrolling: logged, not failed.
       test.info().annotations.push({ type: "persistent-overlaps", description: [...soft].slice(0, 6).join(" | ") || "none" });
+      await page.keyboard.press("Escape");
       await page.evaluate(() => scrollTo(0, 0));
-      await page.waitForTimeout(300);
+      await page.waitForTimeout(400);
       // On a page with a hero, nothing floating may sit on the hero's own links and buttons at the top.
       if (await page.locator("[data-fx-hero]").count()) {
         const heroControls = await page.evaluate(() => {
