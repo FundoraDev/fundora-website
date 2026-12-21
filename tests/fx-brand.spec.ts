@@ -62,7 +62,7 @@ test("framework panel shows the new gold image for each pillar", async ({ page }
   const expected = ["fx-invest-gold", "fx-protect-gold", "fx-advisory-gold"];
   for (let i = 0; i < 3; i++) {
     await page.locator(`[role=tab][data-pillar="${i}"]`).click();
-    const shown = panel.locator("img[alt]:not([alt=''])");
+    const shown = panel.locator("img[alt]:not([alt='']):visible");
     await expect(shown).toHaveCount(1);
     expect(decodeURIComponent((await shown.getAttribute("src")) ?? "")).toContain(expected[i]);
     expect(await shown.getAttribute("alt")).not.toMatch(/green/i);

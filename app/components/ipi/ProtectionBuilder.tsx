@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import ThemedImage from "@/app/components/system/ThemedImage";
 import Link from "next/link";
 import { useState } from "react";
 import DemoBadge from "@/app/components/system/DemoBadge";
@@ -28,8 +28,8 @@ export default function ProtectionBuilder({ labels, heading, exploreHref }: { la
             <circle key={i} cx="200" cy="200" r={r as number} fill="none" stroke={on[i] ? "var(--gold-1)" : "rgba(var(--fg-rgb),.35)"} strokeWidth={on[i] ? (w as number) + 3 : (w as number)} strokeDasharray={da as string} className="ipi-spin" style={{ transition: "stroke-width .6s, stroke .6s" }} />
           ))}
         </svg>
-        <span className="absolute inset-[27%] overflow-hidden rounded-[28%] shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)]" style={{ filter: `brightness(${0.55 + n * 0.15}) saturate(${0.5 + n * 0.25})`, transition: "filter .7s" }}>
-          <Image src="/images/fx-protect-gold.avif" alt="" fill sizes="240px" className="object-cover" />
+        <span className="absolute inset-[27%] overflow-hidden rounded-[28%] shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)] fx-art-fx" style={{ "--b": 0.55 + n * 0.15, "--s": 0.5 + n * 0.25, transition: "filter .7s" } as React.CSSProperties}>
+          <ThemedImage src="/images/fx-protect-gold.avif" alt="" fill sizes="240px" className="object-cover" />
         </span>
         {labels.tags.map((tag, i) => (
           <span key={tag} aria-hidden className={`ipi-orbit absolute ${POS[i]} ${on[i] ? "ipi-orbit-on" : ""}`}>

@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import ThemedImage from "@/app/components/system/ThemedImage";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useReducedMotion } from "@/lib/motion/reduced-motion";
 import { playTone } from "@/lib/sound";
@@ -137,16 +137,16 @@ export default function PillarShowcase({ pillars, copy }: { pillars: Pillar[]; c
       </div>
 
       <div id={`${uid}-panel`} role="tabpanel" aria-labelledby={tabId(active)} className="glass mt-5 flex flex-wrap overflow-hidden rounded-[32px] border-[var(--hm-sel-line)]">
-        <div className="relative aspect-[4/3] min-w-0 flex-[1_1_460px] overflow-hidden bg-[#0A0A0A] lg:aspect-auto lg:min-h-[520px]">
+        <div className="relative aspect-[4/3] min-w-0 flex-[1_1_460px] overflow-hidden bg-[var(--stage-bg)] lg:aspect-auto lg:min-h-[520px]">
           {pillars.map((t, i) => (
-            <Image key={t.id} src={t.image} alt={i === active ? t.imageAlt : ""} aria-hidden={i !== active} fill sizes="(min-width:1024px) 600px, 100vw" className="hm-stage-img object-cover" style={{ opacity: i === active ? 1 : 0, transform: i === active ? "scale(1)" : "scale(1.08)" }} />
+            <ThemedImage key={t.id} src={t.image} alt={i === active ? t.imageAlt : ""} aria-hidden={i !== active} fill sizes="(min-width:1024px) 600px, 100vw" className="hm-stage-img object-cover" style={{ opacity: i === active ? 1 : 0, transform: i === active ? "scale(1)" : "scale(1.08)" }} />
           ))}
-          <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(10,10,10,0) 45%, rgba(10,10,10,.78))" }} />
-          <span key={`n${changes}`} aria-hidden className="font-satoshi hm-slide-in absolute top-4 left-6 text-[80px] leading-none font-extrabold text-transparent sm:text-[120px]" style={{ WebkitTextStroke: "1.5px rgba(254,239,156,.7)" }}>{p.num}</span>
+          <div aria-hidden className="absolute inset-0" style={{ background: "var(--stage-fade)" }} />
+          <span key={`n${changes}`} aria-hidden className="font-satoshi hm-slide-in absolute top-4 left-6 text-[80px] leading-none font-extrabold text-transparent sm:text-[120px]" style={{ WebkitTextStroke: "1.5px var(--stage-num)" }}>{p.num}</span>
           <div className="absolute right-5 bottom-5 left-5 flex items-center justify-between gap-3">
-            <span className="rounded-full border border-[rgba(254,239,156,.3)] bg-[rgba(10,10,10,.6)] px-3.5 py-2 text-[13px] font-bold text-white backdrop-blur-md">{copy.pillarOf.replace("{n}", String(active + 1))}</span>
+            <span className="rounded-full border border-[var(--stage-chip-line)] bg-[var(--stage-chip-bg)] px-3.5 py-2 text-[13px] font-bold text-[var(--stage-chip-ink)] backdrop-blur-md">{copy.pillarOf.replace("{n}", String(active + 1))}</span>
             <span className="flex gap-2">
-              <button type="button" aria-label={copy.prev} onClick={() => go(active - 1, true)} className="h-11 w-11 rounded-full border border-[rgba(254,239,156,.4)] bg-[rgba(10,10,10,.6)] text-lg text-white backdrop-blur-md active:scale-95">←</button>
+              <button type="button" aria-label={copy.prev} onClick={() => go(active - 1, true)} className="h-11 w-11 rounded-full border border-[var(--stage-chip-line)] bg-[var(--stage-chip-bg)] text-lg text-[var(--stage-chip-ink)] backdrop-blur-md active:scale-95">←</button>
               <button type="button" aria-label={copy.next} onClick={() => go(active + 1, true)} className="h-11 w-11 rounded-full bg-[#FEEF9C] text-lg text-[#0A0A0A] active:scale-95">→</button>
             </span>
           </div>

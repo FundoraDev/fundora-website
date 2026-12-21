@@ -1,6 +1,6 @@
 "use client";
 import HeroPicture from "../system/HeroPicture";
-import Image from "next/image";
+import ThemedImage from "@/app/components/system/ThemedImage";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "@/lib/motion/gsap";
@@ -114,7 +114,7 @@ export default function HomeHero({ lang, worlds, tagline, ctaStart, ctaBook, chi
           {chips.map((c, i) => (
             <div key={c.label} data-chip className="absolute" style={i === 0 ? { left: 0, top: 150 } : i === 1 ? { right: 0, top: 222 } : { left: 0, top: 520 }}>
               <div className="glass fx-bob flex items-center gap-2.5 rounded-[20px] py-2.5 pr-3.5 pl-2.5 text-sm" style={{ animationDelay: `${-i * 2}s` }}>
-                <Image src={c.image} alt="" width={38} height={38} className="h-[38px] w-[38px] rounded-xl object-cover" />
+                <ThemedImage src={c.image} alt="" width={38} height={38} className="h-[38px] w-[38px] rounded-xl object-cover" />
                 <span>
                   <b className="block">{c.label}</b>
                   <span className="text-xs text-[rgba(var(--fg-rgb),.75)]">{c.sub}</span>

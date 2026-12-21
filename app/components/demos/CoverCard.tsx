@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import ThemedImage from "@/app/components/system/ThemedImage";
 import { useRef, useState } from "react";
 import { useFundoraStore, type Cover } from "@/lib/store/fundora-store";
 import { prefersReducedMotion } from "@/lib/motion/reduced-motion";
@@ -190,14 +191,14 @@ export default function CoverCard({
       </div>
       <div className="glass flex min-w-0 flex-[1_1_380px] flex-wrap items-center gap-6 rounded-[30px] p-5 sm:p-7">
         {shield && (
-          <div className="relative mx-auto h-[188px] w-[180px] flex-none overflow-hidden rounded-3xl bg-[#0A0A0A]">
-            <Image
+          <div className="relative mx-auto h-[188px] w-[180px] flex-none overflow-hidden rounded-3xl bg-[var(--stage-bg)]">
+            <ThemedImage
               src={shield.src}
               alt={shield.alt}
               fill
               sizes="180px"
-              className="object-cover"
-              style={{ filter: `brightness(${(0.45 + (count / total) * 0.6).toFixed(2)}) saturate(${(0.4 + (count / total) * 0.8).toFixed(2)})`, transform: `scale(${(1 + (count / total) * 0.12).toFixed(2)})`, transition: "filter .7s, transform .7s var(--pop)" }}
+              className="object-cover fx-art-fx"
+              style={{ "--b": (0.45 + (count / total) * 0.6).toFixed(2), "--s": (0.4 + (count / total) * 0.8).toFixed(2), transform: `scale(${(1 + (count / total) * 0.12).toFixed(2)})`, transition: "filter .7s, transform .7s var(--pop)" } as React.CSSProperties}
             />
             <span className="font-satoshi absolute bottom-2.5 left-1/2 -translate-x-1/2 rounded-full bg-[rgba(10,10,10,.75)] px-2.5 py-1 text-sm font-extrabold whitespace-nowrap text-white">{fmt(copy.coversOn, { n: count, total })}</span>
           </div>

@@ -61,7 +61,7 @@ export default function FxHero({ title, subtitle, note, image, children, chips =
       <div ref={bg} aria-hidden className="absolute inset-x-0 -top-[8%] bottom-0 -z-20 overflow-hidden" style={{ WebkitMaskImage: FADE, maskImage: FADE }}>
         <HeroPicture mobile={image.mobile} desktop={image.desktop} className="fx-kenburns object-cover" />
       </div>
-      <div aria-hidden className="absolute inset-0 -z-10" style={{ background: "var(--image-overlay)" }} />
+      <div aria-hidden className="absolute inset-0 -z-10" style={{ background: "var(--hero-wash), var(--image-overlay)" }} />
       <div className="fx-wrap relative flex min-h-[560px] items-center py-24 lg:min-h-[700px]">
         <div className="max-w-3xl space-y-6">
           <h1 className="font-satoshi text-[34px] leading-[1.08] font-extrabold text-balance sm:text-5xl lg:text-[64px]">
