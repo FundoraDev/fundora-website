@@ -96,7 +96,9 @@ export default async function RootLayout({ children, params }: LangParams & { ch
   return (
     <html lang={lang} suppressHydrationWarning>
       <head>{FX && <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />}</head>
-      <body className={`${aileron.variable} ${satoshi.variable} antialiased`}>
+      {/* suppressHydrationWarning: browser extensions (Grammarly, password managers, translators) add attributes
+          to <body> before React loads, which React reports as a hydration mismatch. It is not a bug in the page. */}
+      <body suppressHydrationWarning className={`${aileron.variable} ${satoshi.variable} antialiased`}>
         {motion && <FxBeforeLoader copy={motion} />}
         <LocaleProvider value={{ lang, notFound: dict.notFound, nav: dict.nav }}>
           <AppDownloadProvider labels={dict.appDownload}>
