@@ -81,7 +81,7 @@ export default function ShieldScene({ text, labels }: { text: string; labels: La
           <span key={i} aria-hidden className="ipi-layer" data-layer={i} data-on={on[i] || undefined} />
         ))}
         <span className="ipi-tile" style={{ filter: `brightness(${0.55 + n * 0.15}) saturate(${0.5 + n * 0.25})` }}>
-          <Image src="/images/protect-home.avif" alt={labels.imageAlt} fill sizes="(min-width:768px) 300px, 70vw" className="object-cover" />
+          <Image src="/images/fx-protect-gold.avif" alt={labels.imageAlt} fill sizes="(min-width:768px) 300px, 70vw" className="object-cover" />
         </span>
       </div>
     </div>

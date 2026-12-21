@@ -22,3 +22,6 @@ Source: `i18n/motion/home.ts` (English; es/fr/de show English until translated; 
 - Finale: "THAT WAS PRETEND", "Your wealth, in your pocket." (the dictionary's Download title is "Your wealth, wherever you are."), the lead-in sentence, "Refill the demo wallet", "Demo money. Illustrative only. Not financial advice.", "That was the pretend one. The real app is right here!", "The App Store app is coming soon."
 - Guide lines for the 14 chapters (listed in `home.guide`).
 - Demo amounts shown: ₦50,000 to ₦500,000 slider, ₦250,000 proposal, ₦200,000 legacy step (demo money only).
+
+## Brand-art additions
+- Framework image alt texts (replacing the dictionary's "A rising green investment chart" / "An advisor's desk" on the interactive site): "A rising gold investment chart", "A gold protective shield", "Two overlapping gold dialogue bubbles beneath a gold constellation" (`home.framework.imageAlts`).

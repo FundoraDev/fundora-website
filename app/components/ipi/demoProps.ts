@@ -23,5 +23,5 @@ export function coverCardProps(dict: Dictionary) {
     { id: "gold", name: home.protect.skins[1] },
     { id: "ivory", name: home.protect.skins[2] },
   ];
-  return { covers, skins, copy: home.protect, shield: { src: "/images/protect-home.avif", alt: home.protect.shieldAlt } };
+  return { covers, skins, copy: home.protect, shield: { src: "/images/fx-protect-gold.avif", alt: home.protect.shieldAlt } };
 }

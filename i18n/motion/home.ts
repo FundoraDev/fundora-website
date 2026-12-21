@@ -57,6 +57,11 @@ const home = {
     next: "Next pillar",
     nextNamed: "Next: {name}",
     tablist: "Framework pillars",
+    imageAlts: {
+      invest: "A rising gold investment chart",
+      protect: "A gold protective shield",
+      advisory: "Two overlapping gold dialogue bubbles beneath a gold constellation",
+    },
     notes: {
       invest: [
         "Structured, long-term investment strategies that build wealth deliberately.",

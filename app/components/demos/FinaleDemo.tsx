@@ -26,7 +26,7 @@ export type FinaleCopy = {
 
 const CONFETTI = Array.from({ length: 30 }, (_, i) => ({
   x: `${(i * 29) % 100}%`,
-  col: ["#FEEF9C", "#E3B84A", "#fff", "#C3A346", "#22C38E"][i % 5],
+  col: ["#FEEF9C", "#E3B84A", "#fff", "#C3A346", "#FFF6C8"][i % 5],
   d: `${((i % 10) * 0.06).toFixed(2)}s`,
 }));
 

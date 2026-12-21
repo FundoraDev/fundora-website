@@ -58,7 +58,7 @@ export default function HowStepper({ title, eyebrow, subtitle, alt, principles, 
       <div ref={ref} className="mt-9 flex flex-wrap items-stretch gap-x-10 gap-y-8">
         <div className="ap-hww-img min-w-0 flex-[1_1_360px]">
           <Image
-            src="/images/about-hww.avif"
+            src="/images/fx-about-hww-gold.avif"
             alt={alt}
             fill
             sizes="(min-width: 1024px) 560px, 100vw"
