@@ -29,7 +29,10 @@ test("3. guide line follows the chapter; each page has its own line", async ({ p
   expect(await bubbleText(page)).toBeNull();
   await page.evaluate(() => scrollTo(0, 1400));
   await page.waitForTimeout(900);
-  expect(await bubbleText(page)).toBe("This is who we are. Scroll to meet the founder.");
+  // About now has its own chapters, so its lines come from them; either way it must be About-specific, not the lab's.
+  const about = await bubbleText(page);
+  expect(about).not.toBeNull();
+  expect([...seen]).not.toContain(about);
 });
 
 test("4. not enough demo money: shrug, message, refill pulse, shake, live region", async ({ page }) => {

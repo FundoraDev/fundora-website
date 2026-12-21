@@ -205,3 +205,23 @@ body[data-menu-open] .fx-lights {
 .fx-iconbtn:hover { transform: scale(1.06); }
 .fx-iconbtn:active { transform: scale(0.94); }
 .fx-glassbtn { border: 1px solid var(--glass-border); }
+
+/* The legacy "get the app" bar is fixed to the bottom of small screens: lift the
+   floating layer above it so the two never overlap. */
+body:has([data-app-banner]) [data-float] {
+  padding-bottom: calc(var(--float-gap) + var(--safe-b) + 72px) !important;
+}
+@media (min-width: 1024px) {
+  body:has([data-app-banner]) [data-float] { padding-bottom: calc(var(--float-gap) + var(--safe-b)) !important; }
+}
+
+/* The legacy "Coming Soon" store tile is styled for the old gold footer (dark text on a
+   light translucent fill); on the theme-following footer it follows the theme instead. */
+.fx-store > div {
+  color: var(--ink);
+  background: rgba(var(--fg-rgb), 0.08);
+  border-color: var(--glass-border);
+}
+.fx-store > div span.text-\[\#63510C\] {
+  color: var(--gold-text);
+}

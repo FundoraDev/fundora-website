@@ -143,7 +143,7 @@ export default function FxFooter({ lang, dict, copy }: { lang: Locale; dict: Foo
             <div className="flex flex-wrap gap-3">
               {APP_STORES.map((s) => (
                 // The black store buttons get a gold hairline so they stay visible on the dark footer.
-                <span key={s.id} className="inline-flex rounded-[10px] ring-1 ring-[rgba(254,239,156,.45)]">
+                <span key={s.id} className="fx-store inline-flex rounded-[10px] ring-1 ring-[rgba(254,239,156,.45)]">
                   <StoreBadge store={s} placement="footer_badges" labels={dict.appDownload} variant="badge" />
                 </span>
               ))}

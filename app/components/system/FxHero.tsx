@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import HeroPicture from "./HeroPicture";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "@/lib/motion/gsap";
@@ -55,8 +55,7 @@ export default function FxHero({ title, subtitle, note, image, children, chips =
   return (
     <section ref={root} data-fx-hero onPointerMove={onMove} className="fx relative isolate overflow-hidden text-[var(--ink)]">
       <div ref={bg} aria-hidden className="absolute inset-x-0 -top-[6%] -bottom-[6%] -z-20 overflow-hidden">
-        <Image src={image.mobile} alt="" fill priority sizes="100vw" className="fx-kenburns object-cover md:hidden" />
-        <Image src={image.desktop} alt="" fill priority sizes="100vw" className="fx-kenburns object-cover max-md:hidden" />
+        <HeroPicture mobile={image.mobile} desktop={image.desktop} className="fx-kenburns object-cover" />
       </div>
       <div aria-hidden className="absolute inset-0 -z-10" style={{ background: "var(--image-overlay)" }} />
       <div className="fx-wrap relative flex min-h-[560px] items-center py-24 lg:min-h-[700px]">

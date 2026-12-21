@@ -10,6 +10,10 @@ const DUST = Array.from({ length: 20 }, (_, i) => ({
   delay: -((i * 5) % 20),
 }));
 
+const GRAIN = `url("data:image/svg+xml;utf8,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/></filter><rect width="160" height="160" filter="url(#n)"/></svg>',
+)}")`;
+
 /** Fixed ambient backdrop: three drifting gold orbs, a grain, rising gold dust.
  *  Paused while the tab is hidden; off with reduced motion. `dim` for reading pages. */
 export default function AmbientLayer({ dim = false }: { dim?: boolean }) {
@@ -31,16 +35,15 @@ export default function AmbientLayer({ dim = false }: { dim?: boolean }) {
       ].map(([l, t, s, c], i) => (
         <span
           key={i}
-          className="absolute rounded-full blur-[90px]"
-          style={{ left: l, top: t, width: s, height: s, background: c, opacity: "var(--orb-opacity)", animation: reduced ? "none" : `orbDrift ${38 + i * 6}s ease-in-out infinite alternate` }}
+          // A radial gradient, not a blurred disc: a 90px blur on three viewport-sized
+          // layers dominated main-thread rendering time (a 5s long task under throttling).
+          className="absolute rounded-full will-change-transform"
+          style={{ left: l, top: t, width: s, height: s, background: `radial-gradient(circle, ${c} 0%, transparent 68%)`, opacity: "var(--orb-opacity)", animation: reduced ? "none" : `orbDrift ${38 + i * 6}s ease-in-out infinite alternate` }}
         />
       ))}
-      <svg className="absolute inset-0 h-full w-full opacity-[0.06]">
-        <filter id="fx-grain">
-          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#fx-grain)" />
-      </svg>
+      {/* SVG feTurbulence grain at 6%, as a small tile that is rasterised once instead of
+          a full-viewport live filter that is re-run on every repaint. */}
+      <div className="absolute inset-0 opacity-[0.06]" style={{ backgroundImage: GRAIN, backgroundSize: "160px 160px" }} />
       {!reduced &&
         DUST.map((d, i) => (
           <i key={i} className="absolute bottom-[-10px] rounded-full bg-[var(--gold-1)]" style={{ left: `${d.left}%`, width: d.size, height: d.size, animation: `dustRise ${d.dur}s linear ${d.delay}s infinite` }} />

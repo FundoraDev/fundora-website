@@ -1,4 +1,5 @@
 "use client";
+import HeroPicture from "../system/HeroPicture";
 import Image from "next/image";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
@@ -74,8 +75,7 @@ export default function HomeHero({ lang, worlds, tagline, ctaStart, ctaBook, chi
   return (
     <div ref={root} data-fx-hero onPointerMove={onMove} className="relative isolate overflow-hidden" style={{ ["--px" as string]: 0, ["--py" as string]: 0 }}>
       <div aria-hidden className="absolute -inset-[30px] -z-20" style={{ transform: "translate3d(calc(var(--px)*-14px), calc(var(--py)*-10px), 0)", transition: "transform .4s var(--ease)" }}>
-        <Image src="/images/home-hero-mb.avif" alt="" fill priority sizes="100vw" className="fx-kenburns object-cover object-[70%_30%] md:hidden" />
-        <Image src="/images/home-hero-dk.avif" alt="" fill priority sizes="100vw" className="fx-kenburns object-cover object-[70%_30%] max-md:hidden" />
+        <HeroPicture mobile="/images/home-hero-mb.avif" desktop="/images/home-hero-dk.avif" className="fx-kenburns object-cover object-[70%_30%]" />
       </div>
       <div aria-hidden className="absolute inset-0 -z-10" style={{ background: "linear-gradient(90deg, rgba(var(--bg-rgb),.94) 0%, rgba(var(--bg-rgb),.72) 45%, rgba(var(--bg-rgb),.2) 80%), var(--image-overlay)" }} />
       <div className="fx-wrap relative flex min-h-[640px] flex-wrap items-center gap-10 py-24 lg:min-h-[800px] lg:py-28">
