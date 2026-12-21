@@ -1,19 +1,15 @@
 import { expect, test } from "@playwright/test";
 
 // End to end for admin-controlled festive mode, against a website started with
-//   FESTIVE_API_URL=http://localhost:4999/api/public/festive FESTIVE_REVALIDATE_SECONDS=1
+//   FESTIVE_API_URL=http://localhost:4999/api/public/festive FESTIVE_REVALIDATE_SECONDS=1 NEXT_PUBLIC_FX=1
 // and the stand-in admin endpoint (node scripts/festive-stub.mjs). Skipped otherwise.
 const STUB = process.env.FX_FESTIVE_STUB;
 test.skip(!STUB, "set FX_FESTIVE_STUB=http://localhost:4999 (see scripts/festive-stub.mjs)");
 
-// The site revalidates in the background (stale-while-revalidate): the first request after the
-// cache expires still gets the old value and triggers the refresh. So: change it, let the 1s
-// cache expire, make one warm-up request, give the refresh a moment, and only then test.
-const set = async (season: string, request: { get: (url: string) => Promise<unknown> }) => {
+// The season is read live in the browser (/api/festive, which asks the admin on every request), so a change
+// shows on the next page load: no cache to wait out.
+const set = async (season: string, _request?: unknown) => {
   await fetch(`${STUB}/__set?season=${season}`, { method: "POST" });
-  await new Promise((r) => setTimeout(r, 1400));
-  await request.get("/about");
-  await new Promise((r) => setTimeout(r, 1200));
 };
 
 test.describe.configure({ mode: "serial" });
@@ -88,8 +84,10 @@ test("admin down, and never seen a season: the site works with festive mode off"
 
 test("admin goes down mid-season: the site keeps the last season it saw (no flapping), and never errors", async ({ page }) => {
   await set("christmas", page.request);
+  await page.goto("/about");
+  await expect(page.locator("[data-bulb]").first()).toBeVisible(); // the site has now seen christmas
   await fail(page.request);
-  const res = await page.goto("/about");
+  const res = await page.goto("/invest");
   expect(res?.status()).toBe(200);
   await expect(page.locator("[data-bulb]").first()).toBeVisible();
 });

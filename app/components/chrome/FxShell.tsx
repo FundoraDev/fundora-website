@@ -7,9 +7,7 @@ import StoreHydrator from "./StoreHydrator";
 import AmbientLayer from "./AmbientLayer";
 import RouteIndicator from "./RouteIndicator";
 import FxDiagnostics from "./FxDiagnostics";
-import FloatingLayer from "./FloatingLayer";
-import LightString from "./LightString";
-import type { FestiveSeason } from "@/lib/festive";
+import FestiveLayers from "./FestiveLayers";
 
 /** Behind and around the page: ambient layer, curtain, store hydration. */
 export function FxBefore({ copy }: { copy: MotionCopy }) {
@@ -25,11 +23,6 @@ export function FxBefore({ copy }: { copy: MotionCopy }) {
 }
 
 /** In front of the page: festive lights and all floating chrome. */
-export function FxAfter({ copy, lang, bookHref, season }: { copy: MotionCopy; lang: string; bookHref: string; season: FestiveSeason | null }) {
-  return (
-    <>
-      <LightString season={season} />
-      <FloatingLayer copy={copy} lang={lang} bookHref={bookHref} season={season} />
-    </>
-  );
+export function FxAfter({ copy, lang, bookHref }: { copy: MotionCopy; lang: string; bookHref: string }) {
+  return <FestiveLayers copy={copy} lang={lang} bookHref={bookHref} />;
 }

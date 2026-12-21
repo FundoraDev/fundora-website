@@ -11,7 +11,6 @@ import { locales, SITE_URL } from "@/i18n/config";
 import { getDictionary, getMotionCopy } from "@/i18n/get-dictionary";
 import { resolveLocale, type LangParams } from "@/i18n/page";
 import { themeInitScript } from "@/lib/theme";
-import { getFestiveSeason } from "@/lib/festive-server";
 import { FxAfterLoader, FxBeforeLoader } from "../components/chrome/FxLoader";
 import { FxFooterLoader, FxNavLoader } from "../components/chrome/FxChromeLoader";
 import { CALENDLY_URL } from "../components/ui";
@@ -90,8 +89,6 @@ export default async function RootLayout({ children, params }: LangParams & { ch
   const lang = await resolveLocale(params);
   const dict = await getDictionary(lang);
   const motion = FX ? await getMotionCopy(lang) : null;
-  // The season the admin has switched on (Admin > Settings > Festive mode), or null. Cached a minute.
-  const season = FX ? await getFestiveSeason() : null;
 
   return (
     <html lang={lang} suppressHydrationWarning>
@@ -114,7 +111,7 @@ export default async function RootLayout({ children, params }: LangParams & { ch
               <Footer lang={lang} dict={dict} />
             )}
             <AppBanner labels={dict.appDownload} />
-            {motion && <FxAfterLoader copy={motion} lang={lang} bookHref={CALENDLY_URL} season={season} />}
+            {motion && <FxAfterLoader copy={motion} lang={lang} bookHref={CALENDLY_URL} />}
           </AppDownloadProvider>
         </LocaleProvider>
       </body>
