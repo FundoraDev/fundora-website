@@ -51,7 +51,6 @@ const de: Dictionary = {
     followUs: "Folgen Sie uns auf",
     productTitle: "Produkte",
     product: {
-      mutualFunds: "Investmentfonds",
       stocks: "Aktien",
       fixedIncome: "Festverzinsliche Anlagen",
       alternatives: "Alternative Investments",
@@ -134,7 +133,7 @@ const de: Dictionary = {
       {
         title: "Investieren",
         description: "Vermehren Sie Ihr Kapital mit strukturierten, fundiert recherchierten Anlagelösungen.",
-        items: ["Investmentfonds", "Aktien & festverzinsliche Wertpapiere", "Alternative Investments"],
+        items: ["Aktien & festverzinsliche Wertpapiere", "Alternative Investments"],
         cta: "Investments entdecken",
         imageAlt: "Ein steigender grüner Anlagechart",
       },
@@ -338,7 +337,7 @@ const de: Dictionary = {
     title: "Ihr Vermögen, wo immer Sie sind.",
     body: "Nutzen Sie Fundora auf Android, iPhone oder im Web, um Ihr Konto zu eröffnen, zu investieren und Ihre Versicherungen zu verwalten.",
     highlights: [
-      "In Fonds, Aktien und festverzinsliche Anlagen investieren",
+      "In Aktien und festverzinsliche Anlagen investieren",
       "Versicherungen abschließen und verwalten",
       "Ihr gesamtes Portfolio an einem Ort im Blick",
     ],

@@ -51,7 +51,6 @@ const es: Dictionary = {
     followUs: "Síganos en",
     productTitle: "Productos",
     product: {
-      mutualFunds: "Fondos de inversión",
       stocks: "Acciones",
       fixedIncome: "Renta fija",
       alternatives: "Inversiones alternativas",
@@ -134,7 +133,7 @@ const es: Dictionary = {
       {
         title: "Invertir",
         description: "Haga crecer su capital con soluciones de inversión estructuradas y basadas en el análisis.",
-        items: ["Fondos de inversión", "Acciones e instrumentos de renta fija", "Inversiones alternativas"],
+        items: ["Acciones e instrumentos de renta fija", "Inversiones alternativas"],
         cta: "Explorar inversiones",
         imageAlt: "Un gráfico de inversión verde en ascenso",
       },
@@ -338,7 +337,7 @@ const es: Dictionary = {
     title: "Su patrimonio, dondequiera que esté.",
     body: "Use Fundora en Android, iPhone o la web para abrir su cuenta, invertir y gestionar sus seguros.",
     highlights: [
-      "Invierta en fondos, acciones y renta fija",
+      "Invierta en acciones y renta fija",
       "Contrate y gestione sus seguros",
       "Siga toda su cartera en un solo lugar",
     ],

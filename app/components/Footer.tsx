@@ -35,7 +35,6 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dictionary 
     {
       title: t.productTitle,
       links: [
-        { label: t.product.mutualFunds, href: to("/invest") },
         { label: t.product.stocks, href: to("/invest") },
         { label: t.product.fixedIncome, href: to("/invest") },
         { label: t.product.alternatives, href: to("/invest") },

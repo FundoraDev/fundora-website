@@ -53,7 +53,6 @@ const fr: Dictionary = {
     followUs: "Suivez-nous sur",
     productTitle: "Produits",
     product: {
-      mutualFunds: "Fonds communs de placement",
       stocks: "Actions",
       fixedIncome: "Revenu fixe",
       alternatives: "Investissements alternatifs",
@@ -136,7 +135,7 @@ const fr: Dictionary = {
       {
         title: "Investir",
         description: "Faites fructifier votre capital grâce à des solutions d’investissement structurées et fondées sur la recherche.",
-        items: ["Fonds communs de placement", "Actions et titres à revenu fixe", "Investissements alternatifs"],
+        items: ["Actions et titres à revenu fixe", "Investissements alternatifs"],
         cta: "Découvrir l’investissement",
         imageAlt: "Une courbe d’investissement verte en hausse",
       },
@@ -340,7 +339,7 @@ const fr: Dictionary = {
     title: "Votre patrimoine, où que vous soyez.",
     body: "Utilisez Fundora sur Android, iPhone ou le web pour ouvrir votre compte, investir et gérer vos assurances.",
     highlights: [
-      "Investissez dans des fonds, des actions et des titres à revenu fixe",
+      "Investissez dans des actions et des titres à revenu fixe",
       "Souscrivez et gérez vos assurances",
       "Suivez tout votre portefeuille au même endroit",
     ],

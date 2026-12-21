@@ -57,7 +57,6 @@ const en = {
     followUs: "Follow us on",
     productTitle: "Product",
     product: {
-      mutualFunds: "Mutual Funds",
       stocks: "Stocks",
       fixedIncome: "Fixed Income",
       alternatives: "Alternative Investments",
@@ -140,7 +139,7 @@ const en = {
       {
         title: "Invest",
         description: "Grow your capital through structured, research-driven investment solutions.",
-        items: ["Mutual Funds", "Stocks & Fixed Income Instruments", "Alternative Investments"],
+        items: ["Stocks & Fixed Income Instruments", "Alternative Investments"],
         cta: "Explore Investing",
         imageAlt: "A rising green investment chart",
       },
@@ -344,7 +343,7 @@ const en = {
     title: "Your wealth, wherever you are.",
     body: "Use Fundora on Android, iPhone or the web to open your account, invest and manage your insurance.",
     highlights: [
-      "Invest in mutual funds, stocks and fixed income",
+      "Invest in stocks and fixed income",
       "Buy and manage your insurance cover",
       "Track your whole portfolio in one place",
     ],

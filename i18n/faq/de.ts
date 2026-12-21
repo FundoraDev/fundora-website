@@ -78,7 +78,7 @@ const de: Faq = {
         {
           q: "Worin kann ich investieren?",
           a: [
-            "Über die App haben Sie Zugang zu US-Aktien, nigerianischen Aktien, Schatzwechseln, Naira-Sparen, Produkten mit festen Renditen und verwalteten Portfolios sowie zu Investmentfonds und alternativen Investments. Mehr dazu auf unserer [Seite Investieren](/invest).",
+            "Über die App haben Sie Zugang zu US-Aktien, nigerianischen Aktien, Schatzwechseln, Naira-Sparen, Produkten mit festen Renditen und verwalteten Portfolios sowie zu alternativen Investments. Mehr dazu auf unserer [Seite Investieren](/invest).",
           ],
         },
         {
