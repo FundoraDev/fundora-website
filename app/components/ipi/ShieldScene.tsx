@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import ThemedImage from "@/app/components/system/ThemedImage";
 import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, ScrollTrigger } from "@/lib/motion/gsap";
@@ -80,8 +80,8 @@ export default function ShieldScene({ text, labels }: { text: string; labels: La
         {[0, 1, 2].map((i) => (
           <span key={i} aria-hidden className="ipi-layer" data-layer={i} data-on={on[i] || undefined} />
         ))}
-        <span className="ipi-tile" style={{ filter: `brightness(${0.55 + n * 0.15}) saturate(${0.5 + n * 0.25})` }}>
-          <Image src="/images/fx-protect-gold.avif" alt={labels.imageAlt} fill sizes="(min-width:768px) 300px, 70vw" className="object-cover" />
+        <span className="ipi-tile fx-art-fx" style={{ "--b": 0.55 + n * 0.15, "--s": 0.5 + n * 0.25 } as React.CSSProperties}>
+          <ThemedImage src="/images/fx-protect-gold.avif" alt={labels.imageAlt} fill sizes="(min-width:768px) 300px, 70vw" className="object-cover" />
         </span>
       </div>
     </div>
