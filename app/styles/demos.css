@@ -1,0 +1,55 @@
+/* Styles for the shared demo components (app/components/demos). Imported by the
+   demos themselves so any page that uses one gets them. Theme-safe: only CSS vars. */
+html[data-theme="dark"], html:not([data-theme]) {
+  --alloc-1: #feef9c;
+  --alloc-2: #e3b84a;
+  --alloc-3: #9c7418;
+  --demo-track: rgba(var(--fg-rgb), 0.1);
+}
+html[data-theme="light"] {
+  --alloc-1: #c3a346;
+  --alloc-2: #9c7418;
+  --alloc-3: #63510c;
+  --demo-track: rgba(var(--fg-rgb), 0.12);
+}
+
+/* Particle stream: dots travel from the chosen coin to the donut (positions are set per click). */
+@keyframes demoStream {
+  from { transform: translate(var(--sx), var(--sy)) scale(0.7); opacity: 0; }
+  15% { opacity: 1; }
+  to { transform: translate(var(--ex), var(--ey)) scale(0.3); opacity: 0; }
+}
+.demo-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #feef9c;
+  box-shadow: 0 0 14px 4px rgba(254, 239, 156, 0.6);
+  opacity: 0;
+  animation: demoStream 0.9s var(--ease) both;
+}
+.demo-coin-drop { opacity: 0; animation: coinDrop 1.2s var(--ease) both; }
+.demo-confetti { position: absolute; top: 0; width: 8px; height: 14px; border-radius: 2px; opacity: 0; animation: confettiFall 2s var(--ease) both; }
+.demo-scan { animation: scanLine 2.6s ease-in-out infinite; }
+
+/* The card front/back flip. */
+.demo-card3d { transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.7s var(--ease); }
+.demo-card3d[data-drag] { transition: none; }
+.demo-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+/* Phone mock-ups stay dark in both themes. */
+.demo-phone {
+  --fg-rgb: 255, 255, 255;
+  --ink: #ffffff;
+  --gold-text: #feef9c;
+  --panel-rgb: 14, 12, 18;
+  --bg-rgb: 7, 6, 10;
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-dot, .demo-coin-drop, .demo-confetti, .demo-scan, .demo-card3d { animation: none !important; transition: none !important; }
+}
