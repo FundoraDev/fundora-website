@@ -37,7 +37,7 @@ export default function PageTransition() {
       pending.current = true;
       gsap.set(el.current, { visibility: "visible", yPercent: 100 });
       gsap.to(el.current, { yPercent: 0, duration: 0.5, ease: "power3.inOut", onComplete: () => router.push(url.pathname + url.search + url.hash) });
-      gsap.fromTo(coin.current, { rotateY: 0 }, { rotateY: 360, duration: 0.8, ease: "power2.inOut" });
+      gsap.fromTo(coin.current, { rotate: 0, scale: 0.85 }, { rotate: 360, scale: 1, duration: 0.8, ease: "power2.inOut" });
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
@@ -45,7 +45,7 @@ export default function PageTransition() {
 
   return (
     <div ref={el} aria-hidden className="pointer-events-none fixed inset-0 z-[200] grid place-items-center" style={{ background: "linear-gradient(160deg,#feef9c,#e3c25e 55%,#c3a346)", visibility: "hidden" }}>
-      <div ref={coin} style={{ perspective: 600 }}>
+      <div ref={coin}>
         <CoinMedallion size={96} />
       </div>
     </div>

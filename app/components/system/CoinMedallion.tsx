@@ -1,8 +1,19 @@
 import Image from "next/image";
 
-/** The Fundora coin: calm-strategy.avif in a round gold medallion (the source
- *  image is cropped on its left edge, so it is positioned to hide that). */
+// The source (calm-strategy.avif) is a tall, tilted coin cut off on its left
+// edge. We zoom into the coin face so the cut falls outside the circle: the image
+// is drawn ZOOM times the medallion wide, with the "f." glyph (FACE_X/FACE_Y, as
+// fractions of the image) placed at the centre of the circle.
+const ZOOM = 2;
+const ASPECT = 2 / 3; // image width / height
+const FACE_X = 0.25;
+const FACE_Y = 0.45;
+
+/** The Fundora coin as a round gold medallion. The single coin component for the
+ *  whole site: a square box, 50% radius, overflow hidden, an even gold ring. */
 export default function CoinMedallion({ size = 64, className = "" }: { size?: number; className?: string }) {
+  const w = size * ZOOM;
+  const h = w / ASPECT;
   return (
     <span
       aria-hidden
@@ -10,11 +21,13 @@ export default function CoinMedallion({ size = 64, className = "" }: { size?: nu
       style={{
         width: size,
         height: size,
-        background: "radial-gradient(circle at 30% 25%, #feef9c, #c3a346 70%)",
-        boxShadow: "0 0 0 2px #e3c25e, 0 10px 30px -8px rgba(195,163,70,.7)",
+        background: "radial-gradient(circle at 35% 30%, #c3a346, #6a5410 80%)",
+        boxShadow: "0 0 0 2px #E3C25E, 0 10px 26px -8px rgba(0,0,0,.6), 0 0 22px rgba(254,239,156,.28)",
       }}
     >
-      <Image src="/images/calm-strategy.avif" alt="" fill sizes={`${size}px`} className="object-cover" style={{ objectPosition: "72% 50%" }} />
+      <span className="absolute block" style={{ width: w, height: h, left: size / 2 - FACE_X * w, top: size / 2 - FACE_Y * h }}>
+        <Image src="/images/calm-strategy.avif" alt="" fill sizes={`${Math.ceil(w * 2)}px`} className="object-cover" />
+      </span>
     </span>
   );
 }

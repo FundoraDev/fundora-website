@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // The dev badge sat on top of the floating wallet during review.
+  devIndicators: false,
 };
 
 export default nextConfig;

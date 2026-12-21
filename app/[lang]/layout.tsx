@@ -12,17 +12,14 @@ import { getDictionary, getMotionCopy } from "@/i18n/get-dictionary";
 import { resolveLocale, type LangParams } from "@/i18n/page";
 import { localizePath } from "@/i18n/config";
 import { themeInitScript } from "@/lib/theme";
-import StoreHydrator from "../components/chrome/StoreHydrator";
-import AmbientLayer from "../components/chrome/AmbientLayer";
-import WalletDock from "../components/chrome/WalletDock";
-import Guide from "../components/chrome/Guide";
-import FloatingCTA from "../components/chrome/FloatingCTA";
-import PageTransition from "../components/chrome/PageTransition";
+import { FxAfterLoader, FxBeforeLoader } from "../components/chrome/FxLoader";
 
 // The interactive experience ships page by page. Until every page is rebuilt,
 // the new shell (ambient layer, demo wallet, guide, curtain) is opt-in at build
 // time so live pages are unchanged. Set NEXT_PUBLIC_FX=1 to enable.
 const FX = process.env.NEXT_PUBLIC_FX === "1";
+// The shell's JavaScript is gated inside FxLoader (a client module, where the flag is
+// inlined and dead code is removed), so a flag-off build ships none of it.
 
 const aileron = localFont({
   src: [
@@ -96,26 +93,14 @@ export default async function RootLayout({ children, params }: LangParams & { ch
     <html lang={lang} suppressHydrationWarning>
       <head>{FX && <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />}</head>
       <body className={`${aileron.variable} ${satoshi.variable} antialiased`}>
-        {motion && (
-          <>
-            <StoreHydrator />
-            <AmbientLayer />
-            <PageTransition />
-          </>
-        )}
+        {motion && <FxBeforeLoader />}
         <LocaleProvider value={{ lang, notFound: dict.notFound }}>
           <AppDownloadProvider labels={dict.appDownload}>
             <Navbar lang={lang} labels={{ ...dict.nav, logIn: dict.common.logIn, getTheApp: dict.common.getTheApp }} />
-            <div className="pt-[68px]">{children}</div>
+            <div className={motion ? "pt-[68px] fx-footer-gap" : "pt-[68px]"}>{children}</div>
             <Footer lang={lang} dict={dict} />
             <AppBanner labels={dict.appDownload} />
-            {motion && (
-              <>
-                <Guide copy={motion.chrome} />
-                <WalletDock copy={motion.demo} lang={lang} />
-                <FloatingCTA href={localizePath(lang, "/contact-us")} label={motion.chrome.bookConsultation} />
-              </>
-            )}
+            {motion && <FxAfterLoader copy={motion} lang={lang} bookHref={localizePath(lang, "/contact-us")} />}
           </AppDownloadProvider>
         </LocaleProvider>
       </body>

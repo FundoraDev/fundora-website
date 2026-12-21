@@ -15,11 +15,23 @@
   --gold-3: #9c7418;
   --gold-4: #63510c;
   --section-y: 72px;
+  /* Floating chrome layout: every floating element is positioned from these. */
+  --float-gap: 16px;
+  --guide-size: 40px;
+  --dock-h: 48px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
   --page-w: 1200px;
 }
 @media (min-width: 760px) {
   :root {
     --section-y: 120px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --guide-size: 56px;
   }
 }
 
@@ -131,4 +143,39 @@ html.theme-fade *::after {
 }
 .btn-gold:active {
   transform: scale(0.97);
+}
+
+/* Floating chrome glass: opaque enough to read over any photo (WCAG AA), with a
+   solid fallback when backdrop-filter is unsupported. */
+html[data-theme="dark"], html:not([data-theme]) {
+  --float-bg: rgba(10, 10, 10, 0.78);
+  --float-solid: #151412;
+  --float-ink: #ffffff;
+  --float-muted: rgba(255, 255, 255, 0.72);
+}
+html[data-theme="light"] {
+  --float-bg: rgba(255, 255, 255, 0.86);
+  --float-solid: #fffdf8;
+  --float-ink: #14110a;
+  --float-muted: rgba(24, 18, 6, 0.72);
+}
+.glass-float {
+  background: var(--float-bg);
+  color: var(--float-ink);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  backdrop-filter: blur(22px) saturate(1.6);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 18px 44px -14px var(--glass-shadow);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-float {
+    background: var(--float-solid);
+  }
+}
+/* Space before the footer so the dock never sits on its call to action. */
+.fx-footer-gap {
+  padding-bottom: calc(var(--dock-h) + 2 * var(--float-gap));
+}
+body[data-menu-open] .fx-lights {
+  display: none;
 }
