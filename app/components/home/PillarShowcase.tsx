@@ -97,7 +97,7 @@ export default function PillarShowcase({ pillars, copy }: { pillars: Pillar[]; c
       onFocus={() => setFocus(true)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocus(false)}
     >
-      <div ref={row} role="tablist" aria-label={copy.tablist} onKeyDown={onKey} className="hm-snap -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pt-2 pb-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
+      <div ref={row} role="tablist" aria-label={copy.tablist} onKeyDown={onKey} className="hm-snap relative -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pt-2 pb-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
         {pillars.map((t, i) => {
           const on = i === active;
           return (
@@ -111,7 +111,7 @@ export default function PillarShowcase({ pillars, copy }: { pillars: Pillar[]; c
               aria-controls={`${uid}-panel`}
               tabIndex={on ? 0 : -1}
               onClick={() => go(i, true)}
-              className="glass relative min-w-[78%] shrink-0 snap-center overflow-hidden rounded-3xl px-6 pt-[22px] pb-7 text-left text-[var(--ink)] transition-[transform,border-color,background-color,box-shadow] duration-[450ms] [transition-timing-function:var(--pop)] active:scale-[.98] sm:min-w-0"
+              className="glass relative w-[78%] shrink-0 snap-center overflow-hidden rounded-3xl px-6 pt-[22px] pb-7 text-left text-[var(--ink)] transition-[transform,border-color,background-color,box-shadow] duration-[450ms] [transition-timing-function:var(--pop)] active:scale-[.98] sm:w-auto"
               style={{ borderColor: on ? "var(--hm-sel-line)" : undefined, backgroundColor: on ? "var(--hm-sel-bg)" : undefined, transform: on ? "translateY(-6px)" : undefined, boxShadow: on ? "0 26px 50px -24px rgba(227,194,94,.55)" : undefined }}
             >
               <span className="flex items-center gap-3">
