@@ -196,6 +196,11 @@ export default function FloatingLayer({ copy, lang, bookHref, season }: { copy: 
   }, [bubble, quiet]);
 
   const dockOpen = pinned || flash;
+  // Opening or closing the wallet card moves the row the bubble is anchored to, and the bubble's own check above
+  // only runs on scroll, resize and a new line: ask it to look again, or it can end up over a heading.
+  useLayoutEffect(() => {
+    dispatchEvent(new Event("resize"));
+  }, [dockOpen]);
   // A layout effect, declared before the placement effect below: layout effects run in order, so the
   // placement code sees the NEW value. (As a passive effect it ran after, saw a stale "false", and a card
   // the visitor had just opened was hidden instead of falling back to a modal.)
