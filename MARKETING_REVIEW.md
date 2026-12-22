@@ -25,7 +25,7 @@ Guide line for each page (shown after the hero scrolls away; chapters will add t
 - Legal pages: "Use the contents list to jump to a section."
 - Anything else: "Tap anything that glows to try it."
 
-QA page only (`/fx-lab`, never public): its guide lines, and the three value sentences, which are the brief's own wording for Home.
+QA page only (`/fx-lab`, a 404 unless the server is started with `FX_LAB=1`; never public): its guide lines, and the three value sentences, which are the brief's own wording for Home.
 
 Earlier Phase 1 strings (still in use):
 - Demo badge: "Demo money · illustrative only"
@@ -55,3 +55,5 @@ Greetings the guide says once per visit while the admin has a season on (English
 - Democracy Day: "Happy Democracy Day from Fundora." / Independence Day: "Happy Independence Day, Nigeria."
 - Christmas: "Merry Christmas from all of us at Fundora."
 Also: the loading badge's screen-reader label "Loading". The admin screen's own wording (season names and "usually" timing hints) is in the admin repo's PR.
+
+- Christmas mode adds falling snow over the whole site (no new copy). It follows the admin season exactly like the lights.

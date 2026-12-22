@@ -254,3 +254,7 @@ html[data-theme="dark"], html:not([data-theme]) {
   --stage-chip-ink: #fff;
   --stage-chip-line: rgba(254, 239, 156, 0.35);
 }
+
+/* Christmas snow fades in when the admin switches the season on. */
+.fx-snow { animation: fx-snow-in 1.6s ease-out both; }
+@keyframes fx-snow-in { from { opacity: 0; } to { opacity: 1; } }
