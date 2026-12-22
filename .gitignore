@@ -33,6 +33,9 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 !.env.example
+# Public, non-secret build settings for production builds (the interactive site on, and where its festive season is read).
+# Variables set in the hosting project override this file, which is how staging points at its own admin.
+!.env.production
 
 # vercel
 .vercel
