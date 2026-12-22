@@ -16,6 +16,7 @@ for (const scheme of ["dark", "light"] as const) {
         const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme });
         const page = await ctx.newPage();
         await page.goto(c.path);
+        await page.addStyleTag({ content: ".fx-snow{display:none!important}" }); // Christmas snow would put flakes in the pixels we read
         await expect(page.locator("[data-float] button[aria-expanded]").first()).toBeVisible();
         await page.waitForTimeout(800);
         const bottom = await page.evaluate(() => { const r = document.querySelector("[data-fx-hero]")!.getBoundingClientRect(); return r.bottom + scrollY; });
