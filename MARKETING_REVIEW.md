@@ -55,3 +55,5 @@ Greetings the guide says once per visit while the admin has a season on (English
 - Democracy Day: "Happy Democracy Day from Fundora." / Independence Day: "Happy Independence Day, Nigeria."
 - Christmas: "Merry Christmas from all of us at Fundora."
 Also: the loading badge's screen-reader label "Loading". The admin screen's own wording (season names and "usually" timing hints) is in the admin repo's PR.
+
+- Christmas mode adds falling snow over the whole site (no new copy). It follows the admin season exactly like the lights.
