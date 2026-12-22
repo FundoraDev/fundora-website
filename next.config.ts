@@ -22,6 +22,9 @@ function fxPages(): string[] {
 const LOCALES = "en|en-GB|es|fr|de";
 
 const nextConfig: NextConfig = {
+  // The festive endpoint is read by a server route. Inline the value resolved at build time (hosting-project variable, or
+  // .env.production) so the running server never depends on whether the host also exposes .env files at runtime.
+  env: { FESTIVE_API_URL: process.env.FESTIVE_API_URL ?? "" },
   // The dev badge sat on top of the floating wallet during review.
   devIndicators: false,
   // Inline the page's CSS so it does not block first paint (Lighthouse: ~450ms). Only for the
