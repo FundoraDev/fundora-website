@@ -14,6 +14,7 @@ import { IoClose } from "react-icons/io5";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { localizePath } from "@/i18n/config";
 import { APP_STORES, type DownloadPlacement } from "./appStores";
+import { WEBAPP_URL } from "./webApp";
 import { useLocale } from "./LocaleContext";
 import StoreBadge from "./StoreBadge";
 
@@ -156,7 +157,7 @@ function AppDownloadModal({
           ))}
         </ul>
 
-        {/* Someone on a computer can't install the app there: let them carry it to their phone. */}
+        {/* Someone on a computer can use the web app there, or carry the Android app to their phone. */}
         <div className="mt-6 hidden items-center gap-4 border-t border-[#E6E8F0] pt-6 lg:flex">
           <Image
             src="/images/app-download-qr.svg"
@@ -168,7 +169,7 @@ function AppDownloadModal({
           />
           <p className="text-[14px] text-[#696F8C]">
             <span className="block font-semibold text-black">{labels.qrTitle}</span>
-            {labels.qrBody}
+            {WEBAPP_URL ? labels.qrBodyWeb : labels.qrBody}
           </p>
         </div>
       </div>

@@ -49,14 +49,14 @@ const faq = {
         {
           q: "How do I open an account?",
           a: [
-            "Download the Fundora app and complete the onboarding process. You may be asked for personal identification details, contact information and verification documents, and financial information where required.",
+            "Get the Fundora app on your phone, or use the web app in your browser, and complete the onboarding process. You may be asked for personal identification details, contact information and verification documents, and financial information where required.",
             "Fundora verifies this information through approved verification providers, so please make sure everything you provide is accurate.",
           ],
         },
         {
-          q: "Is the Fundora app available on iPhone?",
+          q: "Can I use Fundora on iPhone or on a computer?",
           a: [
-            "The Android app is available now on **Google Play**. The iPhone app is coming soon to the App Store. You can find both on our [download page](/download).",
+            "The Android app is available now on **Google Play**, and the iPhone app is coming soon to the App Store. Fundora also comes as a web app that runs in the browser on any computer or phone. Our [download page](/download) shows what's available today.",
           ],
         },
         {
@@ -81,7 +81,7 @@ const faq = {
         {
           q: "What can I invest in?",
           a: [
-            "Through the app you can access US stocks, Nigerian stocks, Treasury Bills, Naira savings, fixed-return products and managed portfolios, as well as mutual funds and alternative investments. See our [Invest page](/invest) for more.",
+            "Through the app you can access US stocks, Nigerian stocks, Treasury Bills, Naira savings, fixed-return products and managed portfolios, as well as alternative investments. See our [Invest page](/invest) for more.",
           ],
         },
         {
@@ -171,7 +171,7 @@ const faq = {
         {
           q: "How do I delete my account?",
           a: [
-            "You can delete your account in the Fundora app under **Settings → Delete Account**. Please withdraw your wallet balance and exit your investments first, because deletion is immediate and can't be undone.",
+            "You can delete your account in the Fundora app or the web app under **Settings → Delete Account**. Please withdraw your wallet balance and exit your investments first, because deletion is immediate and can't be undone.",
             "Our Privacy Policy explains [each step and what happens to your data](/privacy#account-deletion).",
           ],
         },

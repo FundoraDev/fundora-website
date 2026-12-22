@@ -22,7 +22,11 @@ export default function LanguageSwitcher({ lang, labels, variant }: LanguageSwit
   const [isOpen, setIsOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const listId = useId();
+  const generatedId = useId();
+  // The interactive nav is loaded through a dynamic wrapper, and there useId() differs between the server render and the
+  // browser's first render (a hydration warning in development). A fixed id per variant avoids it and stays unique
+  // (the nav has one "dropdown" and one "list"). The legacy site keeps useId, so its HTML is unchanged.
+  const listId = process.env.NEXT_PUBLIC_FX === "1" ? `language-list-${variant}` : generatedId;
   const current = localeNames[lang];
   const buttonLabel = format(labels.changeLanguage, { language: current.label });
 
@@ -82,7 +86,9 @@ export default function LanguageSwitcher({ lang, labels, variant }: LanguageSwit
         onClick={() => setIsOpen((open) => !open)}
         aria-expanded={isOpen}
         aria-controls={listId}
-        aria-label={buttonLabel}
+        // WCAG 2.5.3: the visible text ("US") must be a whole word in the accessible name, so the
+        // interactive shell leads with it. Flag-off (legacy) output is unchanged.
+        aria-label={process.env.NEXT_PUBLIC_FX === "1" && variant === "dropdown" ? `${current.short}. ${buttonLabel}` : buttonLabel}
         className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-lg transition-colors hover:text-gray-300 focus-visible:outline-2 focus-visible:outline-[#C3A346] ${
           variant === "dropdown" ? "px-2" : "w-full px-1"
         }`}

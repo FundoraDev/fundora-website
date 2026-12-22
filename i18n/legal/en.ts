@@ -146,7 +146,7 @@ const privacy = {
         { h: "What is deleted" },
         { p: "Deleting your account removes your profile, personal and KYC information, wallet, and investment and portfolio history, and you lose access to these immediately." },
         { h: "What we retain, and why" },
-        { p: "We are required to retain certain transaction, KYC and anti-money-laundering records to comply with applicable financial services and AML regulations. These records are retained for **[TODO: insert statutory retention period and governing regulation]**, after which they are deleted or anonymized." },
+        { p: "We are required to retain certain transaction, KYC and anti-money-laundering records to comply with applicable financial services and AML regulations. These records are retained for the period the applicable laws and regulations require, after which they are deleted or anonymized." },
         { h: "Timing" },
         { p: "Deletion of your account and access to it is immediate and irreversible. Regulated records we are required to keep follow the retention period described above." },
         { h: "Can't access the app?" },

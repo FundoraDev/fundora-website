@@ -13,8 +13,8 @@ const fr: Dictionary = {
     insurance: { title: "Assurance | Fundora", description: "Une protection d’exception, en toute confiance." },
     programs: { title: "Programmes | Fundora", description: "Découvrez nos programmes et trouvez celui qui vous convient." },
     download: {
-      title: "Télécharger l’application | Fundora",
-      description: "Téléchargez l’application Fundora pour ouvrir votre compte, investir et gérer vos assurances depuis votre téléphone.",
+      title: "Obtenir l’application | Fundora",
+      description: "Utilisez Fundora sur Android, iPhone ou le web pour ouvrir votre compte, investir et gérer vos assurances.",
     },
     contact: { title: "Contact | Fundora", description: "Contactez-nous pour en savoir plus." },
     faq: { title: "Questions fréquentes | Fundora", description: "Les réponses aux questions courantes sur Fundora, l’application, l’investissement, l’assurance, nos programmes et la sécurité de votre compte." },
@@ -53,7 +53,6 @@ const fr: Dictionary = {
     followUs: "Suivez-nous sur",
     productTitle: "Produits",
     product: {
-      mutualFunds: "Fonds communs de placement",
       stocks: "Actions",
       fixedIncome: "Revenu fixe",
       alternatives: "Investissements alternatifs",
@@ -87,11 +86,12 @@ const fr: Dictionary = {
 
   appDownload: {
     title: "Téléchargez l’application Fundora",
-    description: "Ouvrez votre compte, investissez et gérez vos assurances, le tout depuis votre téléphone.",
+    description: "Ouvrez votre compte, investissez et gérez vos assurances depuis votre téléphone ou votre navigateur.",
     close: "Fermer",
     qrAlt: "Code QR menant à l’application Fundora sur Google Play",
     qrTitle: "Vous êtes sur ordinateur ?",
     qrBody: "Scannez ce code avec l’appareil photo de votre téléphone Android pour obtenir l’application sur Google Play.",
+    qrBodyWeb: "Utilisez l’application web ici même, ou scannez ce code avec l’appareil photo de votre téléphone Android pour obtenir l’application sur Google Play.",
     googlePlayEyebrow: "Disponible sur",
     appStoreEyebrow: "Télécharger dans l’",
     available: "Disponible",
@@ -100,10 +100,18 @@ const fr: Dictionary = {
     unavailable: "L’application {platform} n’est pas encore disponible au téléchargement.",
     unavailableSr: "l’application {platform} n’est pas encore disponible au téléchargement",
     linkSr: "application {platform}, s’ouvre dans un nouvel onglet",
+    webEyebrow: "Utilisez-la dans votre",
+    webName: "Navigateur web",
+    webApp: "Application web",
+    webUnavailable: "L’application web n’est pas encore disponible.",
+    webUnavailableSr: "l’application web n’est pas encore disponible",
+    webLinkSr: "application web Fundora",
     bannerLabel: "Téléchargez l’application Fundora",
     bannerSubtitle: "Investissez et assurez-vous depuis votre téléphone",
     bannerCta: "Télécharger",
     bannerCtaSr: "sur {store}, s’ouvre dans un nouvel onglet",
+    bannerWebCta: "Ouvrir",
+    bannerWebCtaSr: "l’application web Fundora",
     bannerDismiss: "Fermer la bannière de l’application",
   },
 
@@ -127,7 +135,7 @@ const fr: Dictionary = {
       {
         title: "Investir",
         description: "Faites fructifier votre capital grâce à des solutions d’investissement structurées et fondées sur la recherche.",
-        items: ["Fonds communs de placement", "Actions et titres à revenu fixe", "Investissements alternatifs"],
+        items: ["Actions et titres à revenu fixe", "Investissements alternatifs"],
         cta: "Découvrir l’investissement",
         imageAlt: "Une courbe d’investissement verte en hausse",
       },
@@ -328,14 +336,14 @@ const fr: Dictionary = {
   },
 
   download: {
-    title: "Votre patrimoine, dans votre poche.",
-    body: "Téléchargez l’application Fundora pour ouvrir votre compte, investir et gérer vos assurances depuis votre téléphone.",
+    title: "Votre patrimoine, où que vous soyez.",
+    body: "Utilisez Fundora sur Android, iPhone ou le web pour ouvrir votre compte, investir et gérer vos assurances.",
     highlights: [
-      "Investissez dans des fonds, des actions et des titres à revenu fixe",
+      "Investissez dans des actions et des titres à revenu fixe",
       "Souscrivez et gérez vos assurances",
       "Suivez tout votre portefeuille au même endroit",
     ],
-    chooseStore: "Choisissez votre boutique",
+    chooseStore: "Choisissez où utiliser Fundora",
   },
 
   contact: {
@@ -344,7 +352,7 @@ const fr: Dictionary = {
     consultTitle: "Parler à un conseiller",
     consultBody: "Réservez une consultation de 30 minutes au moment qui vous convient.",
     appTitle: "Commencez dans l’application",
-    appBody: "Ouvrez votre compte, investissez et gérez vos assurances depuis votre téléphone.",
+    appBody: "Ouvrez votre compte, investissez et gérez vos assurances depuis votre téléphone ou le web.",
     directTitle: "Nous joindre directement",
     emailLabel: "E-mail",
     phoneLabel: "Téléphone",

@@ -4,7 +4,7 @@ import { createContext, useContext } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 
-type LocaleContextValue = { lang: Locale; notFound: Dictionary["notFound"] };
+type LocaleContextValue = { lang: Locale; notFound: Dictionary["notFound"]; nav?: Dictionary["nav"] };
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 

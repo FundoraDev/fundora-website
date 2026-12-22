@@ -1,0 +1,256 @@
+/* Fundora design system: tokens, themes, glass. Theme lives on <html data-theme>.
+   Legacy pages keep their own Tailwind colours until they are rebuilt; only
+   components that use these variables follow the theme. */
+:root {
+  --r-sm: 16px;
+  --r: 28px;
+  --r-lg: 40px;
+  --pill: 999px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --pop: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --dur: 0.45s;
+  --gold-0: #feef9c;
+  --gold-1: #e3c25e;
+  --gold-2: #c3a346;
+  --gold-3: #9c7418;
+  --gold-4: #63510c;
+  --section-y: 72px;
+  /* Floating chrome layout: every floating element is positioned from these. */
+  --float-gap: 16px;
+  --guide-size: 40px;
+  --dock-h: 48px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --page-w: 1200px;
+}
+@media (min-width: 760px) {
+  :root {
+    --section-y: 120px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --guide-size: 56px;
+  }
+}
+
+html[data-theme="dark"],
+html:not([data-theme]) {
+  color-scheme: dark;
+  --bg: #07060a;
+  --bg2: #14110d;
+  --bg-rgb: 7, 6, 10;
+  --ink: #ffffff;
+  --gold: #feef9c;
+  --gold-text: #feef9c;
+  --fg-rgb: 255, 255, 255;
+  --panel-rgb: 14, 12, 18;
+  --glass-1: rgba(255, 255, 255, 0.11);
+  --glass-2: rgba(255, 255, 255, 0.035);
+  --glass-border: rgba(254, 239, 156, 0.2);
+  --glass-hi: rgba(255, 255, 255, 0.28);
+  --glass-shadow: rgba(0, 0, 0, 0.8);
+  --nav-bg: rgba(7, 6, 10, 0.72);
+  --heading-gradient: linear-gradient(90deg, #fff6cf, #e8c45a 50%, #c3a346);
+  --image-overlay: linear-gradient(180deg, rgba(7, 6, 10, 0.2), rgba(7, 6, 10, 0.85));
+  --orb-opacity: 0.55;
+  --hero-wash: linear-gradient(transparent, transparent); /* light theme only: see below */
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f2e9;
+  --bg2: #ece5d3;
+  --bg-rgb: 246, 242, 233;
+  --ink: #14110a;
+  --gold: #6b560c;
+  --gold-text: #6b560c; /* never pale gold text on light */
+  --fg-rgb: 24, 18, 6;
+  --panel-rgb: 255, 253, 248;
+  --glass-1: rgba(255, 255, 255, 0.88);
+  --glass-2: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(107, 86, 12, 0.2);
+  --glass-hi: rgba(255, 255, 255, 0.95);
+  --glass-shadow: rgba(90, 66, 10, 0.2);
+  --nav-bg: rgba(246, 242, 233, 0.82);
+  --heading-gradient: linear-gradient(90deg, #9c7418, #6b560c);
+  --image-overlay: linear-gradient(180deg, rgba(246, 242, 233, 0.15), rgba(246, 242, 233, 0.88));
+  --orb-opacity: 0.18;
+  /* Dark photographs sit under dark text in the light theme: wash the text side with the page colour (like the
+     home hero does), and a lighter wash everywhere so a phone, where the text spans the width, stays readable. */
+  --hero-wash: linear-gradient(90deg, rgba(var(--bg-rgb), 0.94) 0%, rgba(var(--bg-rgb), 0.76) 42%, rgba(var(--bg-rgb), 0.28) 80%), linear-gradient(rgba(var(--bg-rgb), 0.38), rgba(var(--bg-rgb), 0.38));
+}
+
+/* The theme fades over .6s, but only when the visitor toggles it (the class is
+   added by ThemeToggle for a moment), never on first paint. */
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition:
+    background-color 0.6s var(--ease),
+    color 0.6s var(--ease),
+    border-color 0.6s var(--ease),
+    box-shadow 0.6s var(--ease) !important;
+}
+
+.glass {
+  background: linear-gradient(140deg, var(--glass-1), var(--glass-2) 45%, var(--glass-1) 140%);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  backdrop-filter: blur(22px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 var(--glass-hi),
+    inset 0 0 24px rgba(255, 255, 255, 0.03),
+    0 24px 60px -18px var(--glass-shadow);
+}
+
+.fx-gold-text {
+  background: var(--heading-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Visible focus on glass in both themes. */
+.fx :focus-visible,
+.glass:focus-visible {
+  outline: 2px solid var(--gold-text);
+  outline-offset: 3px;
+}
+
+.fx-section {
+  padding-block: var(--section-y);
+}
+.fx-wrap {
+  max-width: var(--page-w);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+/* Gold buttons look the same in both themes. */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: var(--pill);
+  font-weight: 700;
+  color: #1a1405;
+  background: linear-gradient(90deg, #feef9c, #e3c25e 55%, #c3a346);
+  box-shadow: 0 8px 28px -10px rgba(195, 163, 70, 0.8);
+  transition: transform var(--dur) var(--pop);
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+}
+.btn-gold:active {
+  transform: scale(0.97);
+}
+
+/* Floating chrome glass: opaque enough to read over any photo (WCAG AA), with a
+   solid fallback when backdrop-filter is unsupported. */
+html[data-theme="dark"], html:not([data-theme]) {
+  --float-bg: rgba(10, 10, 10, 0.78);
+  --float-solid: #151412;
+  --float-ink: #ffffff;
+  --float-muted: rgba(255, 255, 255, 0.72);
+}
+html[data-theme="light"] {
+  --float-bg: rgba(255, 255, 255, 0.86);
+  --float-solid: #fffdf8;
+  --float-ink: #14110a;
+  --float-muted: rgba(24, 18, 6, 0.72);
+}
+.glass-float {
+  background: var(--float-bg);
+  color: var(--float-ink);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  backdrop-filter: blur(22px) saturate(1.6);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 18px 44px -14px var(--glass-shadow);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-float {
+    background: var(--float-solid);
+  }
+}
+/* Space before the footer so the dock never sits on its call to action. */
+.fx-footer-gap {
+  padding-bottom: calc(var(--dock-h) + 2 * var(--float-gap));
+}
+body[data-menu-open] .fx-lights {
+  display: none;
+}
+
+/* Nav: frosted glass that compacts after 80px. Height never changes (the lights and page offset depend on it). */
+.fx-nav {
+  background: rgba(var(--bg-rgb), 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.fx-nav[data-compact] {
+  background: var(--nav-bg);
+  border-bottom-color: var(--glass-border);
+}
+.fx-iconbtn {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  color: var(--gold-text);
+  transition: transform var(--dur) var(--pop);
+}
+.fx-iconbtn:hover { transform: scale(1.06); }
+.fx-iconbtn:active { transform: scale(0.94); }
+.fx-glassbtn { border: 1px solid var(--glass-border); }
+
+/* The legacy "get the app" bar is fixed to the bottom of small screens: lift the
+   floating layer above it so the two never overlap. */
+body:has([data-app-banner]) [data-float] {
+  padding-bottom: calc(var(--float-gap) + var(--safe-b) + 72px) !important;
+}
+@media (min-width: 1024px) {
+  body:has([data-app-banner]) [data-float] { padding-bottom: calc(var(--float-gap) + var(--safe-b)) !important; }
+}
+
+/* The legacy "Coming Soon" store tile is styled for the old gold footer (dark text on a
+   light translucent fill); on the theme-following footer it follows the theme instead. */
+.fx-store > div {
+  color: var(--ink);
+  background: rgba(var(--fg-rgb), 0.08);
+  border-color: var(--glass-border);
+}
+.fx-store > div span.text-\[\#63510C\] {
+  color: var(--gold-text);
+}
+
+/* Art with a light-theme twin (ThemedImage): show only the one for the current theme. */
+html[data-theme="light"] .fx-theme-dk { display: none !important; }
+html:not([data-theme="light"]) .fx-theme-lt { display: none !important; }
+
+/* Art that dims until the visitor has switched things on: --b/--s are brightness and saturation. On the light
+   ground the dim stays gentle (an ivory picture at 55% brightness would turn muddy brown). */
+.fx-art-fx { filter: brightness(var(--b, 1)) saturate(var(--s, 1)); }
+html[data-theme="light"] .fx-art-fx { filter: brightness(calc(0.86 + var(--b, 1) * 0.14)) saturate(var(--s, 1)); }
+html[data-theme="light"] {
+  --stage-bg: #f4ecd7;
+  --stage-fade: linear-gradient(180deg, rgba(246, 242, 233, 0) 45%, rgba(246, 242, 233, 0.9));
+  --stage-num: rgba(107, 86, 12, 0.75);
+  --stage-chip-bg: rgba(255, 253, 248, 0.85);
+  --stage-chip-ink: #14110a;
+  --stage-chip-line: rgba(107, 86, 12, 0.35);
+}
+html[data-theme="dark"], html:not([data-theme]) {
+  --stage-bg: #0a0a0a;
+  --stage-fade: linear-gradient(180deg, rgba(10, 10, 10, 0) 45%, rgba(10, 10, 10, 0.78));
+  --stage-num: rgba(254, 239, 156, 0.7);
+  --stage-chip-bg: rgba(10, 10, 10, 0.6);
+  --stage-chip-ink: #fff;
+  --stage-chip-line: rgba(254, 239, 156, 0.35);
+}

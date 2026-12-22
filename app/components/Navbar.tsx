@@ -8,6 +8,7 @@ import { localizePath, stripLocale, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { AppDownloadButton } from "./AppDownload";
 import LanguageSwitcher from "./LanguageSwitcher";
+import { WEBAPP_SIGN_IN_URL } from "./webApp";
 
 type NavbarProps = {
   lang: Locale;
@@ -20,6 +21,22 @@ const activeGradient = {
   WebkitTextFillColor: "transparent",
   backgroundClip: "text",
 } as const;
+
+// Log in opens the web app's sign-in page. Without a web app address it opens the app download modal instead.
+function LogInLink({ className, onClick, children }: { className: string; onClick?: () => void; children: React.ReactNode }) {
+  if (!WEBAPP_SIGN_IN_URL) {
+    return (
+      <AppDownloadButton placement="navbar" onClick={onClick} className={className}>
+        {children}
+      </AppDownloadButton>
+    );
+  }
+  return (
+    <a href={WEBAPP_SIGN_IN_URL} onClick={onClick} className={`inline-flex items-center justify-center ${className}`}>
+      {children}
+    </a>
+  );
+}
 
 export default function Navbar({ lang, labels }: NavbarProps) {
   const pathname = stripLocale(usePathname() ?? "/");
@@ -79,14 +96,11 @@ export default function Navbar({ lang, labels }: NavbarProps) {
 
         <div className="hidden items-center gap-2.5 lg:flex">
           <LanguageSwitcher lang={lang} labels={labels} variant="dropdown" />
-          <AppDownloadButton
-            placement="navbar"
-            className="min-h-10 rounded-full border border-yellow-500 bg-black px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-gray-900"
-          >
+          <LogInLink className="min-h-10 rounded-full border border-yellow-500 bg-black px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-gray-900">
             <span className="inline-block bg-gradient-to-r from-[#C3A346] via-[#FEEF9C] to-[#C7AB4F] bg-clip-text text-transparent">
               {labels.logIn}
             </span>
-          </AppDownloadButton>
+          </LogInLink>
           <AppDownloadButton
             placement="navbar"
             className="min-h-10 rounded-full border border-black bg-white px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-gray-100"
@@ -150,13 +164,12 @@ export default function Navbar({ lang, labels }: NavbarProps) {
           </div>
 
           <div className="flex flex-col gap-3">
-            <AppDownloadButton
-              placement="navbar"
+            <LogInLink
               onClick={closeMenu}
               className="min-h-12 rounded-full bg-gradient-to-r from-[#C3A346] via-[#FEEF9C] to-[#C7AB4F] px-4 py-3 text-center text-[15px] font-semibold text-black"
             >
               {labels.logIn}
-            </AppDownloadButton>
+            </LogInLink>
             <AppDownloadButton
               placement="navbar"
               onClick={closeMenu}

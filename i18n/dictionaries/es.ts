@@ -11,8 +11,8 @@ const es: Dictionary = {
     insurance: { title: "Seguros | Fundora", description: "Protección superior, ofrecida con confianza." },
     programs: { title: "Programas | Fundora", description: "Explore nuestros programas y encuentre el adecuado para usted." },
     download: {
-      title: "Descargar la app | Fundora",
-      description: "Descargue la app de Fundora para abrir su cuenta, invertir y gestionar sus seguros desde el móvil.",
+      title: "Obtener la app | Fundora",
+      description: "Use Fundora en Android, iPhone o la web para abrir su cuenta, invertir y gestionar sus seguros.",
     },
     contact: { title: "Contacto | Fundora", description: "Contáctenos para obtener más información." },
     faq: { title: "Preguntas frecuentes | Fundora", description: "Respuestas a las preguntas más habituales sobre Fundora, la app, la inversión, los seguros, nuestros programas y la seguridad de su cuenta." },
@@ -51,7 +51,6 @@ const es: Dictionary = {
     followUs: "Síganos en",
     productTitle: "Productos",
     product: {
-      mutualFunds: "Fondos de inversión",
       stocks: "Acciones",
       fixedIncome: "Renta fija",
       alternatives: "Inversiones alternativas",
@@ -85,11 +84,12 @@ const es: Dictionary = {
 
   appDownload: {
     title: "Descargue la app de Fundora",
-    description: "Abra su cuenta, invierta y gestione sus seguros, todo desde su móvil.",
+    description: "Abra su cuenta, invierta y gestione sus seguros desde su móvil o su navegador.",
     close: "Cerrar",
     qrAlt: "Código QR que enlaza con la app de Fundora en Google Play",
     qrTitle: "¿Está en su ordenador?",
     qrBody: "Escanee el código con la cámara de su móvil Android para descargar la app en Google Play.",
+    qrBodyWeb: "Use la app web aquí mismo, o escanee el código con la cámara de su móvil Android para descargar la app en Google Play.",
     googlePlayEyebrow: "Disponible en",
     appStoreEyebrow: "Descárgala en",
     available: "Disponible",
@@ -98,10 +98,18 @@ const es: Dictionary = {
     unavailable: "La app para {platform} aún no está disponible para descargar.",
     unavailableSr: "la app para {platform} aún no está disponible para descargar",
     linkSr: "app para {platform}, se abre en una pestaña nueva",
+    webEyebrow: "Úsela en su",
+    webName: "Navegador web",
+    webApp: "App web",
+    webUnavailable: "La app web aún no está disponible.",
+    webUnavailableSr: "la app web aún no está disponible",
+    webLinkSr: "app web de Fundora",
     bannerLabel: "Descargue la app de Fundora",
     bannerSubtitle: "Invierta y asegúrese desde su móvil",
     bannerCta: "Descargar",
     bannerCtaSr: "en {store}, se abre en una pestaña nueva",
+    bannerWebCta: "Abrir",
+    bannerWebCtaSr: "la app web de Fundora",
     bannerDismiss: "Cerrar el aviso de la app",
   },
 
@@ -125,7 +133,7 @@ const es: Dictionary = {
       {
         title: "Invertir",
         description: "Haga crecer su capital con soluciones de inversión estructuradas y basadas en el análisis.",
-        items: ["Fondos de inversión", "Acciones e instrumentos de renta fija", "Inversiones alternativas"],
+        items: ["Acciones e instrumentos de renta fija", "Inversiones alternativas"],
         cta: "Explorar inversiones",
         imageAlt: "Un gráfico de inversión verde en ascenso",
       },
@@ -326,14 +334,14 @@ const es: Dictionary = {
   },
 
   download: {
-    title: "Su patrimonio, en su bolsillo.",
-    body: "Descargue la app de Fundora para abrir su cuenta, invertir y gestionar sus seguros desde el móvil.",
+    title: "Su patrimonio, dondequiera que esté.",
+    body: "Use Fundora en Android, iPhone o la web para abrir su cuenta, invertir y gestionar sus seguros.",
     highlights: [
-      "Invierta en fondos, acciones y renta fija",
+      "Invierta en acciones y renta fija",
       "Contrate y gestione sus seguros",
       "Siga toda su cartera en un solo lugar",
     ],
-    chooseStore: "Elija su tienda",
+    chooseStore: "Elija dónde usar Fundora",
   },
 
   contact: {
@@ -342,7 +350,7 @@ const es: Dictionary = {
     consultTitle: "Hable con un asesor",
     consultBody: "Reserve una consulta de 30 minutos en el horario que mejor le convenga.",
     appTitle: "Empiece en la app",
-    appBody: "Abra su cuenta, invierta y gestione sus seguros desde el móvil.",
+    appBody: "Abra su cuenta, invierta y gestione sus seguros desde el móvil o la web.",
     directTitle: "Contacte directamente con nosotros",
     emailLabel: "Correo electrónico",
     phoneLabel: "Teléfono",

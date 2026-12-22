@@ -8,8 +8,19 @@ import AppBanner from "../components/AppBanner";
 import { APP_STORE_ID } from "../components/appStores";
 import { LocaleProvider } from "../components/LocaleContext";
 import { locales, SITE_URL } from "@/i18n/config";
-import { getDictionary } from "@/i18n/get-dictionary";
+import { getDictionary, getMotionCopy } from "@/i18n/get-dictionary";
 import { resolveLocale, type LangParams } from "@/i18n/page";
+import { themeInitScript } from "@/lib/theme";
+import { FxAfterLoader, FxBeforeLoader } from "../components/chrome/FxLoader";
+import { FxFooterLoader, FxNavLoader } from "../components/chrome/FxChromeLoader";
+import { CALENDLY_URL } from "../components/ui";
+
+// The interactive experience ships page by page. Until every page is rebuilt,
+// the new shell (ambient layer, demo wallet, guide, curtain) is opt-in at build
+// time so live pages are unchanged. Set NEXT_PUBLIC_FX=1 to enable.
+const FX = process.env.NEXT_PUBLIC_FX === "1";
+// The shell's JavaScript is gated inside FxLoader (a client module, where the flag is
+// inlined and dead code is removed), so a flag-off build ships none of it.
 
 const aileron = localFont({
   src: [
@@ -77,16 +88,30 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 export default async function RootLayout({ children, params }: LangParams & { children: React.ReactNode }) {
   const lang = await resolveLocale(params);
   const dict = await getDictionary(lang);
+  const motion = FX ? await getMotionCopy(lang) : null;
 
   return (
-    <html lang={lang}>
-      <body className={`${aileron.variable} ${satoshi.variable} antialiased`}>
-        <LocaleProvider value={{ lang, notFound: dict.notFound }}>
+    <html lang={lang} suppressHydrationWarning>
+      <head>{FX && <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />}</head>
+      {/* suppressHydrationWarning: browser extensions (Grammarly, password managers, translators) add attributes
+          to <body> before React loads, which React reports as a hydration mismatch. It is not a bug in the page. */}
+      <body suppressHydrationWarning className={`${aileron.variable} ${satoshi.variable} antialiased`}>
+        {motion && <FxBeforeLoader copy={motion} />}
+        <LocaleProvider value={{ lang, notFound: dict.notFound, nav: dict.nav }}>
           <AppDownloadProvider labels={dict.appDownload}>
-            <Navbar lang={lang} labels={{ ...dict.nav, logIn: dict.common.logIn, getTheApp: dict.common.getTheApp }} />
-            <div className="pt-[68px]">{children}</div>
-            <Footer lang={lang} dict={dict} />
+            {motion ? (
+              <FxNavLoader lang={lang} labels={{ ...dict.nav, logIn: dict.common.logIn, getTheApp: dict.common.getTheApp }} copy={motion} />
+            ) : (
+              <Navbar lang={lang} labels={{ ...dict.nav, logIn: dict.common.logIn, getTheApp: dict.common.getTheApp }} />
+            )}
+            <div className={motion ? "pt-[68px] fx-footer-gap" : "pt-[68px]"}>{children}</div>
+            {motion ? (
+              <FxFooterLoader lang={lang} copy={motion} dict={{ footer: dict.footer, common: dict.common, appDownload: dict.appDownload, nav: { contact: dict.nav.contact } }} />
+            ) : (
+              <Footer lang={lang} dict={dict} />
+            )}
             <AppBanner labels={dict.appDownload} />
+            {motion && <FxAfterLoader copy={motion} lang={lang} bookHref={CALENDLY_URL} />}
           </AppDownloadProvider>
         </LocaleProvider>
       </body>
